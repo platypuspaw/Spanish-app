@@ -73,17 +73,28 @@ index.html
 
 ## 탭 구성
 
+화면은 **하단 4개 그룹 버튼** + **상단 하위 탭** 2단 구조다. 그룹 매핑은 JS의 `TAB_GROUP`에 있다.
+
+| 하단 그룹 | 하위 탭 (ID) |
+|-----------|-------------|
+| 📇 단어 (`vocab`) | `cards`, `vocabbook`, `wordlist` |
+| ✍️ 연습 (`practice`) | `quiz`, `dictation`, `listening`, `levellisten` |
+| 🧩 문법 (`grammar`) | `conjugation`, `grammar`, `patterns`, `sentences` |
+| 📊 진도 (`progress`) | `progress` (설정·백업 포함) |
+
 | 탭 이름 | ID | 설명 |
 |---------|-----|------|
 | 📇 단어 카드 | `cards` | 플래시카드 학습 |
 | 🎧 받아쓰기 | `dictation` | 듣고 받아쓰기 |
 | 👂 듣기 | `listening` | 문장 듣기 |
+| 📶 단계별 듣기 | `levellisten` | 5단계(A1~B1+) 레벨별 듣기 + 문제. 데이터 `LL_LEVELS`, 진도 `llProg` (보기 배열의 첫 번째 = 정답) |
 | 🔀 동사 변화 | `conjugation` | 동사 활용형 + 검색 |
 | ✍️ 퀴즈 | `quiz` | 단어 퀴즈 |
 | 📖 단어장 | `wordlist` | 전체 단어 목록 |
 | 💬 문장 | `sentences` | 상황별 예문 |
 | 📐 B1표현 | `patterns` | B1 문법 패턴 |
-| 📊 진도 | `progress` | 학습 진도 |
+| 📚 시원스쿨 | `vocabbook` | 시원스쿨 단어장 (챕터/유닛별, SRS 연동) |
+| 📊 진도 | `progress` | 학습 진도 + 설정 + 백업 |
 | 🧩 문법 | `grammar` | 문법 설명 + 연습문제 |
 
 ---
@@ -210,7 +221,7 @@ index.html
 - **vocabBook 중복 패턴 주의**: `verbs[]`/`nouns[]`는 `{ es:'...'` (공백 없음), `vocabBook[]`는 `{ es: '...'` (공백 있음) — 중복 검사 시 두 패턴 **각각 별도로** 실행해야 함
 
 ### 탭/기능 추가 시
-- 탭 추가: `<nav>`에 버튼 + `<main>`에 `<div id="tab-{name}">` + `showTab()`에 `init{Name}()` 연결
+- 탭 추가: `<nav>`에 버튼(`data-tab`, `data-group` 필수) + `<main>`에 `<div id="tab-{name}">` + `TAB_GROUP`에 그룹 등록 + `showTab()`에 `init{Name}()` 연결
 - 새 문법 섹션: `showGrammarSection()` 함수가 `.g-section` 클래스로 동작
 
 ### JS 데이터 작성 시
@@ -279,7 +290,11 @@ git push -u origin main
 
 ## 기타 메모
 
-- localStorage에 학습 진도 저장 → 파일 교체해도 진도 유지됨
-- TTS: 브라우저 내장 `SpeechSynthesis` 사용 (스페인어 `es-MX` 우선)
-- PWA 설정 없음 (manifest/service worker 미적용)
+- localStorage에 학습 진도 저장 → 파일 교체해도 진도 유지됨 (진도 탭에서 JSON 백업/복원 가능)
+- TTS: 브라우저 내장 `SpeechSynthesis` 사용 (스페인어 `es-GT` → `es-MX` 순)
+- PWA: `manifest.json` + `sw.js`(네트워크 우선, 실패 시 캐시 → 오프라인 학습). **배포 시 `sw.js`도 함께 커밋**
+- `WORDS`는 런타임에 `es` 기준으로 중복 제거됨(데이터 배열은 그대로). 단어 필터는 `wordPool(key)` 한 곳에서 정의 — 카드/퀴즈/받아쓰기/단어장 공용
+- SRS: `srsData[es] = {level, iv, nextReview}`. 평가 기록이 없는 단어는 "새 단어", `nextReview`가 지난 단어만 "복습 대기". `rateWord()`가 단어 카드·시원스쿨 공용 저장 함수
+- 초기화 `init()`은 스크립트 **맨 끝**에 있음 (모든 `let` 선언 이후 실행되어야 함)
+- 날짜는 기기 현지 시간 기준 (`todayStr()`), UTC 사용 금지
 - CSS 변수: `--accent`(노랑), `--accent3`(파랑), `--correct`(초록), `--wrong`(빨강), `--surface2`(카드 배경)

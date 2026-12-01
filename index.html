@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0e0c1a">
@@ -303,7 +303,6 @@
   }
   .conj-row:hover { border-color: var(--accent); }
   .conj-row.highlight { border-color: var(--accent); background: #f0b42910; }
-  .sent-word:hover { background: var(--accent)33 !important; border-radius: 4px; }
   .pronoun { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; grid-column:1; grid-row:1; }
   .conj-form { font-family: 'Courier New', monospace; font-size: 17px; color: var(--accent); font-weight: 500; grid-column:2; grid-row:1; word-break:break-all; }
   .conj-speak-btn { grid-column:3; grid-row:1 / span 2; align-self:center; }
@@ -411,10 +410,249 @@
   .flashcard-wrap {
     min-height: 280px;
   }
+
+  /* ══════════════════════════════════════════════
+     v2 레이아웃 — 상단 고정바 + 하단 그룹 네비
+     ══════════════════════════════════════════════ */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    width: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    background: rgba(14,12,26,.94);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top);
+  }
+  .topbar header { padding: 10px 16px 8px; }
+  .topbar header img { width: 34px !important; height: 34px !important; }
+  .topbar .logo { font-size: 16px; letter-spacing: 1.5px; }
+  .topbar .logo-sub { display: none; }
+  .hdr-stats { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .hdr-chip {
+    background: var(--surface2); border: 1px solid var(--border);
+    padding: 5px 9px; border-radius: 100px;
+    font-size: 12px; color: var(--text2); white-space: nowrap;
+    font-family: inherit; line-height: 1.2;
+    min-height: 0 !important;
+  }
+  .hdr-chip strong { color: var(--accent); }
+  button.hdr-chip { cursor: pointer; }
+  .hdr-chip.has-due { border-color: var(--accent); background: #f0b42918; }
+  .daily-line { width: 100%; height: 3px; background: var(--border); }
+  #daily-bar { height: 100%; width: 0%; background: var(--accent4); transition: width .4s; }
+  .topbar .nav { padding: 8px 12px 8px; }
+  .topbar .tab { padding: 7px 16px; min-height: 36px; }
+
+  main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bn-inner { width: 100%; max-width: 820px; display: flex; }
+  .bn-btn {
+    flex: 1; background: none; border: none; cursor: pointer;
+    color: var(--text3); font-family: inherit; font-size: 11px; font-weight: 600;
+    padding: 7px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+    transition: color .2s;
+  }
+  .bn-btn .bn-ic { font-size: 20px; line-height: 1.2; filter: grayscale(.7); opacity: .7; transition: all .2s; }
+  .bn-btn.active { color: var(--accent); }
+  .bn-btn.active .bn-ic { filter: none; opacity: 1; transform: translateY(-1px); }
+
+  /* 카테고리 필 — 모바일에서는 한 줄 가로 스크롤 */
+  .pill, .filter-btn { white-space: nowrap; }
+  @media (max-width: 640px) {
+    .cat-pills {
+      flex-wrap: nowrap; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+    .cat-pills .pill, .cat-pills .filter-btn { flex-shrink: 0; }
+    main { padding-left: 12px; padding-right: 12px; padding-top: 14px; }
+    .panel { padding: 18px; }
+    .hdr-score { display: none; }
+  }
+
+  /* 카드 도구 줄 */
+  .card-tools { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .tool-btn {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 100px;
+    padding: 6px 14px; color: var(--text2); font-family: inherit; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all .2s; min-height: 36px !important; white-space: nowrap;
+  }
+  .tool-btn.on { border-color: var(--accent); color: var(--accent); background: #f0b42912; }
+  .tool-btn.starred { color: var(--accent); border-color: var(--accent); }
+
+  /* 플래시카드: 고정 높이 → 내용에 맞게 늘어남 */
+  .flashcard-wrap { height: auto; min-height: 300px; display: flex; }
+  #flashcard { width: 100%; display: flex; position: relative; }
+  .card-face.active { height: auto; min-height: 300px; flex: 1; }
+  .masked {
+    color: var(--text3) !important; font-style: normal !important; font-family: inherit !important;
+    font-size: 14px !important; font-weight: 500 !important;
+    border: 1px dashed var(--border); border-radius: 10px; padding: 10px 18px;
+  }
+  .new-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--accent4);
+    border: 1px solid #4ade8040; background: #4ade8012; border-radius: 100px; padding: 2px 8px;
+  }
+  .fc-tip {
+    margin-top: 12px; background: #f0b42915; border: 1px solid #f0b42933; border-radius: 10px;
+    padding: 10px 12px; font-size: 12px; color: var(--text2); line-height: 1.6;
+  }
+
+  /* SRS 평가 버튼 */
+  .srs-row { gap: 8px; margin: 12px 0 0; }
+  .srs-btn {
+    flex: 1; border-radius: 12px; padding: 8px 2px; font-family: inherit; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    transition: transform .12s, opacity .2s; min-height: 52px !important;
+  }
+  .srs-btn small { font-size: 10px; font-weight: 500; opacity: .75; }
+  .srs-btn:active { transform: scale(.96); }
+  .srs-btn.dim { opacity: .3; }
+  .srs-0 { background: #f871711a; border: 1px solid #f8717140; color: var(--wrong); }
+  .srs-1 { background: #f0b4291a; border: 1px solid #f0b42940; color: var(--accent); }
+  .srs-2 { background: #5c9eff1a; border: 1px solid #5c9eff40; color: var(--accent3); }
+  .srs-3 { background: #4ade801a; border: 1px solid #4ade8040; color: var(--correct); }
+
+  #deck-done { text-align: center; padding: 40px 10px; }
+  #deck-done .dd-emoji { font-size: 44px; margin-bottom: 10px; }
+  #deck-done .dd-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  #deck-done .dd-sub { font-size: 13px; color: var(--text3); margin-bottom: 18px; line-height: 1.7; }
+  .primary-btn {
+    background: var(--accent); border: none; border-radius: 12px; padding: 12px 22px; color: #0e0c1a;
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .ghost-btn {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px;
+    color: var(--text2); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+
+  /* 단어장 리스트 */
+  .wl-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 2px; border-top: 1px solid var(--border);
+  }
+  .wl-main { flex: 1; min-width: 0; cursor: pointer; }
+  .wl-es { font-family: 'Courier New', monospace; font-size: 15px; color: var(--text); font-weight: 600; word-break: break-word; }
+  .wl-es .type-pill { font-family: 'Noto Sans KR', sans-serif; margin-left: 6px; font-size: 10px; padding: 1px 8px; vertical-align: middle; }
+  .wl-pron { font-family: 'Courier New', monospace; font-size: 11px; color: var(--accent3); margin-top: 1px; }
+  .wl-ko { font-size: 13px; color: var(--text2); margin-top: 3px; line-height: 1.5; }
+  .wl-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .wl-dots { display: flex; gap: 3px; align-items: center; }
+  .wl-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); display: block; }
+  .wl-actions { display: flex; gap: 6px; }
+  .wl-actions button {
+    background: none; border: 1px solid var(--border); border-radius: 8px; width: 40px; height: 36px;
+    min-height: 36px !important; color: var(--text3); font-size: 14px; cursor: pointer;
+  }
+  .wl-actions button.starred { color: var(--accent); border-color: var(--accent); }
+  .more-btn {
+    width: 100%; margin-top: 14px; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; color: var(--text2); font-family: inherit; font-size: 13px; cursor: pointer;
+  }
+  mark.hl { background: #f0b42933; color: var(--accent); border-radius: 3px; padding: 0 1px; }
+
+  /* 시원스쿨 카드 */
+  .vb-counter { font-size: 12px; color: var(--text3); }
+  .vb-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .vb-es { font-size: 28px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; word-break: break-word; }
+  .vb-meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .vb-pos { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 100px; }
+  .vb-ko { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+  .vb-ex { background: var(--surface2); border-radius: 12px; padding: 14px; }
+  .vb-ex-es { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.7; margin-bottom: 6px; }
+  .vb-ex-ko { font-size: 12px; color: var(--text3); margin-top: 6px; }
+
+  /* 설정 */
+  .set-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-top: 1px solid var(--border); font-size: 13px; color: var(--text2);
+  }
+  .set-row:first-of-type { border-top: none; }
+  .set-row select, .set-row input {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px; color: var(--text); font-family: inherit; font-size: 16px; outline: none;
+    min-width: 120px; color-scheme: dark;
+  }
+  .sent-word:hover { background: #f0b42933 !important; border-radius: 4px; }
+  .card-face:not(.active) { display: none; }
+  #wordSearch { margin-bottom: 0; }
+  @media (max-width: 640px) {
+    .screen > .cat-pills { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+  }
+  /* ══ 📶 단계별 듣기 ══ */
+  .ll-next-rec { width:100%; margin-top:14px; background:var(--accent); border:none; border-radius:12px; padding:12px 14px; color:#0e0c1a; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; text-align:left; }
+  .ll-level { margin-top:22px; }
+  .ll-level-hd { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .ll-lv-ic { font-size:26px; }
+  .ll-lv-name { font-size:15px; font-weight:700; color:var(--text); }
+  .ll-cefr { font-size:10px; font-weight:700; color:var(--accent3); border:1px solid var(--accent3); border-radius:100px; padding:1px 7px; margin-left:4px; vertical-align:2px; }
+  .ll-lv-desc { font-size:12px; color:var(--text2); margin-top:2px; }
+  .ll-lv-cnt { font-size:12px; color:var(--text3); font-weight:600; }
+  .ll-lessons { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .ll-lesson { display:flex; flex-direction:column; align-items:flex-start; gap:3px; background:var(--surface2); border:1.5px solid var(--border); border-radius:12px; padding:11px 12px; cursor:pointer; font-family:inherit; text-align:left; transition:border-color .2s; color:var(--text); }
+  .ll-lesson:hover { border-color:var(--accent3); }
+  .ll-lesson.done { border-color:#4ade8055; }
+  .ll-lesson.next { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  .ll-ls-id { font-size:10px; color:var(--text3); font-weight:700; letter-spacing:1px; }
+  .ll-ls-title { font-size:13px; font-weight:600; }
+  .ll-ls-meta { font-size:11px; color:var(--accent); }
+  .ll-lesson:not(.done) .ll-ls-meta { color:var(--text3); }
+  .ll-top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .ll-back { background:none; border:1px solid var(--border); border-radius:10px; padding:6px 12px; color:var(--text2); font-family:inherit; font-size:12px; cursor:pointer; flex-shrink:0; }
+  .ll-title { font-size:13px; font-weight:700; color:var(--text); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ll-meta { display:flex; justify-content:space-between; font-size:12px; color:var(--text3); margin-bottom:8px; }
+  .ll-audio { background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin:16px 0; }
+  .ll-kind { font-size:11px; letter-spacing:1.5px; color:var(--text3); font-weight:600; margin-bottom:10px; display:flex; justify-content:space-between; }
+  .ll-play-row { display:flex; gap:8px; }
+  .ll-play-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; background:var(--surface); border:1.5px solid var(--accent3); border-radius:12px; padding:14px 8px; font-family:inherit; font-size:15px; font-weight:600; color:var(--accent3); cursor:pointer; transition:all .2s; }
+  .ll-play-btn.slow { flex:0 0 auto; padding:14px 16px; font-size:13px; border-color:var(--border); color:var(--text2); }
+  .ll-play-btn.speaking { background:#5c9eff22; border-color:var(--accent3); color:var(--accent3); }
+  .ll-q { font-size:15px; color:var(--text); margin-bottom:12px; line-height:1.7; font-weight:600; }
+  .ll-blank { margin-top:8px; font-family:'Courier New',monospace; font-size:16px; font-weight:500; background:var(--surface2); border-radius:10px; padding:10px 14px; color:var(--text); }
+  .ll-blank span { color:var(--accent); }
+  .ll-opts { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+  .ll-opt { display:flex; align-items:center; gap:10px; width:100%; background:var(--surface2); border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; color:var(--text); font-family:inherit; font-size:14px; cursor:pointer; text-align:left; transition:border-color .2s; }
+  .ll-opt:hover:not(:disabled) { border-color:var(--accent3); }
+  .ll-opt:disabled { cursor:default; }
+  .ll-opt-n { flex-shrink:0; width:22px; height:22px; border-radius:50%; border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; font-size:11px; color:var(--text3); }
+  .ll-opt.correct { background:#4ade8015; border-color:var(--correct); color:var(--correct); }
+  .ll-opt.wrong { background:#f8717115; border-color:var(--wrong); color:var(--wrong); }
+  .ll-result { padding:13px 16px; border-radius:12px; font-size:14px; line-height:1.7; margin-bottom:12px; }
+  .ll-result.ok { background:#4ade8012; border:1px solid #4ade8030; color:var(--correct); }
+  .ll-result.ng { background:#f8717112; border:1px solid #f8717130; color:var(--wrong); }
+  .ll-ex { margin-top:6px; font-size:12px; color:var(--text2); }
+  .ll-script, .ll-wrong-list { background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:12px; text-align:left; }
+  .ll-script-hd { font-size:11px; letter-spacing:1.5px; color:var(--text3); font-weight:600; margin-bottom:8px; }
+  .ll-line { padding:8px 0; border-top:1px solid var(--border); }
+  .ll-line:nth-child(2) { border-top:none; }
+  .ll-spk { font-size:11px; font-weight:700; letter-spacing:1px; }
+  .ll-es { font-size:14px; color:var(--text); line-height:1.7; margin-top:2px; }
+  .ll-ko { font-size:12px; color:var(--text2); margin-top:2px; line-height:1.6; }
+  .ll-es .sent-word { cursor:pointer; border-radius:3px; padding:0 1px; }
+  .ll-line-play { background:none; border:1px solid var(--border); border-radius:100px; padding:1px 8px; font-size:11px; cursor:pointer; vertical-align:1px; }
+  .ll-next-btn, .ll-btn1 { width:100%; background:var(--accent); border:none; border-radius:12px; padding:13px; color:#0e0c1a; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+  .ll-btn2 { flex:1; background:var(--surface2); border:1.5px solid var(--border); border-radius:12px; padding:13px; color:var(--text); font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .ll-btn3 { width:100%; margin-top:8px; background:none; border:1px solid var(--border); border-radius:12px; padding:11px; color:var(--text2); font-family:inherit; font-size:13px; cursor:pointer; }
+  .ll-summary { text-align:center; padding-top:6px; }
+  .ll-sum-stars { font-size:34px; color:var(--accent); letter-spacing:4px; }
+  .ll-sum-stars span { color:var(--border); }
+  .ll-sum-pct { font-size:40px; font-weight:800; color:var(--text); margin-top:2px; }
+  .ll-sum-sub { font-size:13px; color:var(--text2); }
+  .ll-sum-msg { font-size:14px; color:var(--text); margin:12px 0 16px; }
+  .ll-sum-btns { display:flex; gap:8px; }
+  .ll-sum-btns .ll-btn1 { flex:1.4; width:auto; font-size:14px; }
 </style>
 </head>
 <body>
 
+<div class="topbar">
 <header>
   <div style="display:flex;align-items:center;gap:8px">
     <img src="data:image/png;base64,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" alt="Tuki" style="width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(240,180,41,0.4))">
@@ -423,107 +661,137 @@
       <span class="logo-sub">스페인어 학습</span>
     </div>
   </div>
-  <div class="score-badge">🔥 <strong id="streakNum">0</strong>일 &nbsp;|&nbsp; 🏆 <strong id="totalScore">0</strong>점</div>
+  <div class="hdr-stats">
+    <span class="hdr-chip" title="연속 학습일">🔥 <strong id="streakNum">0</strong></span>
+    <button class="hdr-chip" onclick="goReview()" title="복습 대기 — 누르면 오늘 학습으로 이동">🔁 <strong id="srs-badge">0</strong></button>
+    <span class="hdr-chip" title="오늘 목표">🎯 <strong id="daily-done">0</strong>/<span id="daily-goal">20</span></span>
+    <span class="hdr-chip hdr-score" title="총 점수">🏆 <strong id="totalScore">0</strong></span>
+  </div>
 </header>
 
+<div class="daily-line"><div id="daily-bar"></div></div>
+
 <nav class="nav">
-  <button class="tab active" onclick="showTab('cards',this)">📇 단어 카드</button>
-  <button class="tab" onclick="showTab('dictation',this)">🎧 받아쓰기</button>
-  <button class="tab" onclick="showTab('listening',this)">👂 듣기</button>
-  <button class="tab" onclick="showTab('conjugation',this)">🔀 동사 변화</button>
-  <button class="tab" onclick="showTab('quiz',this)">✍️ 퀴즈</button>
-  <button class="tab" onclick="showTab('wordlist',this)">📖 단어장</button>
-  <button class="tab" onclick="showTab('sentences',this)">💬 문장</button>
-  <button class="tab" onclick="showTab('patterns',this)">📐 B1표현</button>
-  <button class="tab" onclick="showTab('vocabbook',this)">📚 시원스쿨</button>
-  <button class="tab" onclick="showTab('progress',this)">📊 진도</button>
-  <button class="tab" onclick="showTab('grammar',this)">🧩 문법</button>
+  <button class="tab active" data-tab="cards"       data-group="vocab"    onclick="showTab('cards',this)">📇 단어 카드</button>
+  <button class="tab"        data-tab="vocabbook"   data-group="vocab"    onclick="showTab('vocabbook',this)">📚 시원스쿨</button>
+  <button class="tab"        data-tab="wordlist"    data-group="vocab"    onclick="showTab('wordlist',this)">📖 단어장</button>
+  <button class="tab"        data-tab="quiz"        data-group="practice" onclick="showTab('quiz',this)" style="display:none">✍️ 퀴즈</button>
+  <button class="tab"        data-tab="dictation"   data-group="practice" onclick="showTab('dictation',this)" style="display:none">🎧 받아쓰기</button>
+  <button class="tab"        data-tab="listening"   data-group="practice" onclick="showTab('listening',this)" style="display:none">👂 듣기</button>
+  <button class="tab"        data-tab="levellisten" data-group="practice" onclick="showTab('levellisten',this)" style="display:none">📶 단계별 듣기</button>
+  <button class="tab"        data-tab="conjugation" data-group="grammar"  onclick="showTab('conjugation',this)" style="display:none">🔀 동사 변화</button>
+  <button class="tab"        data-tab="grammar"     data-group="grammar"  onclick="showTab('grammar',this)" style="display:none">🧩 문법</button>
+  <button class="tab"        data-tab="patterns"    data-group="grammar"  onclick="showTab('patterns',this)" style="display:none">📐 B1표현</button>
+  <button class="tab"        data-tab="sentences"   data-group="grammar"  onclick="showTab('sentences',this)" style="display:none">💬 문장</button>
 </nav>
+</div>
 
 <main>
 
 <!-- ══════ FLASHCARD TAB ══════ -->
 <div id="tab-cards" class="screen active">
   <div class="panel">
-    <div class="panel-title">카테고리 선택</div>
-    <div class="cat-pills" id="cardCatPills">
-      <button class="pill active"        onclick="selectCat('all',this)">전체</button>
-      <button class="pill"               onclick="selectCat('verb',this)">동사</button>
-      <button class="pill"               onclick="selectCat('noun',this)">명사</button>
-      <button class="pill"               onclick="selectCat('adj',this)">형용사</button>
-      <button class="pill"               onclick="selectCat('adv',this)">부사</button>
-      <button class="pill"               onclick="selectCat('srs_due',this)">🔁 복습 대기</button>
-      <button class="pill acct-pill"     onclick="selectCat('starred',this)">⭐ 즐겨찾기</button>
-      <button class="pill factory-pill"  onclick="selectCat('general_affairs',this)">🏗️ 총무</button>
-      <button class="pill acct-pill"     onclick="selectCat('accounting_all',this)">💼 회계</button>
-      <button class="pill life-pill"     onclick="selectCat('daily',this)">☕ 일상생활</button>
-      <button class="pill life-pill"     onclick="selectCat('travel',this)">✈️ 여행</button>
-      <button class="pill life-pill"     onclick="selectCat('restaurant',this)">🍽️ 식당·음식</button>
-      <button class="pill life-pill"     onclick="selectCat('transport',this)">🚌 교통</button>
-      <button class="pill life-pill"     onclick="selectCat('hotel',this)">🏨 숙소</button>
+    <div class="cat-pills" id="cardCatPills" style="margin-bottom:12px">
+      <button class="pill active"        data-cat="all"             onclick="selectCat('all',this)">전체</button>
+      <button class="pill factory-pill"  data-cat="today"           onclick="selectCat('today',this)">🎯 오늘 학습</button>
+      <button class="pill"               data-cat="srs_due"         onclick="selectCat('srs_due',this)">🔁 복습 대기</button>
+      <button class="pill acct-pill"     data-cat="starred"         onclick="selectCat('starred',this)">⭐ 즐겨찾기</button>
+      <button class="pill"               data-cat="b1"              onclick="selectCat('b1',this)">🎓 B1</button>
+      <button class="pill"               data-cat="verb"            onclick="selectCat('verb',this)">동사</button>
+      <button class="pill"               data-cat="noun"            onclick="selectCat('noun',this)">명사</button>
+      <button class="pill"               data-cat="adj"             onclick="selectCat('adj',this)">형용사</button>
+      <button class="pill"               data-cat="adv"             onclick="selectCat('adv',this)">부사</button>
+      <button class="pill factory-pill"  data-cat="general_affairs" onclick="selectCat('general_affairs',this)">🏗️ 총무</button>
+      <button class="pill acct-pill"     data-cat="accounting_all"  onclick="selectCat('accounting_all',this)">💼 회계</button>
+      <button class="pill life-pill"     data-cat="daily"           onclick="selectCat('daily',this)">☕ 일상생활</button>
+      <button class="pill life-pill"     data-cat="travel"          onclick="selectCat('travel',this)">✈️ 여행</button>
+      <button class="pill life-pill"     data-cat="restaurant"      onclick="selectCat('restaurant',this)">🍽️ 식당·음식</button>
+      <button class="pill life-pill"     data-cat="transport"       onclick="selectCat('transport',this)">🚌 교통</button>
+      <button class="pill life-pill"     data-cat="hotel"           onclick="selectCat('hotel',this)">🏨 숙소</button>
     </div>
 
-    <div class="flashcard-wrap" onclick="advanceCard()">
-      <div id="flashcard" style="width:100%;height:100%;position:relative;">
+    <div class="card-tools">
+      <button class="tool-btn hide-toggle" onclick="toggleHide()">🙈 뜻 가리기</button>
+      <button class="tool-btn" onclick="shuffleDeck()">🔀 섞기</button>
+      <span style="flex:1"></span>
+      <button class="tool-btn" id="fc-star-btn" onclick="toggleStarCurrent()" aria-label="즐겨찾기">☆</button>
+    </div>
 
-        <!-- Face 1: 단어 + 뜻 + 발음 -->
-        <div class="card-face active" id="card-face-1">
-          <div class="card-type-tag" id="fc-type">—</div>
-          <div class="card-word" id="fc-word">—</div>
-          <div style="font-family:'Courier New',monospace;font-size:15px;color:var(--accent3);margin-top:2px" id="fc-pron">—</div>
-          <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;color:var(--accent);font-style:italic;text-align:center;margin-top:8px" id="fc-meaning">—</div>
-          <button class="speak-btn" id="speak-word-btn" onclick="event.stopPropagation();speakWord()">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            듣기
-          </button>
-          <div id="mastery-dots" style="display:flex;gap:4px;margin-top:6px"></div>
-          <!-- 동사일 때만 표시: 동사변화 바로가기 -->
-          <button id="fc-conj-btn" onclick="event.stopPropagation();goToConjugation()" style="display:none;margin-top:10px;background:var(--surface2);border:1px solid var(--accent);border-radius:100px;padding:6px 16px;color:var(--accent);font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s">
-            🔀 동사변화 보기
-          </button>
-          <div class="face-dots"><div class="face-dot on"></div><div class="face-dot"></div></div>
-          <div class="card-hint">👆 탭하면 예문 보기</div>
-        </div>
+    <div id="card-area">
+      <div class="flashcard-wrap" onclick="advanceCard()">
+        <div id="flashcard">
 
-        <!-- Face 2: 예문 -->
-        <div class="card-face" id="card-face-2">
-          <div style="width:100%;max-width:460px">
-            <div class="example-label">📖 예문 1</div>
-            <div class="example-es" id="fc-ex-es">—</div>
-            <button class="speak-ex-btn" onclick="event.stopPropagation();speakText(document.getElementById('fc-ex-es').textContent)">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> 예문 듣기
+          <!-- Face 1: 단어 + 뜻 + 발음 -->
+          <div class="card-face active" id="card-face-1">
+            <div class="card-type-tag" id="fc-type">—</div>
+            <div class="card-word" id="fc-word">—</div>
+            <div style="font-family:'Courier New',monospace;font-size:15px;color:var(--accent3);margin-top:2px" id="fc-pron">—</div>
+            <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;color:var(--accent);font-style:italic;text-align:center;margin-top:8px" id="fc-meaning">—</div>
+            <button class="speak-btn" id="speak-word-btn" onclick="event.stopPropagation();speakWord()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              듣기
             </button>
-            <div class="example-ko" id="fc-ex-ko">—</div>
-            <div class="example-divider"></div>
-            <div class="example-label">📖 예문 2</div>
-            <div class="example-es" id="fc-ex2-es">—</div>
-            <button class="speak-ex-btn" onclick="event.stopPropagation();speakText(document.getElementById('fc-ex2-es').textContent)">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> 예문 듣기
+            <div id="mastery-dots" style="display:flex;gap:4px;margin-top:6px;align-items:center"></div>
+            <!-- 동사일 때만 표시: 동사변화 바로가기 -->
+            <button id="fc-conj-btn" onclick="event.stopPropagation();goToConjugation()" style="display:none;margin-top:10px;background:var(--surface2);border:1px solid var(--accent);border-radius:100px;padding:6px 16px;color:var(--accent);font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s">
+              🔀 동사변화 보기
             </button>
-            <div class="example-ko" id="fc-ex2-ko">—</div>
+            <div class="face-dots"><div class="face-dot on"></div><div class="face-dot"></div></div>
+            <div class="card-hint" id="fc-hint-1">👆 탭하면 예문 보기</div>
           </div>
-          <div class="face-dots"><div class="face-dot"></div><div class="face-dot on"></div></div>
-          <div class="card-hint">👆 탭하면 단어로 돌아가기</div>
+
+          <!-- Face 2: 예문 -->
+          <div class="card-face" id="card-face-2">
+            <div style="width:100%;max-width:460px">
+              <div class="example-label">📖 예문 1</div>
+              <div class="example-es" id="fc-ex-es">—</div>
+              <div class="example-pron" id="fc-ex-pron"></div>
+              <button class="speak-ex-btn" onclick="event.stopPropagation();speakText(document.getElementById('fc-ex-es').textContent)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> 예문 듣기
+              </button>
+              <div class="example-ko" id="fc-ex-ko">—</div>
+              <div id="fc-ex2-block">
+                <div class="example-divider"></div>
+                <div class="example-label">📖 예문 2</div>
+                <div class="example-es" id="fc-ex2-es">—</div>
+                <div class="example-pron" id="fc-ex2-pron"></div>
+                <button class="speak-ex-btn" onclick="event.stopPropagation();speakText(document.getElementById('fc-ex2-es').textContent)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> 예문 듣기
+                </button>
+                <div class="example-ko" id="fc-ex2-ko">—</div>
+              </div>
+              <div class="fc-tip" id="fc-tip" style="display:none"></div>
+            </div>
+            <div class="face-dots"><div class="face-dot"></div><div class="face-dot on"></div></div>
+            <div class="card-hint">👆 탭하면 단어로 돌아가기</div>
+          </div>
+
         </div>
+      </div>
 
+      <!-- SRS 평가: 누르면 저장하고 바로 다음 카드로 -->
+      <div id="srs-rate-row" class="srs-row" style="display:none">
+        <button class="srs-btn srs-0" id="srs-btn-0" onclick="selectSRS(0)">❌ 모름<small id="srs-iv-0">다시</small></button>
+        <button class="srs-btn srs-1" id="srs-btn-1" onclick="selectSRS(1)">😅 어려움<small id="srs-iv-1">1일</small></button>
+        <button class="srs-btn srs-2" id="srs-btn-2" onclick="selectSRS(2)">👍 알겠음<small id="srs-iv-2">3일</small></button>
+        <button class="srs-btn srs-3" id="srs-btn-3" onclick="selectSRS(3)">⭐ 쉬움<small id="srs-iv-3">7일</small></button>
+      </div>
+      <div class="card-nav">
+        <button class="card-btn" onclick="prevCard(event)">← 이전</button>
+        <div class="card-counter">
+          <span id="fc-counter">1 / 1</span>
+          <small id="fc-face-label">단어 보기</small>
+        </div>
+        <button class="card-btn" onclick="nextCard(event)">다음 →</button>
       </div>
     </div>
 
-    <!-- SRS 평가 -->
-    <div id="srs-rate-row" style="display:none;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-      <div style="width:100%;font-size:11px;color:var(--text3);text-align:center;margin-bottom:4px">이 단어를 얼마나 알고 있나요? (선택 후 다음 → 버튼으로 넘어가세요)</div>
-      <button id="srs-btn-0" onclick="event.stopPropagation();selectSRS(0)" style="flex:1;background:#f871711a;border:1px solid #f8717133;border-radius:10px;padding:9px 4px;color:var(--wrong);font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:600;cursor:pointer">❌ 모름</button>
-      <button id="srs-btn-1" onclick="event.stopPropagation();selectSRS(1)" style="flex:1;background:#f0b4291a;border:1px solid #f0b42933;border-radius:10px;padding:9px 4px;color:var(--accent);font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:600;cursor:pointer">😅 어려움</button>
-      <button id="srs-btn-2" onclick="event.stopPropagation();selectSRS(2)" style="flex:1;background:#5c9eff1a;border:1px solid #5c9eff33;border-radius:10px;padding:9px 4px;color:var(--accent3);font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:600;cursor:pointer">👍 알겠음</button>
-      <button id="srs-btn-3" onclick="event.stopPropagation();selectSRS(3)" style="flex:1;background:#4ade801a;border:1px solid #4ade8033;border-radius:10px;padding:9px 4px;color:var(--correct);font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:600;cursor:pointer">⭐ 쉬움</button>
-    </div>
-    <div class="card-nav">
-      <button class="card-btn" onclick="prevCard(event)">← 이전</button>
-      <div class="card-counter">
-        <span id="fc-counter">1 / 1</span>
-        <small id="fc-face-label">단어 보기</small>
-      </div>
-      <button class="card-btn" onclick="nextCard(event)">다음 →</button>
+    <!-- 세션 덱(오늘 학습/복습 대기)을 다 끝냈을 때 -->
+    <div id="deck-done" style="display:none">
+      <div class="dd-emoji">🎉</div>
+      <div class="dd-title" id="deck-done-title">오늘 학습 완료!</div>
+      <div class="dd-sub" id="deck-done-sub"></div>
+      <button class="primary-btn" onclick="selectCat('all')">전체 단어 보기</button>
     </div>
   </div>
 </div>
@@ -570,7 +838,7 @@
       <button class="card-btn" onclick="conjNext()">다음 →</button>
     </div>
     <!-- 시제 선택 -->
-    <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+    <div class="cat-pills">
       <button class="pill active" id="tense-btn-present"     onclick="selectTense('present',this)">현재</button>
       <button class="pill"        id="tense-btn-preterite"   onclick="selectTense('preterite',this)">단순과거</button>
       <button class="pill"        id="tense-btn-imperfect"   onclick="selectTense('imperfect',this)">불완료과거</button>
@@ -1060,6 +1328,8 @@
       <button class="pill factory-pill" onclick="selectQuizType('general_affairs',this)">🏗️ 총무</button>
       <button class="pill acct-pill"    onclick="selectQuizType('accounting_all',this)">💼 회계</button>
       <button class="pill life-pill"    onclick="selectQuizType('life',this)">🌍 일상·여행</button>
+      <button class="pill"              onclick="selectQuizType('siwon',this)">📚 시원스쿨 (현재 챕터)</button>
+      <button class="pill"              onclick="selectQuizType('wrong',this)">❌ 오답노트</button>
     </div>
   </div>
   <div class="panel">
@@ -1085,9 +1355,11 @@
       <button id="search-clear-btn" onclick="clearSearch()" style="display:none;position:absolute;right:40px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);font-size:16px;cursor:pointer;padding:4px">✕</button>
       <span id="word-result-count" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--text3)"></span>
     </div>
-    <div class="filter-row">
+    <div class="filter-row cat-pills" id="list-filter-row">
       <button class="filter-btn active" onclick="setListFilter('all',this)">전체</button>
       <button class="filter-btn" onclick="setListFilter('starred',this)">⭐ 즐겨찾기</button>
+      <button class="filter-btn" onclick="setListFilter('unlearned',this)">🆕 미학습</button>
+      <button class="filter-btn" onclick="setListFilter('b1',this)">🎓 B1</button>
       <button class="filter-btn" onclick="setListFilter('general',this)">일반</button>
       <button class="filter-btn" onclick="setListFilter('general_affairs',this)">🏗️ 총무</button>
       <button class="filter-btn" onclick="setListFilter('accounting_all',this)">💼 회계</button>
@@ -1095,20 +1367,10 @@
       <button class="filter-btn" onclick="setListFilter('verb',this)">동사</button>
       <button class="filter-btn" onclick="setListFilter('noun',this)">명사</button>
       <button class="filter-btn" onclick="setListFilter('adj',this)">형용사</button>
+      <button class="filter-btn" onclick="setListFilter('adv',this)">부사</button>
     </div>
-    <table class="word-table">
-      <thead>
-        <tr>
-          <th>스페인어 / 발음</th>
-          <th>한국어</th>
-          <th>품사</th>
-          <th>분류</th>
-          <th>숙련도</th>
-          <th>★</th>
-        </tr>
-      </thead>
-      <tbody id="wordTableBody"></tbody>
-    </table>
+    <div id="wordList"></div>
+    <button id="word-more-btn" class="more-btn" onclick="moreWords()" style="display:none">더 보기</button>
   </div>
 </div>
 
@@ -1189,6 +1451,39 @@
   </div>
 </div>
 
+<!-- ══════ LEVEL LISTENING TAB ══════ -->
+<div id="tab-levellisten" class="screen">
+  <div class="panel">
+    <div id="ll-home">
+      <div class="panel-title">📶 단계별 듣기</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">쉬운 단어부터 뉴스까지 5단계로 올라가요. 원하는 레슨을 골라 듣고 문제를 풀어 보세요. <strong style="color:var(--text)">70% 이상</strong>이면 통과!</div>
+      <div id="ll-overall"></div>
+      <div id="ll-levels"></div>
+    </div>
+    <div id="ll-play" style="display:none">
+      <div class="ll-top">
+        <button class="ll-back" onclick="initLevelListen()">← 목록</button>
+        <div class="ll-title" id="ll-lesson-title"></div>
+      </div>
+      <div class="ll-meta"><span id="ll-counter"></span><span id="ll-score"></span></div>
+      <div class="progress-bar"><div class="progress-fill" id="ll-prog" style="width:0%"></div></div>
+      <div class="ll-audio" id="ll-audio-box">
+        <div class="ll-kind"><span id="ll-kind"></span><span id="ll-plays"></span></div>
+        <div class="ll-play-row">
+          <button class="ll-play-btn" id="ll-play-normal" onclick="llPlay(false)">🔊 듣기</button>
+          <button class="ll-play-btn slow" id="ll-play-slow" onclick="llPlay(true)">🐢 느리게</button>
+        </div>
+      </div>
+      <div class="ll-q" id="ll-question"></div>
+      <div class="ll-opts" id="ll-options"></div>
+      <div class="ll-result" id="ll-result" style="display:none"></div>
+      <div class="ll-script" id="ll-script" style="display:none"></div>
+      <button class="ll-next-btn" id="ll-next" onclick="llNext()" style="display:none">다음 →</button>
+      <div class="ll-summary" id="ll-summary" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══════ SENTENCES TAB ══════ -->
 <div id="tab-sentences" class="screen">
   <div class="panel">
@@ -1251,7 +1546,7 @@
 
   <!-- B1 달성 예측 -->
   <div class="panel">
-    <div class="panel-title">🎯 B1 달성 예측</div>
+    <div class="panel-title">🎯 DELE B1 준비 현황</div>
     <div id="b1-forecast"></div>
   </div>
 
@@ -1274,6 +1569,48 @@
   <div class="panel">
     <div class="panel-title">📈 단어 숙련도 분포</div>
     <div id="mastery-dist"></div>
+  </div>
+
+  <!-- 시원스쿨 챕터별 진도 -->
+  <div class="panel">
+    <div class="panel-title">📚 시원스쿨 챕터별 진도</div>
+    <div id="vb-prog-bars"></div>
+  </div>
+
+  <!-- 설정 -->
+  <div class="panel">
+    <div class="panel-title">⚙️ 설정</div>
+    <div class="set-row"><span>오늘 목표 (학습 횟수)</span>
+      <select id="set-goal" onchange="setSetting('goal', +this.value)">
+        <option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="100">100</option>
+      </select></div>
+    <div class="set-row"><span>하루 새 단어 수 (🎯 오늘 학습)</span>
+      <select id="set-new" onchange="setSetting('newPerDay', +this.value)">
+        <option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option>
+      </select></div>
+    <div class="set-row"><span>발음 속도</span>
+      <select id="set-rate" onchange="setSetting('rate', +this.value)">
+        <option value="0.7">느리게</option><option value="0.88">보통</option><option value="1.05">빠르게</option>
+      </select></div>
+    <div class="set-row"><span>카드 넘길 때 자동 발음</span>
+      <select id="set-auto" onchange="setSetting('autoSpeak', this.value === '1')">
+        <option value="0">끔</option><option value="1">켬</option>
+      </select></div>
+    <div class="set-row"><span>DELE 시험일</span>
+      <input type="date" id="set-exam" onchange="setSetting('examDate', this.value)"></div>
+  </div>
+
+  <!-- 백업 -->
+  <div class="panel">
+    <div class="panel-title">💾 학습 기록 백업</div>
+    <div style="font-size:13px;color:var(--text3);line-height:1.7;margin-bottom:14px">
+      학습 기록은 이 기기의 브라우저에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업해 두세요.
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="ghost-btn" onclick="exportData()">📤 백업 파일 저장</button>
+      <button class="ghost-btn" onclick="document.getElementById('import-file').click()">📥 백업 불러오기</button>
+      <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importData(this)">
+    </div>
   </div>
 </div>
 
@@ -2415,7 +2752,7 @@
 <div id="tab-vocabbook" class="screen">
 
   <!-- 챕터 선택 -->
-  <div style="display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 12px" id="vb-cap-nav">
+  <div class="cat-pills" style="padding:4px 0 0;margin-bottom:10px" id="vb-cap-nav">
     <button class="pill active" id="vbcap-1" onclick="selectVBCap(1,this)" style="font-size:12px">Cap.1 신체</button>
     <button class="pill" id="vbcap-2" onclick="selectVBCap(2,this)" style="font-size:12px">Cap.2 개인</button>
     <button class="pill" id="vbcap-3" onclick="selectVBCap(3,this)" style="font-size:12px">Cap.3 의복</button>
@@ -2438,28 +2775,34 @@
     <button class="pill" id="vbcap-20" onclick="selectVBCap(20,this)" style="font-size:12px">Cap.20 단어 활용 꿀팁</button>
   </div>
 
-  <!-- 유니다드 선택 (챕터별로 달라짐) -->
-  <div style="display:flex;gap:6px;flex-wrap:wrap;padding:0 0 12px;border-bottom:1px solid var(--border);margin-bottom:12px" id="vb-unit-nav">
+  <!-- 유닛 선택 (챕터별로 달라짐) -->
+  <div class="cat-pills" id="vb-unit-nav" style="padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px">
     <!-- JS로 렌더링 -->
   </div>
 
-  <!-- 진행 표시 -->
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-    <div style="font-size:12px;color:var(--text3)" id="vb-counter">1 / 1</div>
-    <div style="display:flex;gap:8px">
-      <button onclick="vbPrev()" class="card-btn">← 이전</button>
-      <button onclick="vbNext()" class="card-btn">다음 →</button>
-    </div>
+  <div class="card-tools">
+    <button class="tool-btn hide-toggle" onclick="toggleHide()">🙈 뜻 가리기</button>
+    <span style="flex:1"></span>
+    <span class="vb-counter" id="vb-counter">1 / 1</span>
   </div>
+  <div class="progress-bar" style="margin-bottom:12px"><div class="progress-fill" id="vb-prog" style="width:0%"></div></div>
 
   <!-- 단어 카드 -->
-  <div class="panel" id="vb-card" style="min-height:260px">
+  <div class="panel" id="vb-card" style="min-height:240px;cursor:pointer;margin-bottom:0" onclick="vbAdvance()">
     <!-- JS로 렌더링 -->
   </div>
 
-  <!-- 하단 네비 (스와이프 힌트) -->
-  <div style="text-align:center;font-size:11px;color:var(--text3);margin-top:12px">
-    ← 이전 / 다음 → 버튼으로 책 넘기듯 반복해서 봐요
+  <div id="vb-srs-row" class="srs-row" style="display:none">
+    <button class="srs-btn srs-0" id="vb-srs-btn-0" onclick="vbRate(0)">❌ 모름<small id="vb-srs-iv-0">다시</small></button>
+    <button class="srs-btn srs-1" id="vb-srs-btn-1" onclick="vbRate(1)">😅 어려움<small id="vb-srs-iv-1">1일</small></button>
+    <button class="srs-btn srs-2" id="vb-srs-btn-2" onclick="vbRate(2)">👍 알겠음<small id="vb-srs-iv-2">3일</small></button>
+    <button class="srs-btn srs-3" id="vb-srs-btn-3" onclick="vbRate(3)">⭐ 쉬움<small id="vb-srs-iv-3">7일</small></button>
+  </div>
+
+  <div class="card-nav">
+    <button onclick="vbPrev()" class="card-btn">← 이전</button>
+    <div class="card-counter"><small>좌우로 밀어서 넘길 수 있어요</small></div>
+    <button onclick="vbNext()" class="card-btn">다음 →</button>
   </div>
 
 </div>
@@ -2468,7 +2811,7 @@
 </main>
 
 <!-- 동사변화 탭 하단 고정 돌아가기 버튼 -->
-<div id="conj-back-float" style="display:none;position:fixed;bottom:52px;left:0;right:0;padding:8px 16px;z-index:19;pointer-events:none">
+<div id="conj-back-float" style="display:none;position:fixed;bottom:calc(62px + env(safe-area-inset-bottom));left:0;right:0;padding:8px 16px;z-index:19;pointer-events:none">
   <button onclick="document.getElementById('conj-back-btn').querySelector('button').click()"
     style="pointer-events:auto;width:100%;max-width:500px;display:block;margin:0 auto;
            background:var(--surface);border:1.5px solid var(--accent);border-radius:14px;
@@ -2479,11 +2822,14 @@
   </button>
 </div>
 
-<div style="position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:7px 20px;display:flex;align-items:center;gap:10px;z-index:20;font-size:12px;color:var(--text3)">
-  <span style="white-space:nowrap">오늘 목표</span>
-  <div style="flex:1;height:4px;background:var(--border);border-radius:100px;overflow:hidden"><div id="daily-bar" style="height:100%;background:var(--accent4);border-radius:100px;transition:width .4s;width:0%"></div></div>
-  <span style="white-space:nowrap"><strong id="daily-done" style="color:var(--accent4)">0</strong>/20</span>
-  <span style="margin-left:8px;white-space:nowrap;color:var(--text3)">복습 대기 <strong id="srs-badge" style="color:var(--accent)">0</strong></span>
+<!-- 하단 그룹 네비게이션 -->
+<div class="bottom-nav">
+  <div class="bn-inner">
+    <button class="bn-btn active" data-group="vocab"    onclick="showGroup('vocab')"><span class="bn-ic">📇</span>단어</button>
+    <button class="bn-btn"        data-group="practice" onclick="showGroup('practice')"><span class="bn-ic">✍️</span>연습</button>
+    <button class="bn-btn"        data-group="grammar"  onclick="showGroup('grammar')"><span class="bn-ic">🧩</span>문법</button>
+    <button class="bn-btn"        data-group="progress" onclick="showGroup('progress')"><span class="bn-ic">📊</span>진도</button>
+  </div>
 </div>
 
 
@@ -12886,8 +13232,36 @@ const allWordsExtended = [...allWords, ...lifeWords, ...extraLifeWords, ...b1Wor
 // ══════════════════════════════════════════════════
 //  DATA SETUP
 // ══════════════════════════════════════════════════
-const WORDS = allWordsExtended;
-const LIFE_CATS  = ['daily','travel','restaurant','transport','hotel'];
+// WORDS: es 기준 중복 제거 (첫 등장 유지) — 원본 데이터 배열은 건드리지 않음
+const WORDS = (() => {
+  const seen = new Set();
+  return allWordsExtended.filter(w => !seen.has(w.es) && seen.add(w.es));
+})();
+const B1_SET = new Set([...b1Words, ...b1GeneralWords, ...b1Essential, ...b1Expand].map(w => w.es));
+const LIFE_CATS            = ['daily','travel','restaurant','transport','hotel'];
+const GENERAL_AFFAIRS_CATS = ['factory_cleaning','factory_equipment','factory_sewing','factory_hardware','factory_laundry'];
+const ACCOUNTING_CATS      = ['factory_accounting','accounting'];
+
+// 시원스쿨 단어장을 카드 형식으로 평탄화 → SRS·퀴즈·검색에서 함께 사용
+function vbType(pos) {
+  if (!pos) return 'phrase';
+  if (pos.startsWith('v') || pos.includes('동사')) return 'verb';
+  if (pos.startsWith('n')) return 'noun';
+  if (pos.startsWith('adj')) return 'adj';
+  if (pos.startsWith('adv')) return 'adv';
+  return 'phrase';
+}
+const VB_WORDS = [];
+vocabBook.forEach(sec => sec.words.forEach((w, i) => VB_WORDS.push({
+  es: w.es, ko: w.ko, pron: '', type: vbType(w.pos), cat: 'siwon',
+  example: w.ex, exampleKo: w.exKo, tip: w.tip, pos: w.pos,
+  cap: sec.cap, unit: sec.unit, idx: i
+})));
+const WORD_BY_ES = new Map();
+WORDS.forEach(w => WORD_BY_ES.set(w.es, w));
+const VB_ONLY = VB_WORDS.filter(w => !WORD_BY_ES.has(w.es));
+VB_ONLY.forEach(w => { if (!WORD_BY_ES.has(w.es)) WORD_BY_ES.set(w.es, w); });
+const ALL_ITEMS = [...WORD_BY_ES.values()];   // 단어 카드 + 시원스쿨 (중복 없는 전체)
 
 const catLabels = {
   all:'전체', verb:'동사', noun:'명사', adj:'형용사', adv:'부사',
@@ -12897,10 +13271,15 @@ const catLabels = {
   general:'일반', factory:'공장', accounting:'💼 회계팀',
   accounting_all:'💼 회계', general_affairs:'🏗️ 총무',
   daily:'☕ 일상생활', travel:'✈️ 여행', restaurant:'🍽️ 식당·음식',
-  transport:'🚌 교통', hotel:'🏨 숙소', emergency:'🆘 긴급상황', life:'🌍 일상·여행'
+  transport:'🚌 교통', hotel:'🏨 숙소', emergency:'🆘 긴급상황', life:'🌍 일상·여행',
+  siwon:'📚 시원스쿨', work:'💼 직장', shopping:'🛒 쇼핑', body:'🧍 신체'
 };
-const typeLabels = { verb:'동사 · verbo', noun:'명사 · sustantivo', adj:'형용사 · adjetivo', adv:'부사 · adverbio' };
-const typeLabelShort = { verb:'동사', noun:'명사', adj:'형용사', adv:'부사' };
+const typeLabels = { verb:'동사 · verbo', noun:'명사 · sustantivo', adj:'형용사 · adjetivo', adv:'부사 · adverbio', phrase:'표현 · expresión' };
+const typeLabelShort = { verb:'동사', noun:'명사', adj:'형용사', adv:'부사', phrase:'표현' };
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+}
 
 // ══════════════════════════════════════════════════
 //  PERSISTENT STORAGE — 모바일/APK 안정화 버전
@@ -12914,103 +13293,131 @@ function lsGet(key, def) {
     const v = localStorage.getItem(k);
     if (v !== null) return JSON.parse(v);
   } catch(e) {}
-  // fallback: 인메모리
   return k in _memStore ? _memStore[k] : def;
 }
 function lsSet(key, val) {
   const k = 'esp_' + key;
-  _memStore[k] = val;  // 항상 메모리에도 저장
-  try {
-    localStorage.setItem(k, JSON.stringify(val));
-  } catch(e) {
-    // localStorage 실패해도 메모리에는 저장됨 (앱 세션 동안 유지)
-  }
+  _memStore[k] = val;
+  try { localStorage.setItem(k, JSON.stringify(val)); } catch(e) {}
 }
 
-let srsData    = lsGet('srs', {});       // {es: {level:0-3, nextReview:timestamp}}
+let srsData    = lsGet('srs', {});       // {es: {level:0-3, iv:일, nextReview:timestamp}}
 let starredArr = lsGet('starred', []);   // [es, es, ...]
 let streakDays = lsGet('streak', []);    // ['2025-01-01', ...]
 let totalScore = lsGet('score', 0);
-let dailyData  = lsGet('daily', { date: '', done: 0 });
+let dailyData  = lsGet('daily', { date: '', done: 0, newCnt: 0 });
+let histData   = lsGet('hist', {});      // {날짜: {d: 학습 횟수, n: 새 단어 수}}
+const settings = Object.assign(
+  { goal: 20, newPerDay: 10, rate: 0.88, hide: true, autoSpeak: false, examDate: '' },
+  lsGet('settings', {})
+);
 
-const TODAY = new Date().toISOString().slice(0, 10);
-if (dailyData.date !== TODAY) dailyData = { date: TODAY, done: 0 };
+function setSetting(key, val) {
+  settings[key] = val;
+  lsSet('settings', settings);
+  renderDaily();
+  if (key === 'examDate' || key === 'goal') renderProgress();
+}
+
+// 날짜는 기기 현지 시간 기준 (UTC 기준이면 과테말라에서 저녁 6시에 날짜가 바뀜)
+const DAY = 86400000;
+function dateStr(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function todayStr() { return dateStr(new Date()); }
+function daysAgoStr(n) { const d = new Date(); d.setDate(d.getDate() - n); return dateStr(d); }
+function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function rollDaily() {
+  const t = todayStr();
+  if (dailyData.date !== t) dailyData = { date: t, done: 0, newCnt: 0 };
+}
+rollDaily();
+
+// 단어 풀 — 카드·퀴즈·받아쓰기·단어장이 같은 기준을 쓰도록 한곳에서 정의
+function wordPool(key) {
+  switch (key) {
+    case 'all':             return WORDS;
+    case 'verb': case 'noun': case 'adj': case 'adv':
+                            return WORDS.filter(w => w.type === key);
+    case 'b1':              return WORDS.filter(w => B1_SET.has(w.es));
+    case 'starred':         return ALL_ITEMS.filter(w => starredArr.includes(w.es));
+    case 'srs_due':         return ALL_ITEMS.filter(w => isDue(w.es));
+    case 'unlearned':       return WORDS.filter(w => !srsData[w.es]);
+    case 'wrong':           { const wd = lsGet('wrongWords', {}); return ALL_ITEMS.filter(w => wd[w.es]); }
+    case 'siwon':           return VB_WORDS;
+    case 'factory':         return WORDS.filter(w => w.cat && w.cat.startsWith('factory'));
+    case 'general_affairs': return WORDS.filter(w => GENERAL_AFFAIRS_CATS.includes(w.cat));
+    case 'accounting_all':  return WORDS.filter(w => ACCOUNTING_CATS.includes(w.cat));
+    case 'life':            return WORDS.filter(w => LIFE_CATS.includes(w.cat));
+    default:                return WORDS.filter(w => w.cat === key);
+  }
+}
 
 // ══════════════════════════════════════════════════
 //  SRS (간격 반복 시스템)
+//  - 평가할 때마다 복습 간격이 늘어남 (알겠음 ×1.8, 쉬움 ×2.5)
+//  - 한 번도 평가하지 않은 단어는 "복습 대기"가 아니라 "새 단어"
 // ══════════════════════════════════════════════════
-const SRS_INTERVALS = [0, 1, 3, 7]; // 일 단위
+function getSRS(es) { return srsData[es] || { level: 0, nextReview: 0 }; }
+function isSeen(es) { return !!srsData[es]; }
+function isDue(es)  { const d = srsData[es]; return !!d && d.nextReview <= Date.now(); }
 
-function getSRS(es) {
-  return srsData[es] || { level: 0, nextReview: 0 };
+function nextInterval(es, rating) {
+  const d = srsData[es];
+  const prev = d ? (d.iv != null ? d.iv : [0, 1, 3, 7][d.level] || 0) : 0;
+  if (rating === 0) return 0;
+  if (rating === 1) return 1;
+  if (rating === 2) return Math.min(120, Math.max(3, Math.round(prev * 1.8)));
+  return Math.min(180, Math.max(7, Math.round(prev * 2.5)));
 }
-function isDue(es) {
-  return getSRS(es).nextReview <= Date.now();
+function ivLabel(iv) {
+  if (!iv) return '다시';
+  return iv < 30 ? iv + '일 후' : Math.round(iv / 30) + '개월 후';
 }
-let _pendingSRS = null;
-const _srsLabels  = ['❌ 모름', '😅 어려움', '👍 알겠음', '⭐ 쉬움'];
-const _srsBorders = ['#f87171', 'var(--accent)', 'var(--accent3)', 'var(--correct)'];
-
-function selectSRS(rating) {
-  // 같은 버튼 다시 누르면 → 선택 취소
-  if (_pendingSRS === rating) {
-    _pendingSRS = null;
-    _resetSRSBtns();
-    return;
-  }
-  _pendingSRS = rating;
-  // 즉시 저장
-  rateSRS(rating);
-  // 선택된 버튼 강조, 나머지 흐리게
-  [0,1,2,3].forEach(i => {
-    const btn = document.getElementById('srs-btn-' + i);
-    if (!btn) return;
-    if (i === rating) {
-      btn.style.opacity = '1';
-      btn.style.outline = '2px solid ' + _srsBorders[i];
-      btn.style.outlineOffset = '2px';
-      btn.style.fontWeight = '800';
-    } else {
-      btn.style.opacity = '0.35';
-      btn.style.outline = 'none';
-      btn.style.fontWeight = '600';
-    }
-  });
-  // 숙련도 점 즉시 업데이트
-  const md = document.getElementById('mastery-dots');
-  if (md) {
-    const card = filteredCards[cardIndex];
-    if (card) md.innerHTML = masteryDots(rating);
-  }
-}
-
-function _resetSRSBtns() {
-  [0,1,2,3].forEach(i => {
-    const btn = document.getElementById('srs-btn-' + i);
-    if (!btn) return;
-    btn.style.opacity = '1';
-    btn.style.outline = 'none';
-    btn.style.fontWeight = '600';
+function updateIvHints(prefix, es) {
+  [0, 1, 2, 3].forEach(r => {
+    const el = document.getElementById(prefix + 'iv-' + r);
+    if (el) el.textContent = ivLabel(nextInterval(es, r));
   });
 }
 
-function rateSRS(rating) {
-  const card = filteredCards[cardIndex];
-  if (!card) return;
-  const d = getSRS(card.es);
-  let newLevel = d.level;
-  if (rating === 0)      newLevel = 0;  // 모름 → level 0
-  else if (rating === 1) newLevel = 1;  // 어려움 → level 1
-  else if (rating === 2) newLevel = 2;  // 알겠음 → level 2
-  else                   newLevel = 3;  // 쉬움 → level 3
-  const days = SRS_INTERVALS[newLevel] || 7;
-  srsData[card.es] = { level: newLevel, nextReview: Date.now() + days * 86400000 };
+// 단어 평가 저장 (단어 카드·시원스쿨 공용)
+function rateWord(es, rating) {
+  const wasNew = !srsData[es];
+  const iv = nextInterval(es, rating);
+  let level = rating;
+  if (rating === 2 && iv >= 21) level = 3;   // 충분히 오래 기억한 단어는 숙달로 승급
+  srsData[es] = { level, iv, nextReview: iv ? startOfToday() + iv * DAY : Date.now() };
   lsSet('srs', srsData);
-  const pts = [0, 5, 10, 15][rating] || 0;
-  addScore(pts);
-  incDailyProgress();
+  addScore([0, 5, 10, 15][rating] || 0);
+  incDailyProgress(wasNew);
   updateStreak();
   updateSRSBadge();
+}
+// 퀴즈·받아쓰기에서 틀린 단어 → 바로 복습 대기로
+function lapseWord(es) {
+  if (!WORD_BY_ES.has(es)) return;
+  const d = srsData[es];
+  srsData[es] = { level: d ? Math.min(d.level, 1) : 0, iv: 0, nextReview: Date.now() };
+  lsSet('srs', srsData);
+  updateSRSBadge();
+}
+function recordWrong(es) {
+  const wd = lsGet('wrongWords', {});
+  wd[es] = (wd[es] || 0) + 1;
+  lsSet('wrongWords', wd);
+}
+function flashSRSBtn(prefix, rating) {
+  [0, 1, 2, 3].forEach(i => {
+    const b = document.getElementById(prefix + 'btn-' + i);
+    if (b) b.classList.toggle('dim', i !== rating);
+  });
+}
+function resetSRSBtns(prefix) {
+  [0, 1, 2, 3].forEach(i => {
+    const b = document.getElementById(prefix + 'btn-' + i);
+    if (b) b.classList.remove('dim');
+  });
 }
 function masteryDots(level) {
   const colors = ['var(--wrong)', 'var(--accent)', 'var(--accent3)', 'var(--correct)'];
@@ -13018,14 +13425,20 @@ function masteryDots(level) {
     `<div style="width:10px;height:10px;border-radius:50%;background:${i <= level ? colors[level] : 'var(--border)'}"></div>`
   ).join('');
 }
+function masteryHtml(es) {
+  return isSeen(es) ? masteryDots(getSRS(es).level) : '<span class="new-badge">NEW</span>';
+}
 function updateSRSBadge() {
-  const n = WORDS.filter(w => isDue(w.es) && getSRS(w.es).level < 3).length;
+  const n = ALL_ITEMS.filter(w => isDue(w.es)).length;
   const el = document.getElementById('srs-badge');
-  if (el) el.textContent = n;
+  if (el) {
+    el.textContent = n;
+    el.parentElement.classList.toggle('has-due', n > 0);
+  }
 }
 
 // ══════════════════════════════════════════════════
-//  점수 & 스트릭
+//  점수 & 스트릭 & 오늘 목표
 // ══════════════════════════════════════════════════
 function addScore(pts) {
   if (!pts) return;
@@ -13033,41 +13446,49 @@ function addScore(pts) {
   lsSet('score', totalScore);
   document.getElementById('totalScore').textContent = totalScore;
 }
+// 실제로 학습했을 때만 오늘 날짜를 기록 (앱을 열기만 한 날은 제외)
 function updateStreak() {
-  if (!streakDays.includes(TODAY)) {
-    // 어제 접속 여부 확인
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    if (streakDays.length > 0 && !streakDays.includes(yesterday)) {
-      // 어제도 없음 = 하루 이상 빠짐 → 전체 초기화
-      streakDays = [];
-    }
-    streakDays.push(TODAY);
+  const t = todayStr();
+  if (!streakDays.includes(t)) {
+    streakDays.push(t);
+    if (streakDays.length > 400) streakDays = streakDays.slice(-400);
     lsSet('streak', streakDays);
   }
+  renderStreak();
+}
+function renderStreak() {
   const el = document.getElementById('streakNum');
   if (el) el.textContent = getStreakCount();
 }
 function getStreakCount() {
-  // 오늘 포함 연속 일수 계산
+  // 오늘 아직 학습 전이면 어제까지의 연속 일수를 보여줌
   let count = 0;
-  for (let i = 0; i < 365; i++) {
-    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-    if (streakDays.includes(d)) {
-      count++;
-    } else {
-      break; // 연속 끊김 (오늘 포함)
-    }
+  for (let i = 0; i < 400; i++) {
+    if (streakDays.includes(daysAgoStr(i))) count++;
+    else if (i > 0) break;
   }
   return count;
 }
-function incDailyProgress() {
+function incDailyProgress(isNew) {
+  rollDaily();
   dailyData.done++;
+  if (isNew === true) dailyData.newCnt = (dailyData.newCnt || 0) + 1;
   lsSet('daily', dailyData);
-  const pct = Math.min(100, Math.round(dailyData.done / 20 * 100));
-  const bar = document.getElementById('daily-bar');
-  const num = document.getElementById('daily-done');
+  histData[dailyData.date] = { d: dailyData.done, n: dailyData.newCnt || 0 };
+  const keys = Object.keys(histData).sort();
+  while (keys.length > 90) delete histData[keys.shift()];
+  lsSet('hist', histData);
+  renderDaily();
+  if (dailyData.done === settings.goal) showToast('🎉 오늘 목표 달성! ¡Buen trabajo!');
+}
+function renderDaily() {
+  const pct = Math.min(100, Math.round(dailyData.done / settings.goal * 100));
+  const bar  = document.getElementById('daily-bar');
+  const num  = document.getElementById('daily-done');
+  const goal = document.getElementById('daily-goal');
   if (bar) bar.style.width = pct + '%';
   if (num) num.textContent = dailyData.done;
+  if (goal) goal.textContent = settings.goal;
 }
 
 // ══════════════════════════════════════════════════
@@ -13077,8 +13498,10 @@ const synth = window.speechSynthesis;
 let esVoice = null;
 let ttsUnlocked = false;   // 안드로이드: 첫 터치 후 TTS 활성화
 let voiceLoadTries = 0;
+function ttsRate() { return settings.rate || 0.88; }
 
 function loadVoices() {
+  if (!synth) return;
   const vs = synth.getVoices();
   if (!vs.length && voiceLoadTries < 10) {
     voiceLoadTries++;
@@ -13091,14 +13514,12 @@ function loadVoices() {
             vs.find(v => v.lang === 'es-ES') ||
             vs.find(v => v.lang.startsWith('es')) || null;
 }
-if (synth.onvoiceschanged !== undefined) {
-  synth.onvoiceschanged = loadVoices;
-}
+if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
 loadVoices();
 
 // 안드로이드: 첫 사용자 터치로 TTS 잠금 해제
 function unlockTTS() {
-  if (ttsUnlocked) return;
+  if (ttsUnlocked || !synth) return;
   ttsUnlocked = true;
   const u = new SpeechSynthesisUtterance('');
   u.volume = 0;
@@ -13108,20 +13529,12 @@ document.addEventListener('touchstart', unlockTTS, { once: true, passive: true }
 document.addEventListener('click', unlockTTS, { once: true });
 
 // 안드로이드 Chrome: speechSynthesis가 백그라운드에서 멈추는 버그 방지
-// pause/resume 은 오히려 끊김 유발 → speaking 체크만 유지
-let synthKeepAlive = null;
-function startSynthKeepAlive() {
-  if (synthKeepAlive) return;
-  synthKeepAlive = setInterval(() => {
-    if (synth.speaking && synth.paused) synth.resume();
-  }, 5000);
-}
-startSynthKeepAlive();
+setInterval(() => { if (synth && synth.speaking && synth.paused) synth.resume(); }, 5000);
 
 let speakTimer = null;  // cancel 후 speak 사이 딜레이용
 
 function speakText(text, btn) {
-  if (!text || text === '—') return;
+  if (!synth || !text || text === '—') return;
   if (!esVoice) loadVoices();
 
   if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
@@ -13129,7 +13542,7 @@ function speakText(text, btn) {
 
   function doSpeak() {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'es-MX'; u.rate = 0.88; u.pitch = 1;
+    u.lang = 'es-MX'; u.rate = ttsRate(); u.pitch = 1;
     if (esVoice) u.voice = esVoice;
     if (btn) {
       btn.classList.add('speaking');
@@ -13137,11 +13550,11 @@ function speakText(text, btn) {
     }
     u.onerror = (e) => {
       if (btn) btn.classList.remove('speaking');
-      if (e.error && e.error !== 'interrupted') {
+      if (e.error && e.error !== 'interrupted' && e.error !== 'canceled') {
         setTimeout(() => {
           try {
             const u2 = new SpeechSynthesisUtterance(text);
-            u2.lang = 'es-MX'; u2.rate = 0.88;
+            u2.lang = 'es-MX'; u2.rate = ttsRate();
             if (esVoice) u2.voice = esVoice;
             synth.speak(u2);
           } catch(err) {}
@@ -13160,35 +13573,100 @@ function speakWord() {
   const card = filteredCards[cardIndex];
   if (card) speakText(card.es, document.getElementById('speak-word-btn'));
 }
-function speakWord2() {
-  const card = filteredCards[cardIndex];
-  if (card) speakText(card.es, document.getElementById('speak-word-btn2'));
-}
 
 // ══════════════════════════════════════════════════
-//  탭 네비게이션
+//  탭 네비게이션 — 하단 4개 그룹 + 상단 하위 탭
 // ══════════════════════════════════════════════════
-function showTab(name, btn) {
+const TAB_GROUP = {
+  cards:'vocab', vocabbook:'vocab', wordlist:'vocab',
+  quiz:'practice', dictation:'practice', listening:'practice', levellisten:'practice',
+  conjugation:'grammar', grammar:'grammar', patterns:'grammar', sentences:'grammar',
+  progress:'progress'
+};
+const groupLastTab = { vocab:'cards', practice:'quiz', grammar:'conjugation', progress:'progress' };
+const tabInited = {};
+let currentTab = 'cards';
+
+function showGroup(group) { showTab(groupLastTab[group] || 'cards'); }
+
+function showTab(name) {
+  if (!TAB_GROUP[name] || !document.getElementById('tab-' + name)) name = 'cards';
+  if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+  try { if (synth) synth.cancel(); } catch(e) {}
+  const group = TAB_GROUP[name];
+  groupLastTab[group] = name;
+  currentTab = name;
+
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
-  if (btn) btn.classList.add('active');
-  if (name === 'quiz')        startQuiz();
+  let activeBtn = null;
+  document.querySelectorAll('.nav .tab').forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle('active', on);
+    t.style.display = t.dataset.group === group ? '' : 'none';
+    if (on) activeBtn = t;
+  });
+  document.querySelector('.nav').style.display = group === 'progress' ? 'none' : '';
+  document.querySelectorAll('.bn-btn').forEach(b => b.classList.toggle('active', b.dataset.group === group));
+
+  // 탭을 다시 열어도 진행 중이던 퀴즈·위치가 초기화되지 않도록 최초 1회만 초기화
+  const first = !tabInited[name];
+  tabInited[name] = true;
+  if (name === 'quiz' && first)      startQuiz();
   if (name === 'conjugation') {
-    // 탭 버튼으로 직접 이동 시 돌아가기 버튼 숨김
     if (!conjFromCards) hideBackBtn();
     initConjugation();
-    conjFromCards = false;  // initConjugation 실행 후에 초기화
+    conjFromCards = false;
   }
-  if (name === 'wordlist')    renderWordTable();
-  if (name === 'dictation')   initDictation();
-  if (name === 'progress')    renderProgress();
-  if (name === 'sentences')   renderSentences();
-  if (name === 'patterns')    renderPatterns();
-  if (name === 'cards')       renderCard();
-  if (name === 'listening')   initListening();
-  if (name === 'grammar')     initGrammar();
-  if (name === 'vocabbook')   initVocabBook();
+  if (name === 'wordlist')           renderWordTable();
+  if (name === 'dictation' && first) initDictation();
+  if (name === 'progress')           renderProgress();
+  if (name === 'sentences' && first) renderSentences();
+  if (name === 'patterns' && first)  renderPatterns();
+  if (name === 'cards')              renderCard();
+  if (name === 'listening' && first) initListening();
+  if (name === 'levellisten' && first) initLevelListen();
+  if (name === 'grammar' && first)   initGrammar();
+  if (name === 'vocabbook')          initVocabBook();
+
+  lsSet('lastTab', name);
+  window.scrollTo(0, 0);
+  if (activeBtn && activeBtn.scrollIntoView) activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+
+// 헤더의 🔁 칩 → 오늘 학습 덱으로 바로 이동
+function goReview() {
+  showTab('cards');
+  selectCat('today');
+}
+
+// 뜻 가리기 (단어 카드·시원스쿨 공용)
+function toggleHide() {
+  settings.hide = !settings.hide;
+  lsSet('settings', settings);
+  syncHideBtns();
+  cardRevealed = false; vbRevealed = false;
+  renderCard();
+  if (tabInited.vocabbook) renderVBCard();
+}
+function syncHideBtns() {
+  document.querySelectorAll('.hide-toggle').forEach(b => {
+    b.classList.toggle('on', settings.hide);
+    b.textContent = settings.hide ? '🙈 뜻 가리기 켜짐' : '👀 뜻 바로 보기';
+  });
+}
+
+// 좌우 스와이프
+function addSwipe(el, onLeft, onRight) {
+  if (!el) return;
+  let x0 = null, y0 = null;
+  el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? onLeft : onRight)();
+  }, { passive: true });
 }
 
 // ══════════════════════════════════════════════════
@@ -14096,14 +14574,14 @@ function lsPlay() {
   // 모바일 안정: setTimeout 대신 onend 체인 방식
   let i = 0;
   function speakNext() {
-    if (i >= d.dialog.length) {
+    if (currentTab !== 'listening' || lsPool[lsIndex] !== d || i >= d.dialog.length) {
       btn.classList.remove('speaking');
       return;
     }
     const line = d.dialog[i++];
     try {
       const u = new SpeechSynthesisUtterance(line.line);
-      u.lang = 'es-MX'; u.rate = 0.82; u.pitch = i % 2 === 0 ? 1.1 : 0.9;
+      u.lang = 'es-MX'; u.rate = ttsRate() * 0.93; u.pitch = i % 2 === 0 ? 1.1 : 0.9;
       if (esVoice) u.voice = esVoice;
       u.onend = () => setTimeout(speakNext, 400);
       u.onerror = () => setTimeout(speakNext, 400);
@@ -14195,103 +14673,670 @@ function lsFinish() {
   nxt.onclick = () => { nxt.textContent = '다음 →'; nxt.onclick = lsNext; initListening(); };
 }
 
+// ══════════════════════════════════════════════════
+//  📶 단계별 듣기 — 데이터
+//  line = [화자, 스페인어, 한국어]   question = [질문, [정답, 오답...], 해설]
+//  ※ 보기 배열의 첫 번째가 항상 정답 (화면에서는 섞어서 표시)
+// ══════════════════════════════════════════════════
+const llW = (t, k, wr, ex) => ({ l:[['', t, k]], q:[['🎧 들은 말의 뜻은?', [k, ...wr], ex || '']] });
+const llN = (t, ans, wr, ex) => ({ l:[['', t, ans]], q:[['🎧 들은 숫자·시간은?', [ans, ...wr], ex || t]] });
+const llS = (t, k, wr, ex) => ({ l:[['', t, k]], q:[['🎧 문장의 뜻은?', [k, ...wr], ex || '']] });
+const llC = (t, k, blank, ans, wr, ex) => ({ l:[['', t, k]], q:[['🎧 빈칸에 들어갈 말은?\n' + blank, [ans, ...wr], ex || '']] });
+const llR = (t, k, ans, wr, ex) => ({ l:[['질문', t, k]], q:[['🎧 질문에 알맞은 대답은?', [ans, ...wr], ex || '']] });
+
+const LL_LEVELS = [
+{ lv:1, icon:'🌱', name:'입문', cefr:'A1', rate:0.8, desc:'짧은 단어·숫자를 천천히 듣고 뜻 고르기', lessons:[
+  { id:'1-1', title:'인사·기본 표현', items:[
+    llW('Buenos días', '좋은 아침이에요', ['좋은 밤 되세요','안녕히 가세요','반가워요'], 'día = 낮/날. 오전 인사'),
+    llW('Buenas tardes', '안녕하세요 (오후 인사)', ['좋은 아침이에요','잘 자요','다음에 봐요'], 'tarde = 오후. 점심 이후~해 질 때까지'),
+    llW('Mucho gusto', '만나서 반가워요', ['정말 감사해요','많이 먹었어요','천만에요'], 'gusto = 기쁨. 처음 만났을 때'),
+    llW('Hasta mañana', '내일 봐요', ['잠깐만요','오늘 봐요','다음 주에 봐요'], 'hasta = ~까지, mañana = 내일'),
+    llW('Con permiso', '실례합니다 (지나갈게요)', ['감사합니다','미안합니다','천만에요'], '사람 앞을 지나가거나 자리를 뜰 때'),
+    llW('De nada', '천만에요', ['아무것도 아니에요','미안해요','괜찮아요?'], 'Gracias에 대한 대답'),
+    llW('¿Cómo está usted?', '어떻게 지내세요? (존댓말)', ['이름이 뭐예요?','어디 계세요?','몇 살이세요?'], 'usted = 당신(존칭). 과테말라에서는 존칭을 많이 써요'),
+    llW('Lo siento mucho', '정말 죄송해요', ['정말 고마워요','많이 느껴요','정말 좋아요'], 'sentir = 느끼다 → Lo siento = 유감이에요/죄송해요'),
+  ]},
+  { id:'1-2', title:'숫자 듣기', items:[
+    llN('quince', '15', ['50','5','14'], 'quince(15) ↔ cincuenta(50) ↔ cinco(5)'),
+    llN('veintiocho', '28', ['38','22','82'], 'veinte(20) + ocho(8)'),
+    llN('cuarenta y seis', '46', ['56','64','36'], 'cuarenta(40) / cincuenta(50) 헷갈리지 않기'),
+    llN('setenta', '70', ['60','17','90'], 'sesenta(60) ↔ setenta(70) — s/t 소리 구분'),
+    llN('noventa y nueve', '99', ['19','89','91'], 'noventa(90) + nueve(9)'),
+    llN('ciento cincuenta', '150', ['115','105','500'], 'ciento(100) + cincuenta(50)'),
+    llN('quinientos', '500', ['50','5,000','400'], 'quinientos = 500 (cincocientos 아님!)'),
+    llN('mil doscientos', '1,200', ['2,100','1,002','200'], 'mil(1000) + doscientos(200)'),
+  ]},
+  { id:'1-3', title:'시간·요일', items:[
+    llN('Son las tres y media', '3:30', ['3:15','2:30','13:00'], 'y media = 30분'),
+    llN('Es la una y cuarto', '1:15', ['1:45','4:01','12:15'], 'y cuarto = 15분. 1시는 Es la una (단수)'),
+    llN('Son las ocho menos diez', '7:50', ['8:10','8:50','10:08'], 'menos diez = 10분 전 → 8시 10분 전'),
+    llW('el lunes', '월요일', ['화요일','목요일','토요일'], 'lunes 월 · martes 화 · miércoles 수 · jueves 목 · viernes 금'),
+    llW('el jueves', '목요일', ['수요일','금요일','일요일'], 'jueves = 목요일'),
+    llW('el fin de semana', '주말', ['월말','다음 주','주중'], 'fin = 끝, semana = 주'),
+    llW('pasado mañana', '모레', ['어제','그저께','내일 아침'], 'pasado mañana = 내일의 다음 날'),
+    llW('en la madrugada', '새벽에', ['정오에','오후에','저녁 늦게'], 'madrugada = 자정~동트기 전'),
+  ]},
+  { id:'1-4', title:'생활 단어', items:[
+    llW('la farmacia', '약국', ['농장','가게','병원'], 'farmacia = 약국'),
+    llW('el mercado', '시장', ['마케팅','회의','바다'], 'mercado = 시장'),
+    llW('la cuenta', '계산서', ['이야기','숫자','계좌 번호'], '식당에서 La cuenta, por favor = 계산서 주세요'),
+    llW('el aguacate', '아보카도', ['물','바나나','감자'], '과테말라 대표 식재료'),
+    llW('la parada de bus', '버스 정류장', ['버스 기사','버스 요금','버스 파업'], 'parada = 정류장 (parar = 멈추다)'),
+    llW('el cajero automático', 'ATM (현금인출기)', ['자동차','계산원','자동문'], 'cajero = 계산원 / cajero automático = ATM'),
+    llW('la llave', '열쇠', ['비','전화','우유'], 'llave(야베) ↔ lluvia(유비아, 비)'),
+    llW('el baño', '화장실', ['목욕탕 요금','은행','침대'], '¿Dónde está el baño? = 화장실 어디예요?'),
+  ]},
+]},
+
+{ lv:2, icon:'🌿', name:'초급', cefr:'A1+', rate:0.85, desc:'짧은 문장을 듣고 뜻·빈칸·대답 고르기', lessons:[
+  { id:'2-1', title:'자기소개 문장', items:[
+    llS('Me llamo Minho y soy de Corea.', '제 이름은 민호이고 한국 출신이에요.', ['민호는 한국에 살고 싶어요.','민호에게 한국에서 전화가 왔어요.','저는 한국에서 민호를 불렀어요.'], 'llamarse = 이름이 ~이다, ser de = ~출신이다'),
+    llS('Vivo en la zona diez desde hace un año.', '1년 전부터 10구역에 살아요.', ['10년 동안 1구역에 살았어요.','내년에 10구역으로 이사해요.','10구역에서 1년 일했어요.'], 'desde hace + 기간 = ~전부터'),
+    llS('Trabajo en una fábrica de ropa.', '옷 공장에서 일해요.', ['옷 가게에서 쇼핑해요.','공장에서 옷을 샀어요.','옷을 만드는 걸 배워요.'], 'fábrica = 공장, ropa = 옷'),
+    llS('Estoy aprendiendo español todos los días.', '매일 스페인어를 배우고 있어요.', ['하루 종일 스페인어를 가르쳐요.','스페인어를 다 배웠어요.','매일 스페인 사람을 만나요.'], 'estar + -ando/-iendo = 진행형'),
+    llS('Tengo dos hijos, un niño y una niña.', '아이가 둘 있어요, 아들 하나 딸 하나.', ['아이 둘이 같이 놀아요.','아들이 둘 있어요.','두 시간 동안 아이를 돌봐요.'], 'niño = 남자아이, niña = 여자아이'),
+    llS('No hablo muy bien, pero entiendo un poco.', '말은 잘 못하지만 조금 이해해요.', ['잘 이해하지 못하지만 조금 말해요.','말을 아주 잘해요.','조금도 이해 못 해요.'], 'hablar = 말하다, entender = 이해하다'),
+  ]},
+  { id:'2-2', title:'가게·식당 문장', items:[
+    llS('¿Cuánto cuesta esta camisa?', '이 셔츠 얼마예요?', ['이 셔츠 몇 개 있어요?','이 셔츠 무슨 색이에요?','이 셔츠 어디서 샀어요?'], 'cuánto cuesta = 얼마예요'),
+    llS('Quisiera una mesa para tres personas.', '세 명 자리 부탁드려요.', ['세 사람이 테이블을 샀어요.','3시에 예약하고 싶어요.','세 번째 테이블로 주세요.'], 'quisiera = ~하고 싶습니다 (공손)'),
+    llS('Sin hielo, por favor.', '얼음 빼 주세요.', ['얼음 많이 주세요.','설탕 빼 주세요.','물 주세요.'], 'sin = ~없이, hielo = 얼음'),
+    llS('¿Aceptan tarjeta de crédito?', '신용카드 되나요?', ['신용카드 잃어버렸어요.','카드 결제는 안 돼요.','현금만 받아요?'], 'aceptar = 받다/수락하다'),
+    llS('Me da una libra de tomates, por favor.', '토마토 1파운드 주세요.', ['토마토 한 개 주세요.','토마토 1킬로 주세요.','토마토 책 주세요.'], '과테말라 시장은 libra(파운드) 단위를 많이 써요'),
+    llS('Está muy caro, ¿me hace un descuento?', '너무 비싸요, 깎아 주실래요?', ['아주 싸네요, 더 살게요.','비싸지만 살게요.','할인은 언제 해요?'], 'descuento = 할인'),
+  ]},
+  { id:'2-3', title:'빈칸 채우기', items:[
+    llC('Necesito comprar agua y pan.', '물과 빵을 사야 해요.', 'Necesito ___ agua y pan.', 'comprar', ['cambiar','cocinar','cortar'], 'comprar = 사다'),
+    llC('Mi oficina está en el tercer piso.', '제 사무실은 3층에 있어요.', 'Mi oficina está en el ___ piso.', 'tercer', ['primer','cuarto','segundo'], 'tercer = 세 번째 (tercero가 남성명사 앞에서 줄어듦)'),
+    llC('Ayer llovió toda la tarde.', '어제 오후 내내 비가 왔어요.', 'Ayer ___ toda la tarde.', 'llovió', ['llegó','llamó','lloró'], 'llover = 비가 오다 → 과거 llovió'),
+    llC('¿Puede hablar más despacio, por favor?', '좀 더 천천히 말씀해 주실래요?', '¿Puede hablar más ___, por favor?', 'despacio', ['después','despierto','deprisa'], 'despacio = 천천히 ↔ deprisa = 빨리'),
+    llC('Vamos a almorzar a las doce.', '12시에 점심 먹으러 가요.', 'Vamos a ___ a las doce.', 'almorzar', ['amanecer','almacenar','acostar'], 'almorzar = 점심을 먹다'),
+    llC('El paquete llega el miércoles.', '소포는 수요일에 도착해요.', 'El paquete llega el ___.', 'miércoles', ['martes','viernes','mes'], 'miércoles = 수요일'),
+  ]},
+  { id:'2-4', title:'질문 듣고 대답 고르기', items:[
+    llR('¿De dónde eres?', '어디 출신이에요?', 'Soy de Corea del Sur.', ['Estoy en la oficina.','Tengo treinta años.','Me llamo Minho.'], 'de dónde = 어디로부터 → 출신을 묻는 질문'),
+    llR('¿Qué hora es?', '몇 시예요?', 'Son las cuatro y diez.', ['Es martes.','Tengo cuatro horas.','Hace calor.'], 'Qué hora es = 몇 시'),
+    llR('¿Cuántos años tienes?', '몇 살이에요?', 'Tengo treinta y cinco.', ['Vivo aquí hace cinco años.','Tengo dos hermanos.','Es el año 2026.'], 'tener + 숫자 + años = ~살이다'),
+    llR('¿Qué quieres tomar?', '뭐 마실래요?', 'Un café con leche, por favor.', ['Tomo el bus número cinco.','Quiero ir a casa.','Me gusta tomar fotos.'], 'tomar = 마시다/타다/찍다. 문맥상 음료'),
+    llR('¿Dónde queda el banco?', '은행이 어디 있어요?', 'Está a dos cuadras, a la derecha.', ['Abre a las nueve.','Tengo una cuenta allí.','Sí, me quedo aquí.'], 'quedar = (장소가) 위치하다. cuadra = 블록'),
+    llR('¿Te gusta la comida guatemalteca?', '과테말라 음식 좋아해요?', 'Sí, me encantan los frijoles.', ['Sí, soy guatemalteco.','No, no tengo hambre ahora.','Sí, cocino a las siete.'], 'me encanta(n) = 정말 좋아해요'),
+  ]},
+]},
+
+{ lv:3, icon:'🌳', name:'기초', cefr:'A2', rate:0.92, desc:'2~4줄 짧은 대화 듣고 핵심 정보 찾기', lessons:[
+  { id:'3-1', title:'식당·카페 대화', items:[
+    { l:[['A','¿Qué le traigo?','무엇을 가져다 드릴까요?'],['B','Un pollo asado con arroz, por favor.','구운 닭고기에 밥 주세요.'],['A','¿Y para tomar?','마실 건요?'],['B','Una limonada sin azúcar.','설탕 없는 레모네이드요.']],
+      q:[['손님이 주문한 음료는?', ['설탕 없는 레모네이드','설탕 넣은 레모네이드','커피','오렌지 주스'], 'limonada sin azúcar = 설탕 없는 레모네이드']] },
+    { l:[['A','Disculpe, este café está frío.','실례지만, 이 커피가 식었어요.'],['B','Lo siento mucho. Le traigo otro ahora mismo.','정말 죄송합니다. 지금 바로 다른 걸 가져다 드릴게요.']],
+      q:[['손님의 불만은 무엇인가요?', ['커피가 식었다','커피가 너무 달다','커피가 늦게 나왔다','주문과 다른 커피가 나왔다'], 'frío = 차가운. ahora mismo = 지금 당장']] },
+    { l:[['A','La cuenta, por favor.','계산서 주세요.'],['B','Son ciento veinte quetzales.','120케찰입니다.'],['A','¿La propina está incluida?','팁 포함인가요?'],['B','No, la propina es aparte.','아니요, 팁은 별도예요.']],
+      q:[['맞는 내용은?', ['120케찰이고 팁은 별도','120케찰이고 팁 포함','220케찰이고 팁 포함','112케찰이고 팁은 별도'], 'aparte = 별도로, incluida = 포함된']] },
+    { l:[['A','¿Tienen mesa en la terraza?','테라스에 자리 있어요?'],['B','En este momento no. Hay que esperar unos veinte minutos.','지금은 없어요. 20분 정도 기다리셔야 해요.'],['A','Está bien, esperamos.','괜찮아요, 기다릴게요.']],
+      q:[['손님은 어떻게 하기로 했나요?', ['20분 기다린다','안쪽 자리에 앉는다','다른 식당에 간다','2시에 다시 온다'], 'hay que = ~해야 한다, esperamos = 기다릴게요']] },
+    { l:[['A','¿Qué me recomienda?','뭘 추천하세요?'],['B','El pepián es la especialidad de la casa.','페피안이 저희 가게 대표 메뉴예요.'],['A','¿Es picante?','매워요?'],['B','Un poquito, pero muy sabroso.','조금요, 그래도 아주 맛있어요.']],
+      q:[['페피안에 대한 설명으로 맞는 것은?', ['조금 맵지만 맛있다','전혀 맵지 않다','아주 매워서 비추천','오늘은 안 된다'], 'especialidad de la casa = 가게 대표 메뉴. picante = 매운']] },
+  ]},
+  { id:'3-2', title:'교통·길 찾기', items:[
+    { l:[['A','¿Cuánto me cobra a la zona cuatro?','4구역까지 얼마예요?'],['B','Cuarenta quetzales.','40케찰이요.'],['A','¿Me lo deja en treinta y cinco?','35케찰에 해 주실래요?'],['B','Está bien, súbase.','좋아요, 타세요.']],
+      q:[['최종 요금은?', ['35케찰','40케찰','30케찰','45케찰'], 'dejar en + 금액 = ~로 깎아 주다. súbase = 타세요']] },
+    { l:[['A','Perdón, ¿cómo llego al centro comercial?','실례지만 쇼핑몰에 어떻게 가요?'],['B','Siga recto dos cuadras y luego doble a la izquierda.','두 블록 직진한 다음 왼쪽으로 도세요.']],
+      q:[['길 안내 내용은?', ['두 블록 직진 후 좌회전','두 블록 직진 후 우회전','한 블록 직진 후 좌회전','바로 좌회전 후 두 블록'], 'seguir recto = 직진, doblar a la izquierda = 좌회전']] },
+    { l:[['A','¿A qué hora sale el bus para Antigua?','안티구아행 버스 몇 시에 출발해요?'],['B','Sale cada media hora. El próximo sale a las once y media.','30분마다 있어요. 다음 버스는 11시 30분이에요.']],
+      q:[['다음 버스 시간은?', ['11:30','11:00','12:30','10:30'], 'cada media hora = 30분마다']] },
+    { l:[['A','Hay mucho tráfico en la Roosevelt.','루즈벨트 도로에 차가 많이 막혀요.'],['B','Entonces vamos por el Periférico.','그럼 페리페리코로 가요.'],['A','Buena idea, es más rápido a esta hora.','좋은 생각이에요, 이 시간엔 그게 더 빨라요.']],
+      q:[['두 사람은 어떻게 하기로 했나요?', ['다른 길(페리페리코)로 간다','루즈벨트 도로로 간다','나중에 출발한다','버스를 탄다'], 'por = ~을 통해서. tráfico = 교통 체증']] },
+    { l:[['A','¿Este bus pasa por el aeropuerto?','이 버스 공항 지나가요?'],['B','No, tiene que bajarse en la próxima parada y tomar el número diez.','아니요, 다음 정류장에서 내려서 10번을 타세요.']],
+      q:[['공항에 가려면?', ['다음 정류장에서 내려 10번 버스 타기','이 버스를 계속 타기','10번째 정류장에서 내리기','택시로 갈아타기'], 'bajarse = 내리다, próxima parada = 다음 정류장']] },
+  ]},
+  { id:'3-3', title:'쇼핑·시장', items:[
+    { l:[['A','¿A cómo están los mangos?','망고 얼마예요?'],['B','A cinco quetzales cada uno, o tres por doce.','하나에 5케찰, 세 개에 12케찰이에요.'],['A','Deme seis, por favor.','여섯 개 주세요.']],
+      q:[['망고 6개는 얼마일까요?', ['24케찰','30케찰','12케찰','36케찰'], 'tres por doce = 3개에 12케찰 → 6개 = 24케찰']] },
+    { l:[['A','¿Tiene esta blusa en talla mediana?','이 블라우스 M 사이즈 있어요?'],['B','En mediana solo la tengo en azul.','M은 파란색만 있어요.'],['A','Ah, prefiero la roja. Gracias de todos modos.','아, 빨간색이 좋은데요. 어쨌든 감사해요.']],
+      q:[['손님은 결국 어떻게 했나요?', ['사지 않았다','파란색 M을 샀다','빨간색 M을 샀다','빨간색 L을 샀다'], 'de todos modos = 어쨌든 → 사지 않고 인사']] },
+    { l:[['A','Quiero devolver estos zapatos. Me quedan pequeños.','이 신발 반품하고 싶어요. 작아요.'],['B','¿Trae el recibo?','영수증 가져오셨어요?'],['A','Sí, aquí está.','네, 여기 있어요.']],
+      q:[['반품 이유는?', ['신발이 작아서','신발이 커서','색이 마음에 안 들어서','신발에 흠이 있어서'], 'quedar pequeño = (옷·신발이) 작다. recibo = 영수증']] },
+    { l:[['A','¿Hasta qué hora abren hoy?','오늘 몇 시까지 열어요?'],['B','Hoy cerramos temprano, a las seis, porque es domingo.','오늘은 일요일이라 6시에 일찍 닫아요.']],
+      q:[['오늘 가게가 닫는 시간은?', ['6시','7시','9시','16시'], 'cerrar temprano = 일찍 닫다']] },
+    { l:[['A','Busco un cargador para este teléfono.','이 전화기 충전기 찾아요.'],['B','Ese modelo se nos acabó. Viene más el lunes.','그 모델은 다 떨어졌어요. 월요일에 더 들어와요.']],
+      q:[['점원의 말은?', ['지금 재고가 없고 월요일에 입고된다','다른 모델을 추천한다','월요일에 문을 닫는다','충전기는 팔지 않는다'], 'acabarse = 다 떨어지다']] },
+  ]},
+  { id:'3-4', title:'직장 대화', items:[
+    { l:[['A','Mañana no puedo venir. Tengo cita con el médico.','내일 못 와요. 병원 예약이 있어요.'],['B','Está bien, pero avísele a su supervisor.','알겠어요, 그런데 감독자에게 알려 주세요.']],
+      q:[['내일 결근 이유는?', ['병원 예약','가족 행사','은행 업무','교육 참석'], 'cita con el médico = 병원 예약. avisar = 알리다']] },
+    { l:[['A','¿Ya llegó el material?','자재 도착했어요?'],['B','Llegó solo la mitad. El resto llega el viernes.','절반만 왔어요. 나머지는 금요일에 와요.']],
+      q:[['자재 상황은?', ['절반만 도착, 나머지는 금요일','전부 도착','아무것도 안 옴','금요일에 절반이 옴'], 'la mitad = 절반, el resto = 나머지']] },
+    { l:[['A','¿Me puede ayudar con estas cajas?','이 상자들 좀 도와주실래요?'],['B','Ahorita no, estoy en una llamada. En cinco minutos le ayudo.','지금은 안 돼요, 통화 중이에요. 5분 뒤에 도와드릴게요.']],
+      q:[['B가 바로 도와주지 못하는 이유는?', ['통화 중이라서','점심시간이라서','상자가 무거워서','퇴근해서'], 'ahorita = 지금 (과테말라/중미에서 자주 씀). llamada = 통화']] },
+    { l:[['A','La reunión se cambió para el jueves a las dos.','회의가 목요일 2시로 바뀌었어요.'],['B','¿En la misma sala?','같은 회의실이에요?'],['A','No, en la sala grande del primer piso.','아니요, 1층 큰 회의실이요.']],
+      q:[['변경된 회의 정보는?', ['목요일 2시, 1층 큰 회의실','목요일 2시, 같은 회의실','화요일 2시, 1층 큰 회의실','목요일 12시, 2층 회의실'], 'se cambió para = ~로 변경됐다']] },
+    { l:[['A','Hoy hay que trabajar dos horas extra.','오늘 두 시간 잔업해야 해요.'],['B','¿Hasta qué hora, entonces?','그럼 몇 시까지요?'],['A','Hasta las siete. La salida normal es a las cinco.','7시까지요. 정상 퇴근은 5시예요.']],
+      q:[['오늘 퇴근 시간은?', ['7시','5시','2시','9시'], 'horas extra = 초과 근무. salida = 퇴근']] },
+  ]},
+]},
+
+{ lv:4, icon:'🏔️', name:'중급', cefr:'B1', rate:1.0, desc:'긴 대화를 듣고 문제 2개 풀기', lessons:[
+  { id:'4-1', title:'전화 통화', items:[
+    { l:[['A','Buenas tardes, Clínica San José, ¿en qué le puedo servir?','안녕하세요, 산호세 클리닉입니다. 무엇을 도와드릴까요?'],['B','Quisiera hacer una cita con el doctor Morales.','모랄레스 선생님 진료 예약을 하고 싶어요.'],['A','El doctor tiene espacio el martes a las nueve o el miércoles a las cuatro.','화요일 9시나 수요일 4시에 가능합니다.'],['B','El martes no puedo porque trabajo. Mejor el miércoles.','화요일은 일해서 안 돼요. 수요일이 좋겠어요.'],['A','Perfecto. Por favor, venga quince minutos antes.','좋습니다. 15분 일찍 와 주세요.']],
+      q:[['예약한 시간은?', ['수요일 4시','화요일 9시','수요일 9시','화요일 4시'], 'Mejor el miércoles = 수요일이 낫겠어요 → 수요일 4시'],
+         ['병원에서 부탁한 것은?', ['15분 일찍 오기','신분증 가져오기','전날 전화하기','금식하기'], 'venga quince minutos antes = 15분 전에 오세요']] },
+    { l:[['A','Aló, ¿hablo con el señor Kim?','여보세요, 김 선생님이세요?'],['B','Sí, con él habla.','네, 접니다.'],['A','Le llamo del banco. Su tarjeta nueva ya está lista.','은행에서 전화드렸습니다. 새 카드가 준비됐어요.'],['B','¿Puedo recogerla hoy?','오늘 찾으러 가도 되나요?'],['A','Sí, hasta las cinco. No olvide traer su pasaporte.','네, 5시까지요. 여권 꼭 가져오세요.']],
+      q:[['전화한 곳은?', ['은행','병원','우체국','회사'], 'Le llamo del banco = 은행에서 전화드립니다'],
+         ['카드를 찾으려면 무엇이 필요한가요?', ['여권','통장','영수증','사진'], 'No olvide traer su pasaporte = 여권 가져오는 것 잊지 마세요']] },
+    { l:[['A','Hola, llamo por el apartamento que anunciaron.','안녕하세요, 광고하신 아파트 때문에 전화했어요.'],['B','Sí, todavía está disponible. Son cuatro mil quinientos al mes.','네, 아직 있어요. 월 4,500이에요.'],['A','¿Incluye agua y luz?','수도·전기 포함인가요?'],['B','El agua sí, pero la luz se paga aparte.','수도는 포함, 전기는 별도로 내요.'],['A','¿Lo puedo ver mañana en la tarde?','내일 오후에 볼 수 있을까요?']],
+      q:[['월세에 포함된 것은?', ['수도','전기','수도와 전기 모두','아무것도 없음'], 'El agua sí, la luz aparte'],
+         ['월세는 얼마인가요?', ['4,500','4,050','5,400','1,500'], 'cuatro mil quinientos = 4,500']] },
+    { l:[['A','Disculpe, se cortó la llamada.','죄송해요, 통화가 끊겼어요.'],['B','No se preocupe. Le decía que el pedido va a llegar con retraso.','괜찮아요. 주문이 늦게 도착한다고 말씀드리던 중이었어요.'],['A','¿Cuántos días de retraso?','며칠이나 늦어요?'],['B','Unos tres días. Hubo un problema en la aduana.','3일 정도요. 세관에 문제가 있었어요.']],
+      q:[['주문이 늦어지는 이유는?', ['세관 문제','날씨 문제','재고 부족','주소 오류'], 'aduana = 세관'],
+         ['얼마나 늦어지나요?', ['약 3일','약 3주','약 1일','약 13일'], 'unos tres días = 3일쯤']] },
+  ]},
+  { id:'4-2', title:'공장·업무', items:[
+    { l:[['감독','Esta semana tenemos que entregar cinco mil piezas.','이번 주에 5천 장을 납품해야 해요.'],['직원','¿Para cuándo exactamente?','정확히 언제까지요?'],['감독','Para el viernes. El camión sale a las seis de la mañana.','금요일까지요. 트럭이 아침 6시에 출발해요.'],['직원','Entonces vamos a necesitar trabajar el sábado también.','그럼 토요일에도 일해야겠네요.'],['감독','No, si terminamos el jueves en la noche, no hace falta.','아니요, 목요일 밤까지 끝내면 필요 없어요.']],
+      q:[['납품 수량은?', ['5,000장','500장','1,500장','6,000장'], 'cinco mil piezas = 5천 장'],
+         ['감독의 의견은?', ['목요일 밤까지 끝내면 토요일 근무는 필요 없다','토요일에도 반드시 일해야 한다','금요일 아침 6시까지 일해야 한다','납품을 다음 주로 미룬다'], 'no hace falta = 필요 없다']] },
+    { l:[['A','La máquina tres está haciendo un ruido raro.','3번 기계에서 이상한 소리가 나요.'],['B','¿Desde cuándo?','언제부터요?'],['A','Desde esta mañana. Ya la apagamos por seguridad.','오늘 아침부터요. 안전을 위해 이미 껐어요.'],['B','Bien hecho. Voy a llamar al técnico para que la revise hoy.','잘했어요. 오늘 점검하도록 기술자를 부를게요.']],
+      q:[['3번 기계의 문제는?', ['이상한 소리가 난다','전원이 안 켜진다','기름이 샌다','너무 느리다'], 'ruido raro = 이상한 소리'],
+         ['B는 무엇을 하겠다고 했나요?', ['기술자를 부른다','기계를 직접 고친다','기계를 새로 산다','내일 확인한다'], 'llamar al técnico = 기술자를 부르다, revisar = 점검하다']] },
+    { l:[['A','Revisé las facturas del mes y falta una.','이번 달 송장을 확인했는데 하나가 빠졌어요.'],['B','¿De qué proveedor?','어느 공급업체요?'],['A','De la empresa de hilos. Es por ocho mil quetzales.','실 업체요. 8천 케찰짜리예요.'],['B','Les escribo hoy para que nos manden una copia.','오늘 사본 보내 달라고 메일 쓸게요.']],
+      q:[['빠진 송장은 어느 업체 것인가요?', ['실 업체','원단 업체','운송 업체','포장 업체'], 'hilo = 실'],
+         ['해결 방법은?', ['업체에 사본을 요청한다','송장을 다시 만든다','결제를 취소한다','다음 달로 넘긴다'], 'que nos manden una copia = 사본을 보내 달라고']] },
+    { l:[['인사','A partir del lunes, el horario de almuerzo cambia.','월요일부터 점심시간이 바뀝니다.'],['직원','¿Cómo va a quedar?','어떻게 되나요?'],['인사','La línea uno almuerza a las doce y la línea dos a las doce y media.','1라인은 12시, 2라인은 12시 반에 점심을 먹어요.'],['직원','¿Y sigue siendo de cuarenta y cinco minutos?','그리고 여전히 45분인가요?'],['인사','No, ahora es de una hora completa.','아니요, 이제 꼬박 1시간이에요.']],
+      q:[['2라인 점심 시작 시간은?', ['12:30','12:00','13:00','12:45'], 'a las doce y media = 12시 30분'],
+         ['바뀐 점심시간 길이는?', ['1시간','45분','30분','1시간 30분'], 'una hora completa = 꼬박 1시간']] },
+  ]},
+  { id:'4-3', title:'병원·관공서', items:[
+    { l:[['의사','¿Qué síntomas tiene?','어떤 증상이 있으세요?'],['환자','Me duele la garganta y tengo fiebre desde anoche.','목이 아프고 어젯밤부터 열이 나요.'],['의사','Le voy a recetar unas pastillas. Tómelas cada ocho horas durante cinco días.','약을 처방해 드릴게요. 8시간마다 5일 동안 드세요.'],['환자','¿Puedo ir a trabajar?','일하러 가도 되나요?'],['의사','Mejor descanse dos días.','이틀은 쉬는 게 좋아요.']],
+      q:[['환자의 증상은?', ['인후통과 열','두통과 기침','복통과 설사','허리 통증'], 'garganta = 목(구멍), fiebre = 열'],
+         ['약 복용 방법은?', ['8시간마다, 5일간','하루 8번, 5일간','5시간마다, 8일간','하루 한 번, 2일간'], 'cada ocho horas durante cinco días']] },
+    { l:[['A','Vengo a renovar mi permiso de residencia.','거주 허가를 갱신하러 왔어요.'],['B','¿Trae la fotocopia del pasaporte y la constancia de trabajo?','여권 사본과 재직 증명서 가져오셨어요?'],['A','Traigo el pasaporte, pero me falta la constancia.','여권은 가져왔는데 재직 증명서가 없어요.'],['B','Sin la constancia no podemos recibir los papeles. Regrese cuando la tenga.','재직 증명서 없이는 서류 접수가 안 돼요. 준비되면 다시 오세요.']],
+      q:[['방문 목적은?', ['거주 허가 갱신','여권 발급','운전면허 신청','세금 납부'], 'renovar = 갱신하다, permiso de residencia = 거주 허가'],
+         ['접수가 안 된 이유는?', ['재직 증명서가 없어서','여권 사본이 없어서','사진이 없어서','수수료를 안 내서'], 'me falta la constancia = 증명서가 없다']] },
+    { l:[['약사','Este medicamento no se puede tomar con el estómago vacío.','이 약은 빈속에 드시면 안 돼요.'],['손님','¿Entonces después de comer?','그럼 식후에요?'],['약사','Exacto, y no tome alcohol mientras lo esté tomando.','맞아요, 그리고 복용하는 동안 술은 드시지 마세요.']],
+      q:[['약 먹는 방법은?', ['식후에 먹는다','빈속에 먹는다','자기 전에 먹는다','식전에 먹는다'], 'estómago vacío = 빈속'],
+         ['주의 사항은?', ['복용 중 술 금지','운전 금지','커피 금지','햇빛 피하기'], 'no tome alcohol = 술 마시지 마세요']] },
+    { l:[['A','Buenos días, quiero abrir una cuenta en dólares.','안녕하세요, 달러 계좌를 열고 싶어요.'],['B','Con gusto. ¿Es usted extranjero?','네. 외국인이세요?'],['A','Sí, soy coreano, pero trabajo aquí.','네, 한국인인데 여기서 일해요.'],['B','Entonces necesito su pasaporte, un recibo de luz y un depósito mínimo de cien dólares.','그럼 여권, 전기 요금 영수증, 최소 입금액 100달러가 필요합니다.']],
+      q:[['어떤 계좌를 열려고 하나요?', ['달러 계좌','케찰 계좌','적금 계좌','법인 계좌'], 'cuenta en dólares = 달러 계좌'],
+         ['필요한 것이 아닌 것은?', ['재직 증명서','여권','전기 요금 영수증','100달러 입금'], 'pasaporte, recibo de luz, depósito mínimo de cien dólares만 언급']] },
+  ]},
+]},
+
+{ lv:5, icon:'🚀', name:'실전', cefr:'B1+', rate:1.05, desc:'안내방송·음성메시지·뉴스를 자연 속도로', lessons:[
+  { id:'5-1', title:'안내방송·공지', items:[
+    { l:[['안내방송','Atención, señores pasajeros. El vuelo seiscientos doce con destino a San Salvador tiene un retraso de cuarenta minutos. La nueva hora de salida es a las tres y veinte. El abordaje será por la puerta número ocho. Gracias por su comprensión.','승객 여러분께 알려 드립니다. 산살바도르행 612편이 40분 지연됩니다. 새 출발 시간은 3시 20분입니다. 탑승은 8번 게이트에서 합니다. 양해해 주셔서 감사합니다.']],
+      q:[['지연 시간은?', ['40분','14분','4시간','20분'], 'un retraso de cuarenta minutos'],
+         ['새 출발 시간은?', ['3:20','2:40','3:40','2:20'], 'las tres y veinte'],
+         ['탑승 게이트는?', ['8번','6번','12번','18번'], 'la puerta número ocho']] },
+    { l:[['공지','Se les informa a todos los trabajadores que el próximo lunes no habrá servicio de transporte de la empresa por mantenimiento de los buses. Les pedimos llegar por sus propios medios. Quienes presenten el recibo del taxi o del bus recibirán el reembolso con su próximo pago.','모든 직원에게 알립니다. 다음 주 월요일은 버스 정비로 회사 통근 버스가 운행하지 않습니다. 각자 출근해 주시기 바랍니다. 택시나 버스 영수증을 제출하시는 분은 다음 급여 때 환급받습니다.']],
+      q:[['월요일에 무슨 일이 있나요?', ['통근 버스 운행 중단','공장 휴무','급여 지급','버스 노선 변경'], 'no habrá servicio de transporte = 통근 차량 운행 없음'],
+         ['교통비를 돌려받으려면?', ['영수증을 제출한다','인사팀에 전화한다','출근 기록을 남긴다','회사 버스를 예약한다'], 'presentar el recibo = 영수증을 내다, reembolso = 환급']] },
+    { l:[['안내방송','Estimados clientes, les recordamos que el supermercado cerrará en quince minutos. Por favor, diríjanse a las cajas. Las cajas rápidas atienden compras de hasta diez productos. Además, mañana tenemos dos por uno en todos los lácteos.','고객 여러분, 슈퍼마켓이 15분 후에 문을 닫습니다. 계산대로 가 주세요. 빠른 계산대는 10개 이하 구매만 받습니다. 또한 내일은 모든 유제품 1+1 행사가 있습니다.']],
+      q:[['몇 분 후에 문을 닫나요?', ['15분','50분','5분','10분'], 'en quince minutos'],
+         ['내일 행사 품목은?', ['유제품','과일','빵','음료'], 'lácteos = 유제품, dos por uno = 1+1']] },
+    { l:[['안내방송','Por motivos de seguridad, el ascensor del edificio estará fuera de servicio desde el miércoles hasta el viernes. Durante esos días, utilicen las escaleras del lado norte. Las escaleras del lado sur también se están reparando. Disculpen las molestias.','안전상의 이유로 건물 엘리베이터가 수요일부터 금요일까지 운행하지 않습니다. 그 기간 동안 북쪽 계단을 이용해 주세요. 남쪽 계단도 보수 중입니다. 불편을 드려 죄송합니다.']],
+      q:[['엘리베이터 운행 중단 기간은?', ['수요일~금요일','월요일~수요일','금요일 하루','다음 주 내내'], 'desde el miércoles hasta el viernes'],
+         ['이용 가능한 곳은?', ['북쪽 계단','남쪽 계단','화물 엘리베이터','옆 건물'], 'lado norte = 북쪽. 남쪽 계단(lado sur)은 수리 중']] },
+  ]},
+  { id:'5-2', title:'음성 메시지', items:[
+    { l:[['카를라','Hola, habla Carla de recursos humanos. Le llamaba porque falta su firma en el contrato nuevo. ¿Podría pasar por mi oficina mañana antes de las once? Si no puede, avíseme y se lo mando por correo. Gracias.','안녕하세요, 인사팀 카를라입니다. 새 계약서에 서명이 빠져서 전화드렸어요. 내일 11시 전에 제 사무실에 들러 주실 수 있을까요? 안 되시면 알려 주세요, 메일로 보내 드릴게요. 감사합니다.']],
+      q:[['전화한 이유는?', ['계약서에 서명이 빠져서','급여가 잘못돼서','휴가 신청 때문에','면접 일정 때문에'], 'falta su firma = 서명이 빠졌다'],
+         ['못 갈 경우 어떻게 하나요?', ['알려 주면 메일로 보내 준다','오후에 가면 된다','다음 주에 간다','팩스로 보낸다'], 'se lo mando por correo = 메일로 보내 드릴게요']] },
+    { l:[['정비소','Buenas tardes, le habla Jorge del taller. Ya revisamos su carro. El problema eran los frenos, hay que cambiarlos. El costo sería de mil doscientos quetzales con mano de obra incluida. Si está de acuerdo, lo tenemos listo para el jueves.','안녕하세요, 정비소의 호르헤입니다. 차 점검을 마쳤습니다. 문제는 브레이크였고 교체해야 합니다. 공임 포함 1,200케찰입니다. 동의하시면 목요일까지 준비해 두겠습니다.']],
+      q:[['차의 문제는?', ['브레이크','타이어','배터리','엔진 오일'], 'frenos = 브레이크'],
+         ['수리 비용은?', ['공임 포함 1,200케찰','공임 별도 1,200케찰','2,100케찰','1,020케찰'], 'mano de obra incluida = 공임 포함']] },
+    { l:[['루이스','Hola, soy Luis. Oye, al final no vamos a Panajachel el sábado porque va a llover mucho. Lo dejamos para el otro fin de semana. Pero el domingo hay un almuerzo en mi casa a la una. Trae a tu familia si quieres.','안녕, 루이스야. 있잖아, 토요일에 비가 많이 온대서 결국 파나하첼은 안 가. 다음 주말로 미루자. 그런데 일요일 1시에 우리 집에서 점심 모임이 있어. 원하면 가족도 데려와.']],
+      q:[['여행이 취소된 이유는?', ['비가 많이 와서','차가 고장 나서','일이 생겨서','숙소가 없어서'], 'va a llover mucho = 비가 많이 올 것이다'],
+         ['일요일 계획은?', ['1시에 루이스 집에서 점심','파나하첼 여행','1시에 식당에서 저녁','가족 여행'], 'un almuerzo en mi casa a la una']] },
+    { l:[['학교','Buenos días, le llamamos del colegio de su hijo. Hoy salen más temprano, a las doce, por una reunión de profesores. Por favor, recójalo a esa hora en la puerta principal. Si tiene alguna pregunta, llame a la secretaría.','안녕하세요, 아드님 학교입니다. 오늘 교사 회의 때문에 12시에 일찍 하교합니다. 그 시간에 정문에서 데려가 주세요. 문의 사항은 교무실로 전화 주세요.']],
+      q:[['오늘 일찍 하교하는 이유는?', ['교사 회의','학교 행사','날씨','공사'], 'reunión de profesores = 교사 회의'],
+         ['어디서 아이를 데려가야 하나요?', ['정문','후문','교무실','운동장'], 'la puerta principal = 정문']] },
+  ]},
+  { id:'5-3', title:'뉴스·일기예보', items:[
+    { l:[['일기예보','Para mañana se espera un día soleado en la capital por la mañana, con una temperatura máxima de veintiséis grados. Sin embargo, por la tarde aumentará la nubosidad y hay probabilidad de lluvias fuertes después de las cuatro. Se recomienda salir con paraguas.','내일 수도는 오전에 맑고 최고 기온은 26도로 예상됩니다. 그러나 오후에는 구름이 많아지고 4시 이후 강한 비가 올 가능성이 있습니다. 우산을 챙기시길 권합니다.']],
+      q:[['내일 오전 날씨는?', ['맑음','비','흐림','바람'], 'soleado = 화창한'],
+         ['최고 기온은?', ['26도','16도','36도','22도'], 'veintiséis grados'],
+         ['비가 올 가능성이 있는 시간은?', ['오후 4시 이후','오전 내내','밤 12시 이후','오후 2시 전'], 'después de las cuatro']] },
+    { l:[['뉴스','El gobierno anunció que a partir del próximo mes el salario mínimo subirá un cinco por ciento. La medida beneficiará a más de un millón de trabajadores. Sin embargo, algunos empresarios dicen que el aumento es difícil para las empresas pequeñas.','정부는 다음 달부터 최저임금을 5% 인상한다고 발표했습니다. 이 조치는 100만 명 이상의 근로자에게 혜택을 줄 것입니다. 그러나 일부 기업인들은 소규모 기업에게는 인상이 부담스럽다고 말합니다.']],
+      q:[['최저임금 인상률은?', ['5%','15%','50%','0.5%'], 'un cinco por ciento'],
+         ['일부 기업인의 의견은?', ['소규모 기업에게 부담이다','인상 폭이 너무 작다','시행을 앞당겨야 한다','모든 기업이 환영한다'], 'es difícil para las empresas pequeñas']] },
+    { l:[['뉴스','Debido a los trabajos en la carretera a El Salvador, desde este lunes habrá un solo carril habilitado entre el kilómetro quince y el veinte. Las autoridades recomiendan salir con anticipación y usar rutas alternas en horas pico.','엘살바도르 방면 도로 공사로 이번 월요일부터 15km~20km 구간은 한 차선만 운영됩니다. 당국은 일찍 출발하고 혼잡 시간대에는 우회 도로를 이용하라고 권고합니다.']],
+      q:[['공사 구간은?', ['15km~20km','5km~15km','20km~25km','50km~52km'], 'entre el kilómetro quince y el veinte'],
+         ['당국의 권고 사항은?', ['일찍 출발하고 혼잡 시간엔 우회로 이용','대중교통만 이용','공사 구간은 밤에만 통행','차량 2부제 참여'], 'salir con anticipación = 일찍 출발, rutas alternas en horas pico = 혼잡 시간 우회로']] },
+    { l:[['뉴스','El volcán de Fuego registró esta mañana una nueva actividad, con explosiones moderadas y caída de ceniza en comunidades cercanas. Las autoridades no han ordenado evacuaciones, pero piden a la población mantenerse informada. El aeropuerto La Aurora sigue operando con normalidad.','푸에고 화산이 오늘 아침 새로운 활동을 보였으며, 중간 규모의 폭발과 인근 지역에 화산재 낙하가 있었습니다. 당국은 대피 명령을 내리지 않았지만 주민들에게 계속 정보를 확인하라고 요청했습니다. 라 아우로라 공항은 정상 운영 중입니다.']],
+      q:[['당국의 조치는?', ['대피 명령 없이 정보 확인 요청','즉시 대피 명령','공항 폐쇄','학교 휴교'], 'no han ordenado evacuaciones = 대피 명령을 내리지 않았다'],
+         ['공항 상황은?', ['정상 운영','운항 중단','일부 지연','오후부터 폐쇄'], 'sigue operando con normalidad = 정상 운영 중']] },
+  ]},
+]},
+];
+
+// ══════════════════════════════════════════════════
+//  📶 단계별 듣기 — 로직
+// ══════════════════════════════════════════════════
+let llProg = lsGet('llProg', {});   // {lessonId: {best:%, cnt:횟수, last:'YYYY-MM-DD'}}
+let llState = null;                 // {lv, lesson, qList, qi, correct, wrong[], plays, answered}
+let llPlayToken = 0;
+
+function llAllLessons() { return LL_LEVELS.flatMap(L => L.lessons.map(s => ({ L, s }))); }
+function llFindLesson(id) { return llAllLessons().find(x => x.s.id === id); }
+function llStars(p) { return p >= 90 ? 3 : p >= 70 ? 2 : p >= 50 ? 1 : 0; }
+function llEsc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+// 단계별 듣기 전용 미니 사전 — 앱 단어장에 없는 스크립트 단어 (문맥 기준 뜻)
+const LL_GLOSS = {
+  'a':'~에, ~로 (전치사)', 'al':'a + el (~에, ~로)', 'del':'de + el (~의, ~에서)', 'con':'~와 함께, ~를 가지고', 'en':'~에, ~에서', 'desde':'~부터', 'hasta':'~까지', 'sin':'~없이', 'por':'~때문에, ~을 통해, ~당', 'mientras':'~하는 동안',
+  'el':'그 (남성 정관사)', 'la':'그 (여성 정관사) / 그것을', 'los':'그 (남성 복수 정관사)', 'las':'그 (여성 복수 정관사)', 'un':'하나의 (남성)', 'unos':'몇몇의, 약 ~', 'unas':'몇몇의 (여성)',   'y':'그리고', 'o':'또는', 'pero':'그러나', 'porque':'왜냐하면, ~때문에', 'si':'만약 ~라면', 'sí':'네, 예', 'no':'아니요, ~않다', 'que':'~라는 것 / ~하는', 'qué':'무엇, 어떤', 'cuándo':'언제', 'cuando':'~할 때', 'dónde':'어디', 'cuánto':'얼마나 (양·값)', 'cuántos':'몇 개의, 몇', 'entonces':'그러면, 그럼', 'luego':'그 다음에', 'muy':'매우', 'más':'더', 'bien':'잘, 좋게', 'ahora':'지금', 'ahorita':'지금 바로 (중미 구어)', 'hoy':'오늘', 'ayer':'어제', 'anoche':'어젯밤', 'exactamente':'정확히',
+  'lo':'그것을, 그를', 'le':'그에게, 당신에게', 'les':'그들에게, 여러분에게', 'mi':'나의', 'tu':'너의', 'su':'그의, 당신의', 'sus':'그들의, 당신의 (복수)', 'él':'그 (사람)', 'usted':'당신 (존칭)', 'ese':'그 (남성 지시사)', 'esa':'그 (여성 지시사)', 'otro':'다른, 또 하나의', 'todos':'모든 (복수)', 'algunos':'몇몇의', 'alguna':'어떤 (여성)', 'quienes':'~하는 사람들', 'normal':'보통의, 평소의', 'final':'끝, 마지막 (al final = 결국)', 'modos':'방법들 (de todos modos = 어쨌든)',
+  'días':'날들 (buenos días = 좋은 아침)', 'gusto':'기쁨 (mucho gusto = 반가워요)', 'gusta':'좋아하다 (gustar: me gusta = 나는 좋아한다)', 'años':'해, 나이 (año의 복수)', 'momento':'순간 (en este momento = 지금)', 'fin':'끝 (fin de semana = 주말)', 'madrugada':'새벽', 'cuarto':'4분의 1, 15분 / 방', 'mitad':'절반', 'resto':'나머지', 'lado':'쪽, 측면', 'obra':'일, 작업 (mano de obra = 공임)', 'pico':'최고점 (horas pico = 혼잡 시간대)',
+  'tercer':'세 번째 (남성명사 앞)', 'próximo':'다음의 (남성)', 'próxima':'다음의 (여성)', 'máxima':'최고의 (여성)',
+  'hola':'안녕', 'aló':'여보세요 (전화)', 'oye':'있잖아, 저기 (oír 명령형)', 'ah':'아', 'favor':'부탁 (por favor = 부디)', 'perfecto':'완벽한, 좋아요', 'quisiera':'~하고 싶습니다 (querer 공손형)', 'poquito':'아주 조금', 'sabroso':'맛있는', 'raro':'이상한', 'roja':'빨간 (여성)', 'principal':'주요한, 정- (puerta principal = 정문)', 'soleado':'화창한', 'estimados':'친애하는 (안내방송 인사)', 'guatemalteca':'과테말라의 (여성)', 'coreano':'한국인, 한국의',
+  'limonada':'레모네이드', 'pepián':'페피안 (과테말라 전통 스튜)', 'aguacate':'아보카도', 'zapatos':'신발', 'bus':'버스', 'buses':'버스들', 'cajero':'계산원 (cajero automático = ATM)', 'máquina':'기계', 'técnico':'기술자', 'doctor':'의사, 선생님', 'clínica':'클리닉, 병원', 'luz':'빛, 전기', 'frenos':'브레이크', 'dólares':'달러', 'destino':'목적지 (con destino a = ~행)', 'abordaje':'탑승', 'servicio':'서비스, 운행', 'mantenimiento':'정비, 유지보수', 'reembolso':'환급, 환불', 'lácteos':'유제품', 'humanos':'인간의 (recursos humanos = 인사팀)', 'nubosidad':'구름 양', 'autoridades':'당국', 'rutas':'경로, 노선', 'alternas':'대체의 (rutas alternas = 우회로)', 'volcán':'화산', 'fuego':'불 (Volcán de Fuego = 푸에고 화산)', 'caída':'떨어짐, 낙하', 'ceniza':'재, 화산재', 'evacuaciones':'대피',
+  'recto':'곧장, 직진 (seguir recto = 직진하다)', 'siga':'계속 가세요 (seguir 명령형)', 'doble':'도세요 (doblar 명령형) / 두 배', 'súbase':'타세요 (subirse 명령형)', 'avísele':'그에게 알려 주세요 (avisar 명령형)', 'avíseme':'저에게 알려 주세요 (avisar 명령형)', 'tómelas':'그것들을 드세요 (tomar 명령형)', 'tome':'드세요, 가져가세요 (tomar 명령형)', 'regrese':'돌아오세요 (regresar 명령형)', 'diríjanse':'가 주세요 (dirigirse 명령형, 복수)', 'manden':'보내다 (mandar 접속법: que nos manden = 보내 주도록)', 'mando':'보낸다 (mandar: 내가 보낸다)', 'servir':'봉사하다, 도와드리다 (¿en qué le puedo servir? = 무엇을 도와드릴까요?)',
+  'llovió':'비가 왔다 (llover 과거)', 'acabó':'다 떨어졌다, 끝났다 (acabar 과거: se nos acabó)', 'hay':'있다 (haber: hay que = ~해야 한다)', 'hubo':'있었다 (haber 과거)', 'habrá':'있을 것이다 (haber 미래)', 'anunciaron':'광고했다, 발표했다 (anunciar 과거)', 'abren':'(가게 문을) 연다 (abrir)', 'sigue':'계속 ~하다 (seguir: sigue operando = 계속 운영 중)', 'falta':'부족하다, 빠져 있다 (faltar)', 'duele':'아프다 (doler: me duele = 나는 ~가 아프다)', 'renovar':'갱신하다', 'usar':'사용하다', 'reparando':'수리하는 중 (reparar 진행형)', 'cada':'각각의, ~마다',
+  'niña':'여자아이, 딸',
+};
+// 숫자·이름·지명은 뜻 팝업 없이 일반 글자로 표시
+const LL_SKIP = new Set(['uno','dos','tres','cuatro','cinco','seis','siete','ocho','diez','once','doce','quince','veinte','veintiocho','veintiséis','treinta','cuarenta','cincuenta','setenta','noventa','cien','ciento','doscientos','quinientos','seiscientos','mil','millón','minho','corea','roosevelt','san','josé','morales','kim','carla','jorge','luis','salvador','aurora']);
+
+// 스크립트 문장을 단어별로 감싸서 누르면 lookupWord() 팝업으로 뜻 표시
+function llWords(text) {
+  return String(text).split(/(\s+)/).map(w => {
+    if (!w || /^\s+$/.test(w)) return w;
+    const clean = w.replace(/[¿¡.,;:!?()"«»]/g, '').toLowerCase();
+    if (!clean || /^[0-9]+$/.test(clean) || LL_SKIP.has(clean)) return llEsc(w);
+    return `<span class="sent-word" data-w="${llEsc(clean)}" onclick="llLookup(this.dataset.w,this)">${llEsc(w)}</span>`;
+  }).join('');
+}
+// 단어 뜻 찾기: ① 듣기 미니 사전(문맥 맞춤) → ② 앱 단어장(lookupWord, 동사 활용형 역추적)
+function llLookup(word, el) {
+  const g = LL_GLOSS[word] || LL_GLOSS[Object.keys(LL_GLOSS).find(k => removeAccents(k) === removeAccents(word))];
+  if (!g) { lookupWord(word, el); return; }
+  document.getElementById('word-popup-type').textContent = '듣기 단어';
+  document.getElementById('word-popup-es').textContent = word;
+  document.getElementById('word-popup-pron').textContent = '';
+  document.getElementById('word-popup-ko').textContent = g;
+  const info = document.getElementById('word-popup-conj-info'); if (info) info.style.display = 'none';
+  const cb = document.getElementById('word-popup-conj-btn'); if (cb) cb.style.display = 'none';
+  document.getElementById('word-popup').style.display = 'flex';
+  document.querySelectorAll('.sent-word').forEach(s => s.style.background = '');
+  if (el) el.style.background = '#f0b42933';
+  speakText(word);
+}
+function llQCount(s) { return s.items.reduce((n, it) => n + it.q.length, 0); }
+
+function initLevelListen() {
+  llStopAudio();
+  llState = null;
+  document.getElementById('ll-home').style.display = '';
+  document.getElementById('ll-play').style.display = 'none';
+  const all = llAllLessons();
+  const doneCnt = all.filter(x => llProg[x.s.id]).length;
+  const next = all.find(x => !llProg[x.s.id] || llProg[x.s.id].best < 70);
+  document.getElementById('ll-overall').innerHTML =
+    `<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px"><span>전체 진행</span><span><strong style="color:var(--accent)">${doneCnt}</strong> / ${all.length} 레슨</span></div>` +
+    `<div class="progress-bar"><div class="progress-fill" style="width:${doneCnt / all.length * 100}%"></div></div>` +
+    (next ? `<button class="ll-next-rec" onclick="llStart('${next.s.id}')">▶ 이어서 하기 · ${next.L.icon} Lv.${next.L.lv} ${llEsc(next.s.title)}</button>`
+          : `<div style="margin-top:12px;font-size:13px;color:var(--correct)">🎉 모든 레슨을 70% 이상으로 통과했어요!</div>`);
+
+  document.getElementById('ll-levels').innerHTML = LL_LEVELS.map(L => {
+    const done = L.lessons.filter(s => llProg[s.id]).length;
+    return `<div class="ll-level">
+      <div class="ll-level-hd">
+        <span class="ll-lv-ic">${L.icon}</span>
+        <div style="flex:1;min-width:0">
+          <div class="ll-lv-name">Lv.${L.lv} ${L.name} <span class="ll-cefr">${L.cefr}</span></div>
+          <div class="ll-lv-desc">${L.desc}</div>
+        </div>
+        <span class="ll-lv-cnt">${done}/${L.lessons.length}</span>
+      </div>
+      <div class="ll-lessons">${L.lessons.map(s => {
+        const p = llProg[s.id];
+        const st = p ? llStars(p.best) : -1;
+        const isNext = next && next.s.id === s.id;
+        return `<button class="ll-lesson${p ? ' done' : ''}${isNext ? ' next' : ''}" onclick="llStart('${s.id}')">
+          <span class="ll-ls-id">${s.id}</span>
+          <span class="ll-ls-title">${llEsc(s.title)}</span>
+          <span class="ll-ls-meta">${p ? `${'★'.repeat(st)}${'☆'.repeat(3 - st)} ${p.best}%` : `${llQCount(s)}문제`}</span>
+        </button>`;
+      }).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+function llStart(id) {
+  const f = llFindLesson(id);
+  if (!f) return;
+  const qList = [];
+  f.s.items.forEach((it, ii) => it.q.forEach((q, qi) => qList.push({ it, ii, q, last: qi === it.q.length - 1, nq: it.q.length, qn: qi + 1 })));
+  llState = { L: f.L, s: f.s, qList, qi: 0, correct: 0, wrong: [], plays: 0, slow: false };
+  document.getElementById('ll-home').style.display = 'none';
+  document.getElementById('ll-play').style.display = '';
+  document.getElementById('ll-lesson-title').textContent = `${f.L.icon} Lv.${f.L.lv} · ${f.s.id} ${f.s.title}`;
+  llRenderQ();
+  window.scrollTo(0, 0);
+}
+
+function llRenderQ() {
+  const S = llState;
+  const cur = S.qList[S.qi];
+  const prev = S.qList[S.qi - 1];
+  const newItem = !prev || prev.it !== cur.it;
+  S.answered = false;
+  if (newItem) { S.plays = 0; llStopAudio(); }
+  const itemIdx = S.s.items.indexOf(cur.it);
+  document.getElementById('ll-counter').textContent = `${itemIdx + 1} / ${S.s.items.length}` + (cur.nq > 1 ? ` · 질문 ${cur.qn}/${cur.nq}` : '');
+  document.getElementById('ll-prog').style.width = (S.qi / S.qList.length * 100) + '%';
+  document.getElementById('ll-score').textContent = `✅ ${S.correct}  ❌ ${S.wrong.length}`;
+  document.getElementById('ll-audio-box').style.display = '';
+  document.getElementById('ll-plays').textContent = S.plays ? `${S.plays}회 들음` : '';
+  const kind = cur.it.l.length > 1 ? `대화 · ${cur.it.l.length}문장` : (cur.it.l[0][0] ? cur.it.l[0][0] : (cur.it.l[0][1].split(' ').length > 3 ? '문장' : '단어'));
+  document.getElementById('ll-kind').textContent = kind;
+  const qParts = cur.q[0].split('\n');
+  document.getElementById('ll-question').innerHTML = llEsc(qParts[0]) + (qParts[1] ? `<div class="ll-blank">${llEsc(qParts[1]).replace('___', '<span>＿＿＿</span>')}</div>` : '');
+  const opts = shuffle(cur.q[1].map((t, i) => ({ t, ok: i === 0 })));
+  document.getElementById('ll-options').innerHTML = opts.map((o, i) =>
+    `<button class="ll-opt" data-ok="${o.ok ? 1 : 0}" onclick="llAnswer(this)"><span class="ll-opt-n">${i + 1}</span>${llEsc(o.t)}</button>`).join('');
+  document.getElementById('ll-result').style.display = 'none';
+  document.getElementById('ll-next').style.display = 'none';
+  const keepScript = !newItem && document.getElementById('ll-script').dataset.item === String(itemIdx);
+  if (!keepScript) { const sc = document.getElementById('ll-script'); sc.style.display = 'none'; sc.innerHTML = ''; sc.dataset.item = ''; }
+  document.getElementById('ll-summary').style.display = 'none';
+  if (newItem && settings.autoSpeak) setTimeout(() => { if (llState === S && S.plays === 0) llPlay(false); }, 350);
+}
+
+function llStopAudio() {
+  llPlayToken++;
+  try { if (synth) synth.cancel(); } catch(e) {}
+  document.querySelectorAll('#tab-levellisten .ll-play-btn').forEach(b => b.classList.remove('speaking'));
+}
+
+function llSpeakers(lines) {
+  const order = [];
+  lines.forEach(l => { if (!order.includes(l[0])) order.push(l[0]); });
+  return order;
+}
+
+function llPlay(slow) {
+  const S = llState;
+  if (!S || !synth) return;
+  if (!esVoice) loadVoices();
+  const item = S.qList[S.qi].it;
+  llStopAudio();
+  const token = llPlayToken;
+  const btn = document.getElementById(slow ? 'll-play-slow' : 'll-play-normal');
+  btn.classList.add('speaking');
+  S.plays++;
+  document.getElementById('ll-plays').textContent = `${S.plays}회 들음`;
+  const voices = synth.getVoices().filter(v => v.lang && v.lang.startsWith('es'));
+  const alt = voices.find(v => esVoice && v.name !== esVoice.name && v.lang.slice(0, 5) === esVoice.lang.slice(0, 5)) || voices.find(v => esVoice && v.name !== esVoice.name);
+  const spk = llSpeakers(item.l);
+  const rate = Math.max(0.5, Math.min(1.3, ttsRate() / 0.88 * S.L.rate * (slow ? 0.72 : 1)));
+  let i = 0;
+  function next() {
+    if (token !== llPlayToken || currentTab !== 'levellisten' || i >= item.l.length) {
+      if (token === llPlayToken) btn.classList.remove('speaking');
+      return;
+    }
+    const ln = item.l[i++];
+    const who = spk.indexOf(ln[0]);
+    try {
+      const u = new SpeechSynthesisUtterance(ln[1]);
+      u.lang = 'es-MX'; u.rate = rate;
+      u.pitch = spk.length > 1 ? (who % 2 ? 1.15 : 0.9) : 1;
+      if (who % 2 && alt) u.voice = alt; else if (esVoice) u.voice = esVoice;
+      const gap = slow ? 700 : 450;
+      u.onend = () => setTimeout(next, gap);
+      u.onerror = () => setTimeout(next, gap);
+      synth.speak(u);
+    } catch(e) { setTimeout(next, 400); }
+  }
+  setTimeout(next, 60);
+}
+
+function llAnswer(btn) {
+  const S = llState;
+  if (!S || S.answered) return;
+  S.answered = true;
+  const cur = S.qList[S.qi];
+  const ok = btn.dataset.ok === '1';
+  document.querySelectorAll('#ll-options .ll-opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === '1') b.classList.add('correct');
+  });
+  if (ok) { S.correct++; addScore(10); incDailyProgress(); }
+  else { btn.classList.add('wrong'); S.wrong.push(cur); }
+  updateStreak();
+  document.getElementById('ll-score').textContent = `✅ ${S.correct}  ❌ ${S.wrong.length}`;
+  const res = document.getElementById('ll-result');
+  res.className = 'll-result ' + (ok ? 'ok' : 'ng');
+  res.innerHTML = (ok ? '✅ 정답!' : `❌ 오답 — 정답: <strong>${llEsc(cur.q[1][0])}</strong>`) +
+    (cur.q[2] ? `<div class="ll-ex">💡 ${llEsc(cur.q[2])}</div>` : '');
+  res.style.display = 'block';
+  if (cur.last) llShowScript();
+  const nx = document.getElementById('ll-next');
+  nx.textContent = S.qi + 1 >= S.qList.length ? '결과 보기 →' : (cur.last ? '다음 문제 →' : '다음 질문 →');
+  nx.style.display = 'block';
+}
+
+function llShowScript() {
+  const S = llState;
+  const cur = S.qList[S.qi];
+  const sc = document.getElementById('ll-script');
+  sc.dataset.item = String(S.s.items.indexOf(cur.it));
+  const spk = llSpeakers(cur.it.l);
+  sc.innerHTML = `<div class="ll-script-hd">📄 스크립트 <span style="letter-spacing:0;font-weight:400">· 단어를 누르면 뜻이 나와요</span></div>` + cur.it.l.map(ln => {
+    const who = spk.indexOf(ln[0]);
+    return `<div class="ll-line">
+      ${ln[0] ? `<div class="ll-spk" style="color:${who % 2 ? 'var(--accent)' : 'var(--accent3)'}">${llEsc(ln[0])}</div>` : ''}
+      <div class="ll-es">${llWords(ln[1])} <button class="ll-line-play" onclick="speakText(this.dataset.t)" data-t="${llEsc(ln[1])}">🔊</button></div>
+      <div class="ll-ko">${llEsc(ln[2])}</div>
+    </div>`;
+  }).join('');
+  sc.style.display = 'block';
+}
+
+function llNext() {
+  const S = llState;
+  if (!S) return;
+  S.qi++;
+  if (S.qi >= S.qList.length) { llFinish(); return; }
+  llRenderQ();
+}
+
+function llFinish() {
+  const S = llState;
+  llStopAudio();
+  const total = S.qList.length;
+  const pct = Math.round(S.correct / total * 100);
+  const p = llProg[S.s.id] || { best: 0, cnt: 0 };
+  const isBest = pct > p.best;
+  llProg[S.s.id] = { best: Math.max(p.best, pct), cnt: p.cnt + 1, last: todayStr() };
+  lsSet('llProg', llProg);
+  if (pct >= 70) addScore(20);
+  const st = llStars(pct);
+  const all = llAllLessons();
+  const idx = all.findIndex(x => x.s.id === S.s.id);
+  const nextL = all[idx + 1];
+  document.getElementById('ll-prog').style.width = '100%';
+  ['ll-audio-box', 'll-result', 'll-next', 'll-script'].forEach(id => document.getElementById(id).style.display = 'none');
+  document.getElementById('ll-question').innerHTML = '';
+  document.getElementById('ll-options').innerHTML = '';
+  document.getElementById('ll-counter').textContent = '완료';
+  const sum = document.getElementById('ll-summary');
+  sum.innerHTML = `<div class="ll-sum-stars">${'★'.repeat(st)}<span>${'★'.repeat(3 - st)}</span></div>
+    <div class="ll-sum-pct">${pct}%</div>
+    <div class="ll-sum-sub">${S.correct} / ${total} 정답${isBest && p.cnt ? ' · 🏅 최고 기록!' : ''}</div>
+    <div class="ll-sum-msg">${pct >= 90 ? '완벽해요! 다음 레슨으로 가요 🌟' : pct >= 70 ? '통과! 틀린 문제만 한 번 더 들어 보세요 💪' : '70% 이상이면 통과예요. 스크립트를 보며 다시 들어 봐요 📚'}</div>
+    ${S.wrong.length ? `<div class="ll-wrong-list"><div class="ll-script-hd">❌ 틀린 문제 복습</div>${S.wrong.map(w => `<div class="ll-line">
+        <div class="ll-es">${llWords(w.it.l.map(l => l[1]).join(' '))} <button class="ll-line-play" onclick="speakText(this.dataset.t)" data-t="${llEsc(w.it.l.map(l => l[1]).join(' '))}">🔊</button></div>
+        <div class="ll-ko">Q. ${llEsc(w.q[0].split('\n').join(' '))} → <strong style="color:var(--correct)">${llEsc(w.q[1][0])}</strong></div></div>`).join('')}</div>` : ''}
+    <div class="ll-sum-btns">
+      <button class="ll-btn2" onclick="llStart('${S.s.id}')">🔄 다시 하기</button>
+      ${nextL ? `<button class="ll-btn1" onclick="llStart('${nextL.s.id}')">다음 레슨 ${nextL.s.id} →</button>` : ''}
+    </div>
+    <button class="ll-btn3" onclick="initLevelListen()">📋 레슨 목록</button>`;
+  sum.style.display = 'block';
+}
+
 
 // ══════════════════════════════════════════════════
 let currentCat = 'all';
 let filteredCards = [...WORDS];
 let cardIndex = 0;
 let faceIndex = 0;
-const faceClasses = ['face1', 'face2'];
-const faceLabels  = ['단어+뜻 (1/2)', '예문 (2/2)'];
+let cardRevealed = false;   // 뜻 가리기 모드에서 뜻을 확인했는지
+let rateLock = false;
+const faceLabels = ['단어 (1/2)', '예문 (2/2)'];
+const SESSION_DECKS = ['today', 'srs_due'];   // 평가하면 덱에서 빠지는 세션형 덱
+
+// 오늘 학습 = 복습 기한이 된 단어 + 새 단어 (설정한 개수만큼)
+function buildTodayDeck() {
+  const due = ALL_ITEMS.filter(w => isDue(w.es))
+    .sort((a, b) => srsData[a.es].nextReview - srsData[b.es].nextReview)
+    .slice(0, 60);
+  rollDaily();
+  const room = Math.max(0, settings.newPerDay - (dailyData.newCnt || 0));
+  const fresh = WORDS.filter(w => !srsData[w.es]).slice(0, room);
+  return [...shuffle(due), ...fresh];
+}
+function buildDeck(cat) {
+  if (cat === 'today')   return buildTodayDeck();
+  if (cat === 'srs_due') return shuffle(wordPool('srs_due'));
+  return [...wordPool(cat)];
+}
 
 function selectCat(cat, el) {
-  document.querySelectorAll('#cardCatPills .pill').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
-  const GENERAL_AFFAIRS = ['factory_cleaning','factory_equipment','factory_sewing','factory_hardware','factory_laundry'];
-  const ACCOUNTING_ALL  = ['factory_accounting','accounting'];
-  if (cat === 'all')                              filteredCards = [...WORDS];
-  else if (['verb','noun','adj','adv'].includes(cat)) filteredCards = WORDS.filter(w => w.type === cat);
-  else if (cat === 'srs_due')                     filteredCards = WORDS.filter(w => isDue(w.es) && getSRS(w.es).level < 3);
-  else if (cat === 'starred')                     filteredCards = WORDS.filter(w => starredArr.includes(w.es));
-  else if (cat === 'life')                        filteredCards = WORDS.filter(w => LIFE_CATS.includes(w.cat));
-  else if (cat === 'general_affairs')             filteredCards = WORDS.filter(w => GENERAL_AFFAIRS.includes(w.cat));
-  else if (cat === 'accounting_all')              filteredCards = WORDS.filter(w => ACCOUNTING_ALL.includes(w.cat));
-  else                                            filteredCards = WORDS.filter(w => w.cat === cat);
-  // 즐겨찾기가 없을 때 안내
-  if (!filteredCards.length && cat === 'starred') {
-    showToast('즐겨찾기한 단어가 없어요. 단어장에서 ⭐를 눌러 추가해보세요!');
-    filteredCards = [...WORDS];
+  const deck = buildDeck(cat);
+  if (!deck.length && !SESSION_DECKS.includes(cat)) {
+    showToast(cat === 'starred' ? '즐겨찾기한 단어가 없어요. 카드의 ☆를 눌러 추가해보세요!' : '해당하는 단어가 없어요.');
     return;
   }
-  if (!filteredCards.length) filteredCards = [...WORDS];
-  cardIndex = 0; faceIndex = 0;
+  document.querySelectorAll('#cardCatPills .pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+  currentCat = cat;
+  filteredCards = deck;
+  cardIndex = 0; faceIndex = 0; cardRevealed = false;
+  resetSRSBtns('srs-');
   renderCard();
 }
 
 function renderCard() {
+  const area = document.getElementById('card-area');
+  const done = document.getElementById('deck-done');
   const card = filteredCards[cardIndex];
-  if (!card) return;
+  if (!card) {
+    area.style.display = 'none';
+    done.style.display = 'block';
+    const dueLeft = ALL_ITEMS.filter(w => isDue(w.es)).length;
+    document.getElementById('deck-done-title').textContent =
+      currentCat === 'today' ? '오늘 학습 완료!' : '복습할 단어가 없어요';
+    document.getElementById('deck-done-sub').innerHTML = dueLeft
+      ? `"모름"으로 표시한 단어 ${dueLeft}개가 남아 있어요. 🔁 복습 대기에서 다시 볼 수 있어요.`
+      : '지금 복습할 단어를 모두 끝냈어요. 새 단어를 더 보고 싶으면 설정에서 하루 새 단어 수를 늘려보세요.';
+    return;
+  }
+  area.style.display = '';
+  done.style.display = 'none';
+
+  const showMeaning = !settings.hide || cardRevealed;
 
   // 면 전환 (show/hide)
   document.getElementById('card-face-1').classList.toggle('active', faceIndex === 0);
   document.getElementById('card-face-2').classList.toggle('active', faceIndex === 1);
 
   // 데이터 채우기
-  document.getElementById('fc-type').textContent = typeLabels[card.type] || card.type;
+  const catTxt = card.cat === 'siwon' ? ' · 시원스쿨 Cap.' + card.cap : '';
+  document.getElementById('fc-type').textContent = (typeLabels[card.type] || card.type) + catTxt;
   document.getElementById('fc-word').textContent = card.es;
-  document.getElementById('fc-pron').textContent = card.pron || '—';
-  document.getElementById('fc-meaning').textContent = card.ko;
-  const md = document.getElementById('mastery-dots');
-  if (md) md.innerHTML = masteryDots(getSRS(card.es).level);
-  document.getElementById('fc-ex-es').textContent = card.example || '—';
-  document.getElementById('fc-ex-ko').textContent = card.exampleKo || '—';
-  document.getElementById('fc-ex2-es').textContent = card.example2 || '—';
-  document.getElementById('fc-ex2-ko').textContent = card.example2Ko || '—';
+  const pronEl = document.getElementById('fc-pron');
+  pronEl.textContent = card.pron || '';
+  pronEl.style.display = card.pron ? '' : 'none';
+  const mEl = document.getElementById('fc-meaning');
+  mEl.textContent = showMeaning ? card.ko : '뜻을 떠올려 본 뒤 탭하세요';
+  mEl.classList.toggle('masked', !showMeaning);
+  document.getElementById('mastery-dots').innerHTML = masteryHtml(card.es);
+  document.getElementById('fc-hint-1').textContent = showMeaning ? '👆 탭하면 예문 보기' : '👆 탭하면 뜻 보기';
+
+  document.getElementById('fc-ex-es').textContent   = card.example || '—';
+  document.getElementById('fc-ex-pron').textContent = card.exPron || '';
+  document.getElementById('fc-ex-ko').textContent   = card.exampleKo || '—';
+  document.getElementById('fc-ex2-block').style.display = card.example2 ? '' : 'none';
+  document.getElementById('fc-ex2-es').textContent   = card.example2 || '';
+  document.getElementById('fc-ex2-pron').textContent = card.ex2Pron || '';
+  document.getElementById('fc-ex2-ko').textContent   = card.example2Ko || '';
+  const tipEl = document.getElementById('fc-tip');
+  tipEl.style.display = card.tip ? '' : 'none';
+  tipEl.textContent = card.tip ? '💡 ' + card.tip : '';
 
   document.getElementById('fc-counter').textContent = `${cardIndex + 1} / ${filteredCards.length}`;
   document.getElementById('fc-face-label').textContent = faceLabels[faceIndex];
-  // 마지막 위치 자동저장
-  lsSet('lastCard', { index: cardIndex, cat: currentCat });
+  // 마지막 위치 자동저장 (세션형 덱은 제외)
+  if (!SESSION_DECKS.includes(currentCat)) lsSet('lastCard', { index: cardIndex, cat: currentCat });
 
-  // SRS 버튼 표시 (face 2 이후)
+  // SRS 버튼: 뜻을 확인한 뒤에 표시
   const srsRow = document.getElementById('srs-rate-row');
-  if (srsRow) srsRow.style.display = faceIndex >= 1 ? 'flex' : 'none';
+  srsRow.style.display = showMeaning ? 'flex' : 'none';
+  updateIvHints('srs-', card.es);
+
+  // 즐겨찾기 버튼
+  const starBtn = document.getElementById('fc-star-btn');
+  const st = starredArr.includes(card.es);
+  starBtn.textContent = st ? '⭐' : '☆';
+  starBtn.classList.toggle('starred', st);
 
   // 동사변화 바로가기 버튼: 동사이고 verbs 배열에 있을 때만 표시
   const conjBtn = document.getElementById('fc-conj-btn');
-  if (conjBtn) {
-    const isVerb = card.type === 'verb';
-    const inConjTab = isVerb && verbs.some(v => v.es === card.es);
-    conjBtn.style.display = inConjTab ? 'inline-block' : 'none';
-  }
+  conjBtn.style.display = (card.type === 'verb' && verbs.some(v => v.es === card.es)) ? 'inline-block' : 'none';
 }
 
 function advanceCard() {
-  if (faceIndex < 1) {
-    // 1면 → 2면 (예문)
-    faceIndex++;
-    renderCard();
-  } else {
-    // 2면(예문) → 1면으로 돌아감 (다음 단어 X)
-    faceIndex = 0;
-    renderCard();
-  }
+  if (!filteredCards[cardIndex]) return;
+  if (settings.hide && !cardRevealed) cardRevealed = true;   // 1) 뜻 확인
+  else faceIndex = faceIndex ? 0 : 1;                        // 2) 예문 ↔ 단어
+  renderCard();
 }
-function nextCard(e) {
-  if (e) e.stopPropagation();
-  // 난이도는 selectSRS에서 이미 즉시 저장됨
-  _pendingSRS = null;
-  _resetSRSBtns();
-  document.getElementById('srs-rate-row').style.display = 'none';
-  cardIndex = (cardIndex + 1) % filteredCards.length;
-  faceIndex = 0; renderCard();
+function _moveCard(step) {
+  if (!filteredCards.length) return;
+  resetSRSBtns('srs-');
+  cardIndex = (cardIndex + step + filteredCards.length) % filteredCards.length;
+  faceIndex = 0; cardRevealed = false;
+  renderCard();
+  if (settings.autoSpeak && currentTab === 'cards') speakWord();
 }
-function prevCard(e) {
-  if (e) e.stopPropagation();
-  cardIndex = (cardIndex - 1 + filteredCards.length) % filteredCards.length;
-  faceIndex = 0; renderCard();
+function nextCard(e) { if (e) e.stopPropagation(); _moveCard(1); }
+function prevCard(e) { if (e) e.stopPropagation(); _moveCard(-1); }
+
+// 평가 버튼: 저장 후 자동으로 다음 카드
+function selectSRS(rating) {
+  const card = filteredCards[cardIndex];
+  if (!card || rateLock) return;
+  rateLock = true;
+  rateWord(card.es, rating);
+  flashSRSBtn('srs-', rating);
+  setTimeout(() => {
+    rateLock = false;
+    if (SESSION_DECKS.includes(currentCat) && rating > 0) {
+      // 세션형 덱: 평가한 카드는 빠지고, "모름"만 남아 다시 돌아옴
+      filteredCards.splice(cardIndex, 1);
+      if (cardIndex >= filteredCards.length) cardIndex = 0;
+      faceIndex = 0; cardRevealed = false;
+      resetSRSBtns('srs-');
+      renderCard();
+      if (filteredCards.length && settings.autoSpeak) speakWord();
+    } else {
+      nextCard();
+    }
+  }, 260);
 }
-function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+
+function shuffleDeck() {
+  if (filteredCards.length < 2) return;
+  filteredCards = shuffle(filteredCards);
+  cardIndex = 0; faceIndex = 0; cardRevealed = false;
+  renderCard();
+  showToast('🔀 카드를 섞었어요');
+}
+function toggleStarCurrent() {
+  const card = filteredCards[cardIndex];
+  if (!card) return;
+  toggleStar(card.es);
+  renderCard();
+}
 
 // ══════════════════════════════════════════════════
 //  동사 변화
@@ -14379,13 +15424,10 @@ function closePerfectPopup() {
 }
 
 function initConjugation() {
-  // 단어카드에서 바로가기로 온 경우 인덱스 유지, 직접 탭 이동 시만 초기화
-  if (!conjFromCards) conjVerbIndex = 0;
-  conjTense = 'present';
-  // 시제 버튼 active 초기화
+  // 보던 동사와 시제를 유지하고, 시제 버튼만 현재 상태에 맞춤
   document.querySelectorAll('#tab-conjugation .pill').forEach(p => p.classList.remove('active'));
-  const presentBtn = document.getElementById('tense-btn-present');
-  if (presentBtn) presentBtn.classList.add('active');
+  const tBtn = document.getElementById('tense-btn-' + conjTense);
+  if (tBtn) tBtn.classList.add('active');
   updateConjugation();
 }
 
@@ -14602,71 +15644,103 @@ function updateConjugation() {
 let quizBank = [];
 let quizIndex = 0;
 let quizScore = 0;
-let quizTotal = 0;
 let quizType  = 'meaning';
 let quizAnswered = false;
 const QUIZ_LEN = 10;
+const QUIZ_TENSES = {
+  present:'현재', preterite:'단순과거', imperfect:'불완료과거', perfect:'현재완료',
+  future:'미래', conditional:'조건법', progressive:'현재진행', subjunctive:'접속법', imperative:'명령'
+};
 
 function selectQuizType(type, el) {
+  if (type === 'wrong' && !wordPool('wrong').length) {
+    showToast('오답노트가 비어 있어요. 퀴즈에서 틀린 단어가 여기에 모여요.');
+    return;
+  }
   quizType = type;
   document.querySelectorAll('#tab-quiz .pill').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
+  if (el) el.classList.add('active');
   startQuiz();
 }
 
-function buildQuizBank() {
-  let pool = WORDS;
-  if (quizType === 'factory')         pool = WORDS.filter(w => w.cat && w.cat.startsWith('factory'));
-  else if (quizType === 'general_affairs') pool = WORDS.filter(w => ['factory_equipment','factory_sewing','factory_hardware','factory_laundry'].includes(w.cat));
-  else if (quizType === 'accounting_all')  pool = WORDS.filter(w => ['factory_accounting','accounting'].includes(w.cat));
-  else if (quizType === 'accounting') pool = WORDS.filter(w => w.cat === 'accounting');
-  else if (quizType === 'life')       pool = WORDS.filter(w => LIFE_CATS.includes(w.cat));
+// 오답 보기: 같은 품사에서 우선 뽑아 난이도를 높임
+function pickDistractors(pool, w, field) {
+  const same = pool.filter(x => x.type === w.type && x[field] !== w[field]);
+  const src = same.length >= 12 ? same : pool.filter(x => x[field] !== w[field]);
+  const out = new Set();
+  let guard = 0;
+  while (out.size < 3 && src.length && guard++ < 300) out.add(src[Math.floor(Math.random() * src.length)][field]);
+  return [...out];
+}
 
+// 동사 변화 문제: 같은 동사의 다른 인칭·다른 시제 형태를 오답으로 제시
+function buildConjQuestion() {
+  for (let tries = 0; tries < 60; tries++) {
+    const v = verbs[Math.floor(Math.random() * verbs.length)];
+    if (!v.conjugations) continue;
+    const tenses = Object.keys(QUIZ_TENSES).filter(t => Array.isArray(v.conjugations[t]));
+    if (!tenses.length) continue;
+    const t = tenses[Math.floor(Math.random() * tenses.length)];
+    const i = Math.floor(Math.random() * 6);
+    const form = v.conjugations[t][i];
+    if (!form || form === '—') continue;
+    const cand = new Set(v.conjugations[t]);
+    tenses.forEach(t2 => { const f = v.conjugations[t2][i]; if (f) cand.add(f); });
+    cand.delete(form); cand.delete('—');
+    const opts = shuffle([...cand]).slice(0, 3);
+    if (opts.length < 3) continue;
+    const pEs = t === 'imperative' ? ['yo','tú','usted','nosotros','vosotros','ustedes'][i] : pronouns[i];
+    const pKo = t === 'imperative' ? ['—','너(tú)','당신(usted)','우리(nosotros)','너희(vosotros)','여러분(ustedes)'][i] : pronounsKo[i];
+    return {
+      question: `"${v.es}" (${v.ko})의 <strong style="color:var(--accent)">${QUIZ_TENSES[t]}</strong> — <strong style="color:var(--accent3)">${pKo}</strong>?`,
+      word: v.es, pron: v.pron || '', context: `${QUIZ_TENSES[t]} / ${pEs}`,
+      correct: form, options: [form, ...opts], es: null, speak: form
+    };
+  }
+  return null;
+}
+
+function buildQuizBank() {
   quizBank = [];
   if (quizType === 'conjugation') {
-    const tenses = ['present','preterite','progressive'];
-    const tenseKo = { present:'현재', preterite:'과거', progressive:'현재진행' };
-    verbs.forEach(v => {
-      tenses.forEach(t => {
-        v.conjugations[t].forEach((form, i) => {
-          const others = [];
-          verbs.forEach(ov => ov.conjugations[t].forEach(of2 => { if (of2 !== form) others.push(of2); }));
-          quizBank.push({
-            question: `"${v.es}" (${v.ko})의 <strong style="color:var(--accent)">${tenseKo[t]}형</strong> — <strong style="color:var(--accent3)">${pronounsKo[i]}</strong>?`,
-            word: v.es, pron: v.pron || '', context: `${tenseKo[t]} / ${pronouns[i]}`,
-            correct: form, options: shuffle(others).slice(0, 3).concat([form])
-          });
-        });
-      });
-    });
+    for (let n = 0; n < QUIZ_LEN; n++) { const q = buildConjQuestion(); if (q) quizBank.push(q); }
   } else {
-    pool.forEach(w => {
-      if (quizType === 'spanish' || quizType === 'factory' || quizType === 'general_affairs' || quizType === 'accounting' || quizType === 'accounting_all' || quizType === 'life') {
-        const wrong = pool.filter(x => x.es !== w.es).sort(() => Math.random() - .5).slice(0, 3).map(x => x.es);
-        if (wrong.length < 3) return;
-        quizBank.push({ question: '다음 뜻에 맞는 스페인어는?', word: w.ko, pron: '', context: catLabels[w.cat] || '', correct: w.es, options: shuffle([w.es, ...wrong]) });
-      } else {
-        const wrong = pool.filter(x => x.ko !== w.ko).sort(() => Math.random() - .5).slice(0, 3).map(x => x.ko);
-        if (wrong.length < 3) return;
-        quizBank.push({ question: '다음 스페인어의 뜻은?', word: w.es, pron: w.pron || '', context: catLabels[w.cat] || '', correct: w.ko, options: shuffle([w.ko, ...wrong]) });
-      }
+    // es→ko: meaning / siwon / wrong,  ko→es: 나머지
+    const toKo = ['meaning', 'siwon', 'wrong'].includes(quizType);
+    let pool;
+    if (quizType === 'meaning' || quizType === 'spanish') pool = WORDS;
+    else if (quizType === 'siwon') pool = VB_WORDS.filter(w => w.cap === vbCurrentCap);
+    else pool = wordPool(quizType);
+    const distPool = pool.length >= 8 ? pool : (quizType === 'wrong' ? ALL_ITEMS : WORDS);
+    shuffle(pool).slice(0, QUIZ_LEN).forEach(w => {
+      const field = toKo ? 'ko' : 'es';
+      const wrong = pickDistractors(distPool, w, field);
+      if (wrong.length < 3) return;
+      const ctx = quizType === 'siwon' ? `시원스쿨 Cap.${w.cap}` : (catLabels[w.cat] || '');
+      quizBank.push(toKo
+        ? { question: '다음 스페인어의 뜻은?', word: w.es, pron: w.pron || '', context: ctx, correct: w.ko, options: [w.ko, ...wrong], es: w.es, speak: w.es }
+        : { question: '다음 뜻에 맞는 스페인어는?', word: w.ko, pron: '', context: ctx, correct: w.es, options: [w.es, ...wrong], es: w.es, speak: w.es });
     });
   }
-  quizBank = shuffle(quizBank).slice(0, QUIZ_LEN);
   quizIndex = 0; quizScore = 0;
 }
 
-function startQuiz() { buildQuizBank(); renderQuiz(); }
+function startQuiz() {
+  buildQuizBank();
+  const next = document.getElementById('quizNext');
+  next.textContent = '다음 문제 →'; next.onclick = nextQuiz;
+  renderQuiz();
+}
 
 function renderQuiz() {
   if (quizIndex >= quizBank.length) { showQuizEnd(); return; }
   quizAnswered = false;
   const q = quizBank[quizIndex];
-  document.getElementById('quizProgress').style.width = (quizIndex / QUIZ_LEN * 100) + '%';
+  document.getElementById('quizProgress').style.width = (quizIndex / quizBank.length * 100) + '%';
   document.getElementById('quizQuestion').innerHTML = q.question;
   document.getElementById('quizWord').textContent   = q.word;
   document.getElementById('quizPron').textContent   = q.pron ? '🔊 ' + q.pron : '';
-  document.getElementById('quizContext').textContent = q.context;
+  document.getElementById('quizContext').textContent = `${quizIndex + 1} / ${quizBank.length}` + (q.context ? ' · ' + q.context : '');
 
   const opts = document.getElementById('quizOptions');
   opts.innerHTML = '';
@@ -14683,34 +15757,38 @@ function renderQuiz() {
 function checkAnswer(chosen, btn, q) {
   if (quizAnswered) return;
   quizAnswered = true;
-  quizTotal++;
   const correct = q.correct;
   const isCorrect = chosen === correct;
-  if (isCorrect) { quizScore++; addScore(10); incDailyProgress(); updateStreak(); }
-  else {
-    // 틀린 단어 기록
-    const wrongData = lsGet('wrongWords', {});
-    const key = q.word || correct;
-    wrongData[key] = (wrongData[key] || 0) + 1;
-    lsSet('wrongWords', wrongData);
+  if (isCorrect) {
+    quizScore++; addScore(10); incDailyProgress(); updateStreak();
+    if (quizType === 'wrong' && q.es) {
+      // 오답노트 퀴즈에서 맞히면 오답 횟수 차감 → 0이 되면 노트에서 빠짐
+      const wd = lsGet('wrongWords', {});
+      if (wd[q.es]) { wd[q.es]--; if (wd[q.es] <= 0) delete wd[q.es]; lsSet('wrongWords', wd); }
+    }
+  } else {
+    // 틀린 단어 기록 + 복습 대기로 보냄
+    recordWrong(q.es || q.word);
+    if (q.es) lapseWord(q.es);
   }
 
-  document.querySelectorAll('.opt-btn').forEach(b => {
+  document.querySelectorAll('#quizOptions .opt-btn').forEach(b => {
     b.disabled = true;
     if (b.textContent === correct) b.classList.add('correct');
   });
   if (!isCorrect) btn.classList.add('wrong');
 
-  const cw = WORDS.find(w => w.es === correct || w.ko === correct);
-  const pronNote = cw ? `<div style="font-size:11px;color:var(--accent3);margin-top:4px">🔊 ${cw.pron || ''}</div>` : '';
+  const cw = q.es ? WORD_BY_ES.get(q.es) : null;
+  const pronNote = cw && cw.pron ? `<div style="font-size:11px;color:var(--accent3);margin-top:4px">🔊 ${escHtml(cw.pron)}</div>` : '';
+  const pair = cw ? `<div style="font-size:12px;color:var(--text2);margin-top:4px">${escHtml(cw.es)} = ${escHtml(cw.ko)}</div>` : '';
 
   const result = document.getElementById('quizResult');
   result.className = 'quiz-result show ' + (isCorrect ? 'ok' : 'ng');
-  result.innerHTML = isCorrect
-    ? `✅ 정답! <span class="answer-word">${correct}</span>${pronNote}`
-    : `❌ 오답. 정답: <span class="answer-word">${correct}</span>${pronNote}`;
+  result.innerHTML = (isCorrect
+    ? `✅ 정답! <span class="answer-word">${escHtml(correct)}</span>`
+    : `❌ 오답. 정답: <span class="answer-word">${escHtml(correct)}</span>`) + pair + pronNote;
 
-  setTimeout(() => speakText(correct), 300);
+  setTimeout(() => speakText(q.speak), 300);
   document.getElementById('quizNext').className = 'quiz-next show';
   quizIndex++;
 }
@@ -14718,123 +15796,133 @@ function checkAnswer(chosen, btn, q) {
 function nextQuiz() { renderQuiz(); }
 
 function showQuizEnd() {
+  const n = quizBank.length;
   document.getElementById('quizProgress').style.width = '100%';
-  document.getElementById('quizQuestion').innerHTML = '퀴즈 완료! 🎉';
-  document.getElementById('quizWord').textContent = `${quizScore} / ${QUIZ_LEN}`;
+  document.getElementById('quizQuestion').innerHTML = n ? '퀴즈 완료! 🎉' : '문제를 만들 단어가 부족해요';
+  document.getElementById('quizWord').textContent = n ? `${quizScore} / ${n}` : '—';
   document.getElementById('quizPron').textContent = '';
-  document.getElementById('quizContext').textContent = '맞았습니다';
+  document.getElementById('quizContext').textContent = n ? '맞았습니다' : '';
   document.getElementById('quizOptions').innerHTML = '';
   const result = document.getElementById('quizResult');
   result.className = 'quiz-result show ok';
-  const rate = Math.round(quizScore / QUIZ_LEN * 100);
-  result.innerHTML = `정답률 ${rate}% — ${rate >= 80 ? '훌륭해요! 🌟' : rate >= 50 ? '좋아요! 계속 연습 💪' : '조금 더 연습해봐요 📚'}`;
+  const rate = n ? Math.round(quizScore / n * 100) : 0;
+  result.innerHTML = n
+    ? `정답률 ${rate}% — ${rate >= 80 ? '훌륭해요! 🌟' : rate >= 50 ? '좋아요! 계속 연습 💪' : '조금 더 연습해봐요 📚'}` +
+      (quizScore < n && quizType !== 'conjugation' ? '<div style="font-size:12px;color:var(--text2);margin-top:4px">틀린 단어는 🔁 복습 대기와 ❌ 오답노트에 들어갔어요.</div>' : '')
+    : '다른 유형을 선택해 주세요.';
   const next = document.getElementById('quizNext');
   next.className = 'quiz-next show'; next.textContent = '다시 도전 →';
-  next.onclick = () => { startQuiz(); next.textContent = '다음 문제 →'; next.onclick = nextQuiz; };
+  next.onclick = startQuiz;
 }
 
 // ══════════════════════════════════════════════════
-//  단어장
+//  단어장 — 카드형 리스트 + 페이지 단위 렌더링
 // ══════════════════════════════════════════════════
 let listFilter = 'all';
+let listLimit = 50;
+let listTimer = null;
+const LIST_PAGE = 50;
 
 function setListFilter(f, el) {
   listFilter = f;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
+  listLimit = LIST_PAGE;
   renderWordTable();
 }
 function filterWords() {
   const q = document.getElementById('wordSearch').value || '';
   const clearBtn = document.getElementById('search-clear-btn');
   if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
-  renderWordTable();
+  clearTimeout(listTimer);
+  listTimer = setTimeout(() => { listLimit = LIST_PAGE; renderWordTable(); }, 140);
 }
-
 function clearSearch() {
   const input = document.getElementById('wordSearch');
   if (input) { input.value = ''; input.focus(); }
   const clearBtn = document.getElementById('search-clear-btn');
   if (clearBtn) clearBtn.style.display = 'none';
+  listLimit = LIST_PAGE;
   renderWordTable();
 }
+function moreWords() { listLimit += LIST_PAGE * 2; renderWordTable(); }
 
-// 검색어 하이라이트 함수
+// 검색어 하이라이트 (악센트 무시)
 function highlight(text, q) {
-  if (!q) return text;
+  if (!q) return escHtml(text);
   const qna = removeAccents(q.toLowerCase());
-  const textna = removeAccents(text.toLowerCase());
-  const idx = textna.indexOf(qna);
-  if (idx === -1) return text;
-  return text.slice(0, idx)
-    + `<mark style="background:var(--accent)33;color:var(--accent);border-radius:3px;padding:0 1px">${text.slice(idx, idx + q.length)}</mark>`
-    + text.slice(idx + q.length);
+  const idx = removeAccents(text.toLowerCase()).indexOf(qna);
+  if (idx === -1) return escHtml(text);
+  return escHtml(text.slice(0, idx))
+    + `<mark class="hl">${escHtml(text.slice(idx, idx + qna.length))}</mark>`
+    + escHtml(text.slice(idx + qna.length));
 }
 
 function renderWordTable() {
-  const q = (document.getElementById('wordSearch').value || '').toLowerCase();
-  let words = WORDS;
-  if (listFilter === 'factory')           words = words.filter(w => w.cat && w.cat.startsWith('factory'));
-  else if (listFilter === 'general_affairs') words = words.filter(w => ['factory_cleaning','factory_equipment','factory_sewing','factory_hardware','factory_laundry'].includes(w.cat));
-  else if (listFilter === 'accounting_all')  words = words.filter(w => ['factory_accounting','accounting'].includes(w.cat));
-  else if (listFilter === 'general')      words = words.filter(w => w.cat === 'general');
-  else if (listFilter === 'accounting')   words = words.filter(w => w.cat === 'accounting');
-  else if (listFilter === 'life')         words = words.filter(w => LIFE_CATS.includes(w.cat));
-  else if (listFilter === 'starred')      words = words.filter(w => starredArr.includes(w.es));
-  else if (listFilter === 'unlearned')    words = words.filter(w => getSRS(w.es).level === 0);
-  else if (['verb','noun','adj','adv'].includes(listFilter)) words = words.filter(w => w.type === listFilter);
-  if (q) words = words.filter(w => {
+  const q = (document.getElementById('wordSearch').value || '').trim().toLowerCase();
+  let words = wordPool(listFilter);
+  if (q) {
     const qna = removeAccents(q);
-    return removeAccents(w.es.toLowerCase()).includes(qna)
+    const match = w => removeAccents(w.es.toLowerCase()).includes(qna)
         || w.ko.includes(q)
-        || (w.pron && removeAccents(w.pron).includes(qna));
-  });
+        || (w.pron && w.pron.includes(q));
+    words = words.filter(match);
+    // 전체 검색일 때는 시원스쿨 단어장도 함께 검색
+    if (listFilter === 'all') words = words.concat(VB_ONLY.filter(match));
+    // 앞부분이 일치하는 단어를 위로
+    const rank = w => removeAccents(w.es.toLowerCase()).startsWith(qna) ? 0 : 1;
+    words = words.map((w, i) => [w, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
+  }
 
-  // 결과 수 표시
   const countEl = document.getElementById('word-result-count');
-  if (countEl) countEl.textContent = q ? `${words.length}개 검색됨` : `총 ${words.length}개`;
+  if (countEl) countEl.textContent = q ? `${words.length}개` : `총 ${words.length}개`;
 
-  const tbody = document.getElementById('wordTableBody');
-  tbody.innerHTML = '';
-  if (words.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text3);font-size:14px">
-      검색 결과가 없어요 😅<br><span style="font-size:12px;margin-top:6px;display:block">스페인어, 한국어 뜻, 한글 발음으로 검색해보세요</span>
-    </td></tr>`;
+  const box = document.getElementById('wordList');
+  const moreBtn = document.getElementById('word-more-btn');
+  if (!words.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:var(--text3);font-size:14px">
+      ${q ? '검색 결과가 없어요 😅' : '해당하는 단어가 없어요'}<br><span style="font-size:12px;margin-top:6px;display:block">스페인어, 한국어 뜻, 한글 발음으로 검색해보세요</span></div>`;
+    moreBtn.style.display = 'none';
     return;
   }
-  words.forEach(w => {
-    const isFactory = w.cat && w.cat.startsWith('factory');
-    const isAcct    = w.cat === 'accounting';
-    const isLife    = LIFE_CATS.includes(w.cat);
-    let catBadge;
-    if (isFactory)   catBadge = `<span class="cat-badge cat-factory">🏭 ${catLabels[w.cat] || '공장'}</span>`;
-    else if (isAcct) catBadge = `<span class="cat-badge" style="background:#a855f720;color:#c084fc;border:1px solid #a855f740">💼 회계팀</span>`;
-    else if (isLife) catBadge = `<span class="cat-badge" style="background:#f9731620;color:#fb923c;border:1px solid #f9731640">${catLabels[w.cat] || '일상'}</span>`;
-    else             catBadge = `<span class="cat-badge cat-general">일반</span>`;
+  const dotColors = ['var(--wrong)', 'var(--accent)', 'var(--accent3)', 'var(--correct)'];
+  box.innerHTML = words.slice(0, listLimit).map(w => {
+    const d = srsData[w.es];
+    const dots = d
+      ? [0,1,2,3].map(i => `<i${i <= d.level ? ` style="background:${dotColors[d.level]}"` : ''}></i>`).join('')
+      : '<span class="new-badge">NEW</span>';
+    const st = starredArr.includes(w.es);
+    const src = w.cat === 'siwon' ? `<span class="type-pill" style="background:#a855f720;color:#c084fc">시원 ${w.cap}</span>` : '';
+    return `<div class="wl-row" data-es="${escHtml(w.es)}">
+      <div class="wl-main" data-act="open">
+        <div class="wl-es">${highlight(w.es, q)}<span class="type-pill type-${w.type}">${typeLabelShort[w.type] || w.type}</span>${src}</div>
+        ${w.pron ? `<div class="wl-pron">${escHtml(w.pron)}</div>` : ''}
+        <div class="wl-ko">${highlight(w.ko, q)}</div>
+      </div>
+      <div class="wl-side">
+        <div class="wl-dots">${dots}</div>
+        <div class="wl-actions">
+          <button data-act="speak" aria-label="듣기">🔊</button>
+          <button data-act="star" class="${st ? 'starred' : ''}" aria-label="즐겨찾기">${st ? '⭐' : '☆'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const rest = words.length - listLimit;
+  moreBtn.style.display = rest > 0 ? 'block' : 'none';
+  moreBtn.textContent = `더 보기 (${rest}개 남음)`;
+}
 
-    const d = getSRS(w.es);
-    const dotColors = ['var(--wrong)', 'var(--accent)', 'var(--accent3)', 'var(--correct)'];
-    const dots = [0,1,2,3].map(i =>
-      `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${i <= d.level ? dotColors[d.level] : 'var(--border)'}"></span>`
-    ).join(' ');
-
-    const isStarred = starredArr.includes(w.es);
-    const esEsc = w.es.replace(/'/g, "\\'");
-
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><span class="wt-es">${highlight(w.es, q)}</span><span class="wt-pron">🔊 ${w.pron || '—'}</span></td>
-      <td>${highlight(w.ko, q)}</td>
-      <td><span class="type-pill type-${w.type}">${typeLabelShort[w.type] || w.type}</span></td>
-      <td>${catBadge}</td>
-      <td>${dots}</td>
-      <td style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-        <button class="speak-ex-btn" onclick="speakText('${esEsc}')">🔊</button>
-        <button onclick="toggleStar('${esEsc}',this)" style="background:none;border:1px solid var(--border);border-radius:8px;padding:3px 10px;color:${isStarred ? 'var(--accent)' : 'var(--text3)'};font-size:13px;cursor:pointer;transition:all .2s">${isStarred ? '⭐' : '☆'}</button>
-        <button class="study-btn" onclick="jumpToCard('${esEsc}')">학습</button>
-      </td>`;
-    tbody.appendChild(tr);
-  });
+// 리스트 클릭 위임: 행 탭 → 카드로 이동, 🔊 듣기, ☆ 즐겨찾기
+function onWordListClick(e) {
+  const actEl = e.target.closest('[data-act]');
+  const row = e.target.closest('.wl-row');
+  if (!actEl || !row) return;
+  const es = row.dataset.es;
+  const act = actEl.dataset.act;
+  if (act === 'speak') speakText(es);
+  else if (act === 'star') toggleStar(es, actEl);
+  else jumpToCard(es);
 }
 
 function toggleStar(es, btn) {
@@ -14842,22 +15930,25 @@ function toggleStar(es, btn) {
   if (idx >= 0) starredArr.splice(idx, 1);
   else starredArr.push(es);
   lsSet('starred', starredArr);
+  const on = starredArr.includes(es);
   if (btn) {
-    btn.textContent = starredArr.includes(es) ? '⭐' : '☆';
-    btn.style.color = starredArr.includes(es) ? 'var(--accent)' : 'var(--text3)';
+    btn.textContent = on ? '⭐' : '☆';
+    btn.classList.toggle('starred', on);
   }
-  showToast(starredArr.includes(es) ? '⭐ 즐겨찾기 추가!' : '즐겨찾기 제거');
+  showToast(on ? '⭐ 즐겨찾기 추가!' : '즐겨찾기 제거');
 }
 
+// 단어장에서 선택한 단어의 카드로 이동
 function jumpToCard(es) {
   const idx = WORDS.findIndex(w => w.es === es);
-  if (idx < 0) return;
-  filteredCards = [...WORDS]; cardIndex = idx; faceIndex = 0;
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach((t, i) => { t.classList.remove('active'); if (i === 0) t.classList.add('active'); });
-  document.getElementById('tab-cards').classList.add('active');
-  document.querySelectorAll('#cardCatPills .pill').forEach((p, i) => { p.classList.remove('active'); if (i === 0) p.classList.add('active'); });
-  renderCard();
+  if (idx >= 0) {
+    selectCat('all');
+    cardIndex = idx; faceIndex = 0; cardRevealed = true;
+    showTab('cards');
+    return;
+  }
+  const vw = VB_WORDS.find(w => w.es === es);
+  if (vw) { vbGoto(vw.cap, vw.unit, vw.idx); showTab('vocabbook'); }
 }
 
 // ══════════════════════════════════════════════════
@@ -14873,12 +15964,7 @@ function selectDictCat(cat, el) {
 }
 
 function initDictation() {
-  let pool = WORDS;
-  if (dictCat === 'factory')              pool = WORDS.filter(w => w.cat && w.cat.startsWith('factory'));
-  else if (dictCat === 'general_affairs') pool = WORDS.filter(w => ['factory_equipment','factory_sewing','factory_hardware','factory_laundry'].includes(w.cat));
-  else if (dictCat === 'accounting_all')  pool = WORDS.filter(w => ['factory_accounting','accounting'].includes(w.cat));
-  else if (dictCat === 'accounting')      pool = WORDS.filter(w => w.cat === 'accounting');
-  else if (dictCat === 'life')            pool = WORDS.filter(w => LIFE_CATS.includes(w.cat));
+  const pool = wordPool(dictCat);
   dictPool = shuffle(pool).slice(0, 10);
   dictIndex = 0; dictCorrect = 0; dictWrong = 0;
   document.getElementById('dict-correct-cnt').textContent = '0';
@@ -14933,8 +16019,9 @@ function dictCheck() {
 }
 
 function dictSkip() {
-  if (dictAnswered) return;
+  if (dictAnswered || !dictCurrent) return;
   dictAnswered = true; dictWrong++;
+  recordWrong(dictCurrent.es); lapseWord(dictCurrent.es);
   document.getElementById('dict-wrong-cnt').textContent = dictWrong;
   const inp = document.getElementById('dict-input');
   inp.style.borderColor = 'var(--wrong)'; inp.style.background = '#f8717110'; inp.disabled = true;
@@ -14969,69 +16056,95 @@ function dictFinish() {
 // ══════════════════════════════════════════════════
 //  진도 탭
 // ══════════════════════════════════════════════════
+function progBar(label, mastered, seen, total) {
+  const pm = total ? mastered / total * 100 : 0;
+  const ps = total ? seen / total * 100 : 0;
+  return `<div style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px;gap:8px">
+      <span>${label}</span><span style="white-space:nowrap">숙달 ${mastered} · 학습 ${seen} / ${total}</span>
+    </div>
+    <div style="height:6px;background:var(--border);border-radius:100px;overflow:hidden;position:relative">
+      <div style="position:absolute;left:0;top:0;height:100%;width:${ps}%;background:#f0b42966;border-radius:100px;transition:width .6s"></div>
+      <div style="position:absolute;left:0;top:0;height:100%;width:${pm}%;background:var(--correct);border-radius:100px;transition:width .6s"></div>
+    </div>
+  </div>`;
+}
+function countProg(list) {
+  let mastered = 0, seen = 0;
+  list.forEach(w => { const d = srsData[w.es]; if (d) { seen++; if (d.level === 3) mastered++; } });
+  return { mastered, seen, total: list.length };
+}
+
 function renderProgress() {
-  const total    = WORDS.length;
-  const mastered = WORDS.filter(w => getSRS(w.es).level === 3).length;
-  const learning = WORDS.filter(w => getSRS(w.es).level > 0 && getSRS(w.es).level < 3).length;
-  const newW     = total - mastered - learning;
-  const dueCount = WORDS.filter(w => isDue(w.es) && getSRS(w.es).level < 3).length;
+  const now = Date.now();
+  const total = ALL_ITEMS.length;
+  const lv = [0, 0, 0, 0];
+  let unseen = 0, dueCount = 0;
+  ALL_ITEMS.forEach(w => {
+    const d = srsData[w.es];
+    if (!d) { unseen++; return; }
+    lv[d.level]++;
+    if (d.nextReview <= now) dueCount++;
+  });
+  const mastered = lv[3];
+  const learning = lv[0] + lv[1] + lv[2];
+  const streak = getStreakCount();
 
   // ── 통계 그리드 ──
   const stats = [
-    { num: total,           label: '전체 단어',     color: 'var(--text)' },
-    { num: mastered,        label: '🟩 완전 숙달',   color: 'var(--correct)' },
-    { num: learning,        label: '🟨 학습 중',     color: 'var(--accent)' },
-    { num: newW,            label: '⬜ 미학습',      color: 'var(--text3)' },
-    { num: getStreakCount(), label: '🔥 연속 학습일', color: 'var(--accent2)' },
-    { num: totalScore,      label: '🏆 총 점수',     color: 'var(--accent3)' },
+    { num: total,      label: '전체 단어',     color: 'var(--text)' },
+    { num: mastered,   label: '🟩 완전 숙달',   color: 'var(--correct)' },
+    { num: learning,   label: '🟨 학습 중',     color: 'var(--accent)' },
+    { num: unseen,     label: '⬜ 미학습',      color: 'var(--text3)' },
+    { num: streak,     label: '🔥 연속 학습일', color: 'var(--accent2)' },
+    { num: totalScore, label: '🏆 총 점수',     color: 'var(--accent3)' },
   ];
   document.getElementById('prog-stats-grid').innerHTML = stats.map(s =>
-    `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center">
-      <div style="font-family:'Courier New',monospace;font-size:24px;color:${s.color};font-weight:500">${s.num}</div>
+    `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 6px;text-align:center">
+      <div style="font-family:'Courier New',monospace;font-size:22px;color:${s.color};font-weight:500">${s.num}</div>
       <div style="font-size:11px;color:var(--text3);margin-top:4px">${s.label}</div>
     </div>`
   ).join('');
 
-  // ── 카테고리별 달성률 ──
+  // ── 카테고리별 진도 (초록 = 숙달, 노랑 = 학습 중) ──
   const cats = [
-    { label: '일반 단어',     fn: w => w.cat === 'general' },
-    { label: '🏭 공장 전체',  fn: w => w.cat && w.cat.startsWith('factory') },
-    { label: '💼 회계',      fn: w => ['factory_accounting','accounting'].includes(w.cat) },
-    { label: '☕ 일상생활',   fn: w => w.cat === 'daily' },
-    { label: '✈️ 여행',      fn: w => w.cat === 'travel' },
-    { label: '🍽️ 식당·음식', fn: w => w.cat === 'restaurant' },
-    { label: '🚌 교통',      fn: w => w.cat === 'transport' },
-    { label: '🏨 숙소',      fn: w => w.cat === 'hotel' },
+    { label: '🎓 B1 핵심 단어', key: 'b1' },
+    { label: '일반 단어',       key: 'general' },
+    { label: '🏭 공장 전체',    key: 'factory' },
+    { label: '💼 회계',        key: 'accounting_all' },
+    { label: '☕ 일상생활',     key: 'daily' },
+    { label: '✈️ 여행',        key: 'travel' },
+    { label: '🍽️ 식당·음식',   key: 'restaurant' },
+    { label: '🚌 교통',        key: 'transport' },
+    { label: '🏨 숙소',        key: 'hotel' },
   ];
   document.getElementById('cat-prog-bars').innerHTML = cats.map(c => {
-    const ws  = WORDS.filter(c.fn);
-    if (!ws.length) return '';
-    const mas = ws.filter(w => getSRS(w.es).level === 3).length;
-    const pct = Math.round(mas / ws.length * 100);
-    const barColor = pct >= 80 ? 'var(--correct)' : pct >= 40 ? 'var(--accent)' : 'var(--wrong)';
-    return `<div style="margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px">
-        <span>${c.label}</span><span>${mas}/${ws.length} (${pct}%)</span>
-      </div>
-      <div style="height:6px;background:var(--border);border-radius:100px;overflow:hidden">
-        <div style="height:100%;width:${pct}%;background:${barColor};border-radius:100px;transition:width .6s"></div>
-      </div>
-    </div>`;
+    const p = countProg(wordPool(c.key));
+    return p.total ? progBar(c.label, p.mastered, p.seen, p.total) : '';
+  }).join('');
+
+  // ── 시원스쿨 챕터별 ──
+  const capMap = new Map();
+  vocabBook.forEach(sec => {
+    if (!capMap.has(sec.cap)) capMap.set(sec.cap, { title: sec.capTitle, words: [] });
+    capMap.get(sec.cap).words.push(...sec.words);
+  });
+  document.getElementById('vb-prog-bars').innerHTML = [...capMap.entries()].map(([cap, c]) => {
+    const p = countProg(c.words);
+    return progBar(`Cap.${cap} ${escHtml(c.title)}`, p.mastered, p.seen, p.total);
   }).join('');
 
   // ── 오늘의 학습 요약 ──
-  const todayDone  = dailyData.done || 0;
-  const todayGoal  = 20;
-  const todayRate  = Math.min(Math.round(todayDone / todayGoal * 100), 100);
-  const srsToday   = lsGet('srsToday', { date: '', cnt: 0 });
-  const srsReviewed = (srsToday.date === TODAY) ? srsToday.cnt : 0;
+  rollDaily();
+  const todayDone = dailyData.done || 0;
+  const todayRate = Math.min(Math.round(todayDone / settings.goal * 100), 100);
   const wrongData  = lsGet('wrongWords', {});
-  const wrongTotal = Object.values(wrongData).reduce((a,b) => a + b, 0);
+  const wrongKinds = Object.keys(wrongData).length;
   const todayItems = [
-    { icon:'📝', label:'오늘 학습 진행', val: `${todayDone}/${todayGoal}`, sub: `${todayRate}% 달성`, color: todayRate >= 100 ? 'var(--correct)' : 'var(--accent)' },
-    { icon:'🔁', label:'복습 대기 단어', val: `${dueCount}개`, sub: dueCount > 0 ? '학습이 필요해요' : '모두 완료!', color: dueCount > 0 ? 'var(--accent)' : 'var(--correct)' },
-    { icon:'🔥', label:'연속 학습일',    val: `${getStreakCount()}일`, sub: getStreakCount() >= 7 ? '대단해요! 🌟' : '계속 유지해요', color: 'var(--accent2)' },
-    { icon:'❌', label:'누적 오답 횟수', val: `${wrongTotal}회`, sub: '퀴즈 기준', color: 'var(--text3)' },
+    { icon:'📝', label:'오늘 학습 진행', val: `${todayDone}/${settings.goal}`, sub: `${todayRate}% 달성`, color: todayRate >= 100 ? 'var(--correct)' : 'var(--accent)' },
+    { icon:'🆕', label:'오늘 새로 본 단어', val: `${dailyData.newCnt || 0}개`, sub: `하루 목표 ${settings.newPerDay}개`, color: 'var(--accent3)' },
+    { icon:'🔁', label:'복습 대기 단어', val: `${dueCount}개`, sub: dueCount > 0 ? '🎯 오늘 학습에서 복습해요' : '모두 완료!', color: dueCount > 0 ? 'var(--accent)' : 'var(--correct)' },
+    { icon:'❌', label:'오답노트', val: `${wrongKinds}개`, sub: '퀴즈 › 오답노트에서 재도전', color: 'var(--text3)' },
   ];
   document.getElementById('today-summary').innerHTML = todayItems.map(t =>
     `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px">
@@ -15042,61 +16155,66 @@ function renderProgress() {
     </div>`
   ).join('');
 
-  // ── B1 달성 예측 ──
-  const b1Target   = 2000; // B1 목표 어휘
-  const b1Progress = Math.round(total / b1Target * 100);
-  const mastPct    = total ? Math.round(mastered / total * 100) : 0;
-  const streak     = getStreakCount();
-  let forecast = '';
-  if (mastPct >= 80)      forecast = '🎉 B1 어휘 숙달 목표에 거의 도달했어요!';
-  else if (mastPct >= 50) forecast = `💪 꾸준히 학습 중이에요. 완전 숙달 ${mastered}/${total}개 (${mastPct}%)`;
-  else                    forecast = `📚 매일 조금씩! 현재 ${mastered}개 숙달. 목표까지 ${total - mastered}개 남았어요.`;
-  const daysLeft = mastPct < 80 ? Math.ceil((total * 0.8 - mastered) / Math.max(streak, 1) * 2) : 0;
+  // ── DELE B1 준비 현황: 실제 학습 속도 기반 ──
+  let newSum = 0, activeDays = 0;
+  for (let i = 0; i < 7; i++) { const h = histData[daysAgoStr(i)]; if (h) { newSum += h.n || 0; activeDays++; } }
+  const pace = activeDays ? newSum / activeDays : 0;   // 학습한 날 기준 하루 평균
+  const seenPct = total ? Math.round((total - unseen) / total * 100) : 0;
+  const mastPct = total ? Math.round(mastered / total * 100) : 0;
+  const lines = [];
+  if (settings.examDate) {
+    const dLeft = Math.ceil((new Date(settings.examDate + 'T00:00:00').getTime() - startOfToday()) / DAY);
+    if (dLeft > 0) {
+      lines.push(`📅 시험까지 <strong style="color:var(--accent)">D-${dLeft}</strong>`);
+      if (unseen > 0) lines.push(`남은 미학습 ${unseen}개를 시험 전에 한 번씩 보려면 하루 <strong style="color:var(--accent)">${Math.ceil(unseen / dLeft)}개</strong>씩 새 단어를 봐야 해요.`);
+    } else if (dLeft === 0) lines.push('📅 오늘이 시험일이에요. ¡Mucha suerte! 🍀');
+    else lines.push('📅 설정한 시험일이 지났어요. 아래 설정에서 날짜를 바꿀 수 있어요.');
+  } else {
+    lines.push('📅 아래 설정에서 DELE 시험일을 입력하면 D-day와 하루 권장 학습량을 계산해 드려요.');
+  }
+  if (unseen === 0) lines.push('🎉 모든 단어를 한 번 이상 학습했어요. 이제 복습으로 숙달률을 올려요!');
+  else if (pace > 0) lines.push(`최근 7일 중 학습한 날 평균 새 단어 ${pace.toFixed(1)}개 — 이 속도라면 전체 1회독까지 약 <strong style="color:var(--accent)">${Math.ceil(unseen / pace)}일</strong>.`);
+  else lines.push('최근 7일간 새 단어 학습 기록이 없어요. 🎯 오늘 학습으로 시작해 보세요.');
   document.getElementById('b1-forecast').innerHTML = `
-    <div style="margin-bottom:14px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px">
-        <span>📖 단어 수 (현재 ${total}개 / B1 목표 ${b1Target}개)</span><span>${b1Progress}%</span>
-      </div>
-      <div style="height:8px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:12px">
-        <div style="height:100%;width:${Math.min(b1Progress,100)}%;background:var(--accent3);border-radius:100px;transition:width .6s"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px">
-        <span>🟩 숙달률 (${mastered}개 완전 숙달)</span><span>${mastPct}%</span>
-      </div>
-      <div style="height:8px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:14px">
-        <div style="height:100%;width:${mastPct}%;background:var(--correct);border-radius:100px;transition:width .6s"></div>
-      </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px">
+      <span>📖 한 번 이상 학습 (${total - unseen} / ${total})</span><span>${seenPct}%</span>
     </div>
-    <div style="background:var(--surface2);border-radius:12px;padding:14px;font-size:13px;color:var(--text2);line-height:1.7">
-      ${forecast}
-      ${daysLeft > 0 ? `<div style="margin-top:6px;font-size:12px;color:var(--text3)">📅 현재 페이스라면 약 <strong style="color:var(--accent)">${daysLeft}일</strong> 후 80% 달성 예상</div>` : ''}
+    <div style="height:8px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:12px">
+      <div style="height:100%;width:${seenPct}%;background:var(--accent3);border-radius:100px;transition:width .6s"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px">
+      <span>🟩 숙달 (${mastered} / ${total})</span><span>${mastPct}%</span>
+    </div>
+    <div style="height:8px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:14px">
+      <div style="height:100%;width:${mastPct}%;background:var(--correct);border-radius:100px;transition:width .6s"></div>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;font-size:13px;color:var(--text2);line-height:1.8">
+      ${lines.map(l => `<div>${l}</div>`).join('')}
     </div>`;
 
   // ── 자주 틀리는 단어 TOP 8 ──
-  const wrongList = Object.entries(wrongData)
-    .sort((a,b) => b[1] - a[1])
-    .slice(0, 8);
+  const wrongList = Object.entries(wrongData).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const wrongEl = document.getElementById('wrong-words-list');
   if (wrongList.length === 0) {
     wrongEl.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text3);font-size:13px">아직 틀린 단어가 없어요 👍<br><span style="font-size:12px">퀴즈를 풀면 여기에 표시돼요</span></div>`;
   } else {
-    wrongEl.innerHTML = wrongList.map(([es, cnt], i) => {
-      const word = WORDS.find(w => w.es === es) || { ko: '—', pron: '' };
-      const maxCnt = wrongList[0][1];
-      const pct = Math.round(cnt / maxCnt * 100);
-      return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-        <span style="font-size:12px;color:var(--text3);width:16px;text-align:right">${i+1}</span>
-        <div style="flex:1">
-          <div style="display:flex;justify-content:space-between;margin-bottom:3px">
-            <span style="font-family:'Courier New',monospace;font-size:14px;color:var(--text)">${es}</span>
-            <span style="font-size:12px;color:var(--wrong)">${cnt}회</span>
+    const maxCnt = wrongList[0][1];
+    wrongEl.innerHTML = wrongList.map(([key, cnt], i) => {
+      // 예전 기록은 한국어 뜻이 키로 저장된 경우가 있어 양쪽 모두 조회
+      const word = WORD_BY_ES.get(key) || ALL_ITEMS.find(w => w.ko === key) || { es: key, ko: '' };
+      return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px" data-es="${escHtml(word.es)}">
+        <span style="font-size:12px;color:var(--text3);width:16px;text-align:right">${i + 1}</span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px;gap:8px">
+            <span style="font-family:'Courier New',monospace;font-size:14px;color:var(--text)">${escHtml(word.es)}</span>
+            <span style="font-size:12px;color:var(--wrong);white-space:nowrap">${cnt}회</span>
           </div>
-          <div style="font-size:11px;color:var(--accent);margin-bottom:3px">${word.ko}</div>
+          <div style="font-size:11px;color:var(--accent);margin-bottom:3px">${escHtml(word.ko)}</div>
           <div style="height:4px;background:var(--border);border-radius:100px;overflow:hidden">
-            <div style="height:100%;width:${pct}%;background:var(--wrong);border-radius:100px"></div>
+            <div style="height:100%;width:${Math.round(cnt / maxCnt * 100)}%;background:var(--wrong);border-radius:100px"></div>
           </div>
         </div>
-        <button onclick="speakText('${es.replace(/'/g,"\\'")}');" style="background:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--accent3);cursor:pointer;font-size:12px">🔊</button>
+        <button onclick="speakText(this.parentElement.dataset.es)" style="background:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--accent3);cursor:pointer;font-size:12px">🔊</button>
       </div>`;
     }).join('');
   }
@@ -15105,29 +16223,79 @@ function renderProgress() {
   const cal = document.getElementById('streak-cal');
   cal.innerHTML = '';
   for (let i = 27; i >= 0; i--) {
-    const ds = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    const ds = daysAgoStr(i);
     const done = streakDays.includes(ds);
-    const isToday = ds === TODAY;
     const div = document.createElement('div');
-    div.title = ds.slice(5); // MM-DD만 표시
-    div.style.cssText = `height:22px;border-radius:4px;background:${done ? 'var(--correct)' : 'var(--border)'};${isToday ? 'outline:2px solid var(--accent);outline-offset:1px' : ''}`;
+    div.title = ds.slice(5);
+    div.style.cssText = `height:22px;border-radius:4px;background:${done ? 'var(--correct)' : 'var(--border)'};${i === 0 ? 'outline:2px solid var(--accent);outline-offset:1px' : ''}`;
     cal.appendChild(div);
   }
 
   // ── 숙련도 분포 ──
-  const lvlLabels = ['⬜ 미학습', '🟥 모름/처음', '🟨 학습 중', '🟩 완전 숙달'];
-  const lvlColors = ['var(--border)', 'var(--wrong)', 'var(--accent)', 'var(--correct)'];
-  document.getElementById('mastery-dist').innerHTML = [0,1,2,3].map(l => {
-    const cnt = WORDS.filter(w => getSRS(w.es).level === l).length;
-    const pct = total ? Math.round(cnt / total * 100) : 0;
+  const dist = [
+    { label: '⬜ 미학습',   cnt: unseen, color: 'var(--text3)' },
+    { label: '🟥 모름',     cnt: lv[0],  color: 'var(--wrong)' },
+    { label: '🟨 어려움',   cnt: lv[1],  color: 'var(--accent)' },
+    { label: '🟦 알겠음',   cnt: lv[2],  color: 'var(--accent3)' },
+    { label: '🟩 완전 숙달', cnt: lv[3],  color: 'var(--correct)' },
+  ];
+  document.getElementById('mastery-dist').innerHTML = dist.map(r => {
+    const pct = total ? Math.round(r.cnt / total * 100) : 0;
     return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-      <span style="font-size:12px;color:var(--text2);width:100px">${lvlLabels[l]}</span>
+      <span style="font-size:12px;color:var(--text2);width:90px">${r.label}</span>
       <div style="flex:1;height:8px;background:var(--border);border-radius:100px;overflow:hidden">
-        <div style="height:100%;width:${pct}%;background:${lvlColors[l]};border-radius:100px;transition:width .6s"></div>
+        <div style="height:100%;width:${pct}%;background:${r.color};border-radius:100px;transition:width .6s"></div>
       </div>
-      <span style="font-size:12px;font-family:'Courier New',monospace;color:var(--text3);width:40px;text-align:right">${cnt}개</span>
+      <span style="font-size:12px;font-family:'Courier New',monospace;color:var(--text3);width:48px;text-align:right">${r.cnt}개</span>
     </div>`;
   }).join('');
+
+  // ── 설정 값 동기화 ──
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setVal('set-goal', settings.goal);
+  setVal('set-new', settings.newPerDay);
+  setVal('set-rate', settings.rate);
+  setVal('set-auto', settings.autoSpeak ? '1' : '0');
+  setVal('set-exam', settings.examDate || '');
+}
+
+// ══════════════════════════════════════════════════
+//  학습 기록 백업 / 복원
+// ══════════════════════════════════════════════════
+function exportData() {
+  const data = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('esp_')) data[k] = localStorage.getItem(k);
+    }
+  } catch(e) {}
+  if (!Object.keys(data).length) Object.keys(_memStore).forEach(k => data[k] = JSON.stringify(_memStore[k]));
+  const blob = new Blob([JSON.stringify({ app: 'HolaTuki', date: todayStr(), data }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `holatuki-backup-${todayStr()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  showToast('📤 백업 파일을 저장했어요');
+}
+function importData(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      if (!obj || obj.app !== 'HolaTuki' || !obj.data) throw new Error('format');
+      if (!confirm(`${obj.date || ''} 백업을 불러올까요?\n현재 기기의 학습 기록을 덮어씁니다.`)) { input.value = ''; return; }
+      Object.entries(obj.data).forEach(([k, v]) => { if (k.startsWith('esp_')) localStorage.setItem(k, v); });
+      location.reload();
+    } catch(e) {
+      showToast('백업 파일을 읽을 수 없어요');
+      input.value = '';
+    }
+  };
+  reader.readAsText(file);
 }
 
 // ══════════════════════════════════════════════════
@@ -15139,18 +16307,15 @@ function showToast(msg) {
   if (!t) {
     t = document.createElement('div');
     t.id = 'esp-toast';
-    t.style.cssText = 'position:fixed;bottom:48px;right:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 18px;font-size:13px;color:var(--text);z-index:999;transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none;max-width:260px';
+    t.style.cssText = 'position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 18px;font-size:13px;color:var(--text);z-index:999;transform:translate(-50%,40px);opacity:0;transition:all .3s;pointer-events:none;width:max-content;max-width:86vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4)';
     document.body.appendChild(t);
   }
   t.textContent = msg;
-  t.style.transform = 'translateY(0)'; t.style.opacity = '1';
+  t.style.transform = 'translate(-50%,0)'; t.style.opacity = '1';
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.style.transform = 'translateY(60px)'; t.style.opacity = '0'; }, 2500);
+  toastTimer = setTimeout(() => { t.style.transform = 'translate(-50%,40px)'; t.style.opacity = '0'; }, 2500);
 }
 
-// ══════════════════════════════════════════════════
-//  유틸
-// ══════════════════════════════════════════════════
 // ══════════════════════════════════════════════════
 //  문장 탭 데이터 & 기능
 // ══════════════════════════════════════════════════
@@ -15548,7 +16713,7 @@ function renderSentences() {
 // 단어 탭 → 팝업 조회
 const tenseKoLabel = {
   present:'현재', preterite:'단순과거', imperfect:'불완료과거',
-  perfect:'과거완료', future:'미래', conditional:'조건법',
+  perfect:'현재완료', pluperfect:'과거완료', future:'미래', conditional:'조건법',
   progressive:'현재진행', subjunctive:'접속법', imperative:'명령'
 };
 const personKoLabel = ['1인칭 단수(yo)','2인칭 단수(tú)','3인칭 단수(él/ella)',
@@ -15615,10 +16780,13 @@ function lookupWord(word, el) {
     });
   }
 
+  // 4. 시원스쿨 단어장에서도 찾아봄
+  if (!found) found = VB_ONLY.find(x => candidates.has(removeAccents(x.es.toLowerCase()))) || null;
+
   if (!found) { showToast('단어장에 없는 단어예요'); return; }
 
   // 팝업 내용 채우기
-  const typeLabel = { verb:'동사', noun:'명사', adj:'형용사', adv:'부사' };
+  const typeLabel = typeLabelShort;
   const inConjTab = found.type === 'verb' && verbs.some(v => v.es === found.es);
   document.getElementById('word-popup-type').textContent = typeLabel[found.type] || found.type;
   document.getElementById('word-popup-es').textContent   = found.es;
@@ -15649,7 +16817,7 @@ function lookupWord(word, el) {
 
   // 탭한 단어 하이라이트
   document.querySelectorAll('.sent-word').forEach(s => s.style.background = '');
-  if (el) el.style.background = 'var(--accent)22';
+  if (el) el.style.background = '#f0b42933';
 }
 
 function goToConjugationFromSent(esWord, tense) {
@@ -15659,6 +16827,7 @@ function goToConjugationFromSent(esWord, tense) {
   conjVerbIndex    = idx;
   conjReturnToSent = true;
   const fromListening = !!document.getElementById('tab-listening')?.classList.contains('active');
+  const fromLevelListen = currentTab === 'levellisten';
   if (tense) conjTense = tense;
   const conjTabBtn = document.querySelector('button.tab[onclick*="conjugation"]');
   showTab('conjugation', conjTabBtn);
@@ -15667,7 +16836,11 @@ function goToConjugationFromSent(esWord, tense) {
     const tBtn = document.getElementById(`tense-btn-${tense}`);
     if (tBtn) tBtn.classList.add('active');
   }
-  if (fromListening) {
+  if (fromLevelListen) {
+    document.getElementById('conj-back-btn').querySelector('button').onclick = goBackToLevelListen;
+    document.getElementById('conj-back-float').querySelector('button').onclick = goBackToLevelListen;
+    showBackBtn('← 단계별 듣기로 돌아가기');
+  } else if (fromListening) {
     document.getElementById('conj-back-btn').querySelector('button').onclick = goBackToListening;
     document.getElementById('conj-back-float').querySelector('button').onclick = goBackToListening;
     showBackBtn('← 듣기로 돌아가기');
@@ -15691,6 +16864,12 @@ function goBackToListening() {
   document.getElementById('conj-back-btn').querySelector('button').onclick = goBackToCards;
   const listenTabBtn = document.querySelector('button.tab[onclick*="listening"]');
   showTab('listening', listenTabBtn);
+}
+
+function goBackToLevelListen() {
+  hideBackBtn();
+  document.getElementById('conj-back-btn').querySelector('button').onclick = goBackToCards;
+  showTab('levellisten');
 }
 
 function closeWordPopup() {
@@ -15994,7 +17173,14 @@ const PATTERNS = [
   },
 ];
 
-function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 let patternCat = 'all';
 
@@ -16055,36 +17241,6 @@ function togglePattern(idx) {
   body.style.display  = open ? 'none' : 'block';
   arrow.style.transform = open ? 'rotate(0deg)' : 'rotate(90deg)';
 }
-
-// ══════════════════════════════════════════════════
-//  초기화
-// ══════════════════════════════════════════════════
-(function init() {
-  // 점수 복원
-  document.getElementById('totalScore').textContent = totalScore;
-  // 스트릭
-  updateStreak();
-  // SRS 배지
-  updateSRSBadge();
-  // 일일 진도바
-  const pct = Math.min(100, Math.round(dailyData.done / 20 * 100));
-  const bar = document.getElementById('daily-bar');
-  const num = document.getElementById('daily-done');
-  if (bar) bar.style.width = pct + '%';
-  if (num) num.textContent = dailyData.done;
-  // 첫 카드 렌더 - 마지막 위치 복원
-  filteredCards = [...WORDS];
-  const _lastCard = lsGet('lastCard', null);
-  if (_lastCard && typeof _lastCard.index === 'number' && _lastCard.index > 0 && _lastCard.index < WORDS.length) {
-    cardIndex = _lastCard.index;
-  } else {
-    cardIndex = 0;
-  }
-  faceIndex = 0;
-  renderCard();
-  renderWordTable();
-})();
-
 
 // ══════════════════════════════════════════════════
 // GRAMMAR TAB — 목적격 대명사
@@ -16518,98 +17674,223 @@ let vbCurrentCap = 1;
 let vbCurrentUnit = 1;
 let vbCurrentIdx = 0;
 let vbCurrentWords = [];
+let vbRevealed = false;
+let vbInited = false;
+let vbRateLock = false;
 
-function selectVBCap(cap, btn) {
-  vbCurrentCap = cap;
-  vbCurrentIdx = 0;
+function vbSectionIndex() {
+  return vocabBook.findIndex(u => u.cap === vbCurrentCap && u.unit === vbCurrentUnit);
+}
+
+function selectVBCap(cap) {
   const units = vocabBook.filter(u => u.cap === cap);
-  vbCurrentUnit = units.length > 0 ? units[0].unit : 1;
-  document.querySelectorAll('#vb-cap-nav .pill').forEach(p => p.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderVBUnitNav();
+  if (!units.length) return;
+  vbCurrentCap = cap;
+  vbCurrentUnit = units[0].unit;
+  vbCurrentIdx = 0; vbRevealed = false;
+  syncVBNav();
   renderVBCard();
 }
 
-function selectVBUnit(unit, btn) {
+function selectVBUnit(unit) {
   vbCurrentUnit = unit;
-  vbCurrentIdx = 0;
-  document.querySelectorAll('#vb-unit-nav .pill').forEach(p => p.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  vbCurrentIdx = 0; vbRevealed = false;
+  syncVBNav();
   renderVBCard();
+}
+
+// 챕터·유닛 버튼 상태를 현재 위치에 맞춤
+function syncVBNav() {
+  document.querySelectorAll('#vb-cap-nav .pill').forEach(p => {
+    const on = p.id === 'vbcap-' + vbCurrentCap;
+    p.classList.toggle('active', on);
+    if (on && p.scrollIntoView && currentTab === 'vocabbook') p.scrollIntoView({ inline: 'center', block: 'nearest' });
+  });
+  renderVBUnitNav();
 }
 
 function renderVBUnitNav() {
   const nav = document.getElementById('vb-unit-nav');
   if (!nav) return;
   const units = vocabBook.filter(u => u.cap === vbCurrentCap);
-  nav.innerHTML = units.map((u, i) =>
-    `<button class="pill ${i === 0 ? 'active' : ''}" onclick="selectVBUnit(${u.unit}, this)" style="font-size:11px;padding:4px 12px">U${u.unit} ${u.unitTitle}</button>`
-  ).join('');
+  nav.innerHTML = units.map(u => {
+    const seen = u.words.filter(w => srsData[w.es]).length;
+    return `<button class="pill ${u.unit === vbCurrentUnit ? 'active' : ''}" onclick="selectVBUnit(${u.unit})" style="font-size:11px;padding:4px 12px">U${u.unit} ${escHtml(u.unitTitle)} <span style="opacity:.6">${seen}/${u.words.length}</span></button>`;
+  }).join('');
 }
 
 function renderVBCard() {
-  const section = vocabBook.find(u => u.cap === vbCurrentCap && u.unit === vbCurrentUnit);
+  const section = vocabBook[vbSectionIndex()];
   if (!section) return;
   vbCurrentWords = section.words;
+  if (vbCurrentIdx >= vbCurrentWords.length) vbCurrentIdx = 0;
   const w = vbCurrentWords[vbCurrentIdx];
   if (!w) return;
+  lsSet('vbPos', { cap: vbCurrentCap, unit: vbCurrentUnit, idx: vbCurrentIdx });
 
-  const counter = document.getElementById('vb-counter');
-  if (counter) counter.textContent = `${vbCurrentIdx + 1} / ${vbCurrentWords.length}`;
+  document.getElementById('vb-counter').textContent = `${vbCurrentIdx + 1} / ${vbCurrentWords.length}`;
+  document.getElementById('vb-prog').style.width = ((vbCurrentIdx + 1) / vbCurrentWords.length * 100) + '%';
 
-  const card = document.getElementById('vb-card');
-  if (!card) return;
-
+  const show = !settings.hide || vbRevealed;
   const posColor = w.pos.startsWith('v') ? 'var(--correct)' :
                    w.pos.startsWith('n.m') ? '#5c9eff' :
                    w.pos.startsWith('n.f') ? '#f06292' :
                    w.pos.startsWith('adj') ? '#f0b429' :
                    w.pos.includes('동사표현') ? '#ab6bf2' : 'var(--text3)';
+  const st = starredArr.includes(w.es);
+  const spk = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 
-  card.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-      <div>
-        <div style="font-size:28px;font-weight:700;color:var(--text);letter-spacing:-0.5px">${w.es}</div>
-        <div style="font-size:11px;font-weight:600;margin-top:4px;padding:2px 8px;border-radius:100px;display:inline-block;background:${posColor}22;color:${posColor}">${w.pos}</div>
+  document.getElementById('vb-card').innerHTML = `
+    <div class="vb-top">
+      <div style="min-width:0">
+        <div class="vb-es">${escHtml(w.es)}</div>
+        <div class="vb-meta">
+          <span class="vb-pos" style="background:${posColor}22;color:${posColor}">${escHtml(w.pos)}</span>
+          <span style="display:flex;gap:4px;align-items:center">${masteryHtml(w.es)}</span>
+        </div>
       </div>
-      <div style="text-align:right">
-        <div style="font-size:20px;font-weight:700;color:var(--accent)">${w.ko}</div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="speak-btn" style="margin-top:0" onclick="event.stopPropagation();vbSpeak('es',this)">${spk} 듣기</button>
+        <button class="tool-btn ${st ? 'starred' : ''}" onclick="event.stopPropagation();vbStar()" aria-label="즐겨찾기">${st ? '⭐' : '☆'}</button>
       </div>
     </div>
-    <div style="background:var(--surface2);border-radius:12px;padding:14px;margin-bottom:${w.tip ? '10px' : '0'}">
-      <div style="font-size:14px;font-weight:500;color:var(--text);line-height:1.7;margin-bottom:6px">${w.ex}</div>
-      <div style="font-size:12px;color:var(--text3)">${w.exKo}</div>
+    <div class="vb-ko ${show ? '' : 'masked'}">${show ? escHtml(w.ko) : '뜻을 떠올려 본 뒤 탭하세요'}</div>
+    <div class="vb-ex">
+      <div class="vb-ex-es">${escHtml(w.ex)}</div>
+      <button class="speak-ex-btn" style="margin-bottom:0" onclick="event.stopPropagation();vbSpeak('ex',this)">${spk} 예문 듣기</button>
+      ${show ? `<div class="vb-ex-ko">${escHtml(w.exKo)}</div>` : ''}
     </div>
-    ${w.tip ? `<div style="background:#f0b42915;border:1px solid #f0b42933;border-radius:10px;padding:10px 12px;font-size:11px;color:var(--text2)">💡 ${w.tip}</div>` : ''}
-    <div style="display:flex;justify-content:center;gap:6px;margin-top:16px">
-      ${vbCurrentWords.map((_, i) =>
-        `<div style="width:${i === vbCurrentIdx ? '20px' : '6px'};height:6px;border-radius:100px;background:${i === vbCurrentIdx ? 'var(--accent)' : 'var(--border)'};transition:all .2s"></div>`
-      ).join('')}
-    </div>
+    ${show && w.tip ? `<div class="fc-tip">💡 ${escHtml(w.tip)}</div>` : ''}
   `;
+
+  document.getElementById('vb-srs-row').style.display = show ? 'flex' : 'none';
+  resetSRSBtns('vb-srs-');
+  updateIvHints('vb-srs-', w.es);
 }
 
+function vbSpeak(which, btn) {
+  const w = vbCurrentWords[vbCurrentIdx];
+  if (w) speakText(which === 'ex' ? w.ex : w.es, btn);
+}
+function vbStar() {
+  const w = vbCurrentWords[vbCurrentIdx];
+  if (!w) return;
+  toggleStar(w.es);
+  renderVBCard();
+}
+function vbAdvance() {
+  if (settings.hide && !vbRevealed) { vbRevealed = true; renderVBCard(); }
+}
+function vbRate(rating) {
+  const w = vbCurrentWords[vbCurrentIdx];
+  if (!w || vbRateLock) return;
+  vbRateLock = true;
+  rateWord(w.es, rating);
+  flashSRSBtn('vb-srs-', rating);
+  setTimeout(() => { vbRateLock = false; vbNext(); }, 260);
+}
+
+// 유닛 끝에서는 책장을 넘기듯 다음 유닛으로 이어짐
+function vbMoveSection(step) {
+  const n = vocabBook.length;
+  const sec = vocabBook[(vbSectionIndex() + step + n) % n];
+  vbCurrentCap = sec.cap; vbCurrentUnit = sec.unit;
+  vbCurrentIdx = step > 0 ? 0 : sec.words.length - 1;
+  syncVBNav();
+  showToast(`Cap.${sec.cap} · U${sec.unit} ${sec.unitTitle}`);
+}
 function vbNext() {
-  if (vbCurrentIdx < vbCurrentWords.length - 1) {
-    vbCurrentIdx++;
-  } else {
-    vbCurrentIdx = 0;
-  }
+  vbRevealed = false;
+  if (vbCurrentIdx < vbCurrentWords.length - 1) vbCurrentIdx++;
+  else vbMoveSection(1);
   renderVBCard();
+  if (settings.autoSpeak && currentTab === 'vocabbook') vbSpeak('es');
 }
-
 function vbPrev() {
-  if (vbCurrentIdx > 0) {
-    vbCurrentIdx--;
-  } else {
-    vbCurrentIdx = vbCurrentWords.length - 1;
-  }
+  vbRevealed = false;
+  if (vbCurrentIdx > 0) vbCurrentIdx--;
+  else vbMoveSection(-1);
   renderVBCard();
 }
 
-function initVocabBook() {
-  selectVBCap(1, document.getElementById('vbcap-1'));
+function vbGoto(cap, unit, idx) {
+  vbInited = true;
+  vbCurrentCap = cap; vbCurrentUnit = unit; vbCurrentIdx = idx || 0;
+  vbRevealed = true;
+  syncVBNav();
+  renderVBCard();
 }
+
+// 처음 열 때 마지막으로 보던 위치를 복원
+function initVocabBook() {
+  if (!vbInited) {
+    vbInited = true;
+    const pos = lsGet('vbPos', null);
+    if (pos && vocabBook.some(u => u.cap === pos.cap && u.unit === pos.unit)) {
+      vbCurrentCap = pos.cap; vbCurrentUnit = pos.unit; vbCurrentIdx = pos.idx || 0;
+    }
+  }
+  syncVBNav();
+  renderVBCard();
+}
+
+// ══════════════════════════════════════════════════
+//  초기화 (모든 선언이 끝난 뒤 맨 마지막에 실행)
+// ══════════════════════════════════════════════════
+(function init() {
+  document.getElementById('totalScore').textContent = totalScore;
+  renderStreak();
+  updateSRSBadge();
+  renderDaily();
+  syncHideBtns();
+
+  // 단어 카드: 마지막으로 보던 덱과 위치 복원
+  const last = lsGet('lastCard', null);
+  let cat = 'all';
+  if (last && typeof last.cat === 'string' && !SESSION_DECKS.includes(last.cat)
+      && document.querySelector(`#cardCatPills .pill[data-cat="${last.cat}"]`)
+      && wordPool(last.cat).length) cat = last.cat;
+  selectCat(cat);
+  if (last && typeof last.index === 'number' && last.index > 0 && last.index < filteredCards.length) {
+    cardIndex = last.index;
+    renderCard();
+  }
+
+  // 스와이프로 카드 넘기기
+  addSwipe(document.querySelector('#card-area .flashcard-wrap'), () => nextCard(), () => prevCard());
+  addSwipe(document.getElementById('vb-card'), vbNext, vbPrev);
+
+  // 단어장 리스트 클릭 위임
+  document.getElementById('wordList').addEventListener('click', onWordListClick);
+
+  // 가로 스크롤 필: 선택한 항목이 가운데로 오도록
+  document.addEventListener('click', e => {
+    const p = e.target.closest && e.target.closest('.cat-pills .pill, .cat-pills .filter-btn');
+    if (p && p.scrollIntoView) p.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  });
+
+  // 키보드 단축키 (PC): ←/→ 이동, Space 뒤집기, 1~4 평가
+  document.addEventListener('keydown', e => {
+    if ((e.target.closest && e.target.closest('input, textarea, select')) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (currentTab !== 'cards' && currentTab !== 'vocabbook') return;
+    const isCards = currentTab === 'cards';
+    if (e.key === 'ArrowRight') { isCards ? nextCard() : vbNext(); }
+    else if (e.key === 'ArrowLeft') { isCards ? prevCard() : vbPrev(); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); isCards ? advanceCard() : vbAdvance(); }
+    else if (['1','2','3','4'].includes(e.key)) {
+      const rowId = isCards ? 'srs-rate-row' : 'vb-srs-row';
+      if (document.getElementById(rowId).style.display !== 'none') (isCards ? selectSRS : vbRate)(+e.key - 1);
+    }
+  });
+
+  // 마지막으로 보던 탭 복원
+  showTab(lsGet('lastTab', 'cards'));
+
+  // 오프라인 지원 (네트워크 우선, 실패 시 캐시)
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();
 
 </script>
 </body>
