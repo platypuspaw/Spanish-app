@@ -16794,6 +16794,7 @@ function renderSentences() {
       if (/^\s+$/.test(w)) return w;
       // 구두점 제거 후 단어 검색용 키
       const clean = w.replace(/[¿¡.,;:!?()"«»]/g, '').toLowerCase();
+      if (!/[a-zñáéíóúü]{2,}/.test(clean)) return w;
       return `<span class="sent-word" onclick="lookupWord('${clean.replace(/'/g,"\\'")}',this)" style="cursor:pointer;border-radius:4px;padding:0 1px;transition:background .15s">${w}</span>`;
     }).join('');
     return `
@@ -16853,6 +16854,21 @@ const COMMON_GLOSS = {
   'uno':'1, 하나', 'dos':'2, 둘', 'tres':'3, 셋', 'cuatro':'4, 넷', 'cinco':'5, 다섯', 'seis':'6, 여섯', 'siete':'7, 일곱', 'ocho':'8, 여덟', 'nueve':'9, 아홉', 'diez':'10, 열', 'cien':'100, 백', 'mil':'1,000, 천',
   'tal':'그런 (¿qué tal? = 어때요?)', 'gente':'사람들', 'verdad':'진실 (¿verdad? = 그렇죠?)', 'bastante':'꽤, 상당히', 'cualquier':'어떤 ~라도', 'haya':'있다 / ~했다 (haber 접속법)', 'hayas':'(너가) ~했다 (haber 접속법)', 'hubiera':'~했더라면 (haber 접속법 과거)',
   'hay':'~이 있다 (haber)', 'había':'~이 있었다 / ~했었다 (haber)', 'hubo':'~이 있었다 (haber 과거)', 'habrá':'~이 있을 것이다 (haber 미래)', 'he':'(현재완료) 나는 ~했다', 'has':'(현재완료) 너는 ~했다', 'ha':'(현재완료) 그는 ~했다', 'hemos':'(현재완료) 우리는 ~했다', 'han':'(현재완료) 그들은 ~했다',
+};
+// 문장 탭 예문 단어 — 단어장에 없거나 단어장 뜻이 문맥과 다른 단어 (예문 문맥 기준 뜻, 단어장보다 우선)
+const SENT_GLOSS = {
+  'adjunto':'첨부합니다 (adjuntar: 내가) / 첨부된', 'comprobante':'증빙, 영수증 (comprobante de pago = 지급 증빙)', 'contable':'회계의 (asiento contable = 회계 전표)', 'español':'스페인어 / 스페인의', 'guatemala':'과테말라', 'malo':'나쁜, 안 좋은', 'muero':'죽다 (morir: me muero de hambre = 배고파 죽겠다)', 'favorita':'가장 좋아하는 (여성)', 'sushi':'스시, 초밥', 'corea':'한국', 'dedicas':'종사하다 (dedicarse: ¿A qué te dedicas? = 무슨 일 해요?)', 'coreana':'한국의 (여성)',
+  'whatsapp':'왓츠앱 (메신저)', 'cercano':'가까운 (más cercano = 가장 가까운)', 'resfriando':'감기에 걸리는 중 (resfriarse 진행형)', 'cuídate':'몸 조심해 (cuidarse 명령형)', 'molestia':'불편, 번거로움 (disculpe la molestia = 번거롭게 해서 죄송합니다)', 'agradezco':'감사드립니다 (agradecer: 나는)', 'disposición':'처분, 대기 (quedo a su disposición = 언제든 연락 주세요)', 'permítame':'허락해 주세요 (permitir 명령형 + me: permítame un momento = 잠시만요)',
+  'placer':'기쁨 (es un placer = 기쁩니다)', 'avisa':'알리다 (avisar: me avisa = 저에게 알려 주세요)', 'totalmente':'완전히', 'pros':'장점 (los pros y los contras = 장단점)', 'contras':'단점 (los pros y los contras = 장단점)', 'discrepo':'동의하지 않는다 (discrepar: 나는)', 'actuar':'행동하다, 조치하다', 'causa':'원인 (a causa de = ~때문에)', 'replantear':'다시 계획하다, 재검토하다', 'similar':'비슷한', 'tuviera':'가진다면 (tener 접속법 과거: si tuviera = ~가 있다면)',
+  'actuado':'행동한 (actuar 과거분사: habría actuado = 행동했을 텐데)', 'avisas':'알리다 (avisar: me avisas = 나에게 알려 줘)', 'reunirme':'(내가) 만나다, 모이다 (reunirse)', 'cambie':'바뀌다 (cambiar 접속법: a no ser que cambie = 바뀌지 않는다면)', 'seguimos':'계속하다 (seguir: 우리는 계속한다)', 'suponiendo':'가정하면 (suponer 현재분사)', 'apruebe':'승인되다 (aprobar 접속법: se apruebe)', 'haberlo':'그것을 ~했다는 것 (de haberlo sabido = 그걸 알았더라면)',
+  'alegra':'기쁘게 하다 (alegrar: me alegra = 나는 기쁘다)', 'sorprende':'놀라게 하다 (sorprender: me sorprende = 놀랍다)', 'lástima':'유감, 안타까움 (es una lástima = 유감이다)', 'asistir':'참석하다', 'hayamos':'(우리가) ~했다 (haber 접속법: hayamos llegado)', 'incomoda':'불편하게 하다 (incomodar: me incomoda = 불편하다)', 'comentemos':'이야기하다, 논의하다 (comentar 접속법: 우리가)', 'diera':'주다 (dar 접속법 과거: que me diera = 저에게 주시면)', 'indicar':'알려 주다, 가리키다',
+  'inconveniente':'불편, 지장 (si no es inconveniente = 괜찮으시다면)', 'jornada':'하루 근무 (jornada laboral = 근무 시간)', 'laboral':'노동의, 업무의', 'encargarte':'(네가) 맡다, 담당하다 (encargarse + te)', 'atrasado':'늦어진, 지연된', 'cubrirme':'나를 대신해 주다 (cubrir + me: cubrir el turno = 교대를 대신 서다)', 'evaluación':'평가 (evaluación de desempeño = 업무 평가)', 'desempeño':'업무 수행, 성과', 'actualizar':'업데이트하다, 갱신하다',
+  'procesó':'처리됐다 (procesar 과거: se procesó)', 'agotado':'다 떨어진, 소진된 / 지친', 'reembolsarte':'너에게 환불해 주다 (reembolsar + te)', 'adjuntar':'첨부하다', 'financiero':'재무의, 금융의', 'aplicaste':'적용했다 (aplicar 과거: 너는)', 'cargar':'싣다, 옮기다 / 충전하다', 'enfoque':'접근 방식, 초점', 'comunicación':'소통, 커뮤니케이션', 'personalmente':'개인적으로', 'obtuvimos':'얻었다 (obtener 과거: 우리는)', 'admitirlo':'그것을 인정하다 (admitir + lo)',
+  'equivoqué':'실수했다, 틀렸다 (equivocarse 과거: me equivoqué)', 'reunimos':'모이다, 만나다 (reunirse: nos reunimos = 우리가 만나다)', 'experto':'전문가', 'falló':'고장 났다, 실패했다 (fallar 과거)', 'retrasó':'늦어졌다 (retrasarse 과거: se retrasó)', 'confusión':'혼동, 혼란', 'incremento':'증가, 인상', 'norma':'규정, 규칙', 'interna':'내부의 (여성)', 'versión':'버전', 'comparado':'비교된 (comparado con = ~에 비해)', 'competencia':'경쟁, 경쟁사',
+  'tuyo':'너의 것 (lo tuyo = 네 일)', 'pregúntame':'나에게 물어봐 (preguntar 명령형 + me)', 'avisarme':'나에게 알려 주다 (avisar + me)', 'vence':'(기한이) 만료되다 (vencer: el plazo vence = 기한이 끝난다)', 'venció':'(기한이) 지났다 (vencer 과거)', 'fui':'갔다 (ir 과거: 나는) / 였다 (ser)', 'fue':'갔다 (ir) / 였다 (ser) — 과거형', 'estado':'상태 (el estado actual = 현재 상태) / 주, 국가', 'afuera':'밖에, 바깥에',
+  'llevas':'(시간을) 보내다 (llevar: ¿Cuánto tiempo llevas? = 얼마나 됐어요?)', 'llevo':'(시간을) 보내다 / 가져가다 (llevar: 나는)', 'mando':'보낸다 (mandar: 내가)', 'mandé':'보냈다 (mandar 과거: 내가)', 'importa':'상관있다, 중요하다 (importar: ¿Le importa? = 괜찮으세요?)', 'importaría':'상관있다 (importar 조건법: ¿Te importaría...? = ~해 줄 수 있어?)', 'general':'일반적인 (en general = 일반적으로)', 'raíz':'뿌리, 근본 (la raíz del problema = 문제의 근본)',
+  'dado':'주어진 (dado que = ~이므로)', 'puesto':'직위, 자리 (puesto que = ~이므로)', 'comercial':'상업의 (centro comercial = 쇼핑몰)', 'corte':'자르기, 재단 / 중단 (corte de luz = 정전)', 'original':'원본의, 원래의', 'listo':'준비된 (estar listo)', 'cuentas':'계정, 계좌 / 계산서들', 'queda':'(위치가) 있다 / 남다 (quedar: ¿Dónde queda? = 어디에 있어요?)', 'debido':'~때문에 (debido a)', 'duda':'궁금한 점, 의문', 'dudas':'궁금한 점들, 의문',
+  'razón':'이유 (tener razón = 맞는 말이다)', 'vista':'시야, 관점 (punto de vista = 관점)', 'parecidos':'비슷한 (복수)', 'pasado':'지난 (el año pasado = 작년) / 과거',
 };
 function showGlossPopup(word, gloss, el, label) {
   document.getElementById('word-popup-type').textContent = label || '기본 단어';
@@ -16980,6 +16996,8 @@ function personLabelFor(v, ci) {
 function lookupWord(word, el) {
   const raw = String(word).toLowerCase();
   if (COMMON_GLOSS[raw]) { showGlossPopup(raw, COMMON_GLOSS[raw], el); speakText(raw); return; }
+  // 예문 문맥 뜻이 단어장 뜻과 다르거나 단어장에 없는 단어 — 단어장보다 우선
+  if (SENT_GLOSS[raw]) { showGlossPopup(raw, SENT_GLOSS[raw], el, '문장 단어'); speakText(raw); return; }
   const res = findWordEntry(raw);
   if (!res) {
     if (typeof LL_GLOSS !== 'undefined' && LL_GLOSS[raw]) { showGlossPopup(raw, LL_GLOSS[raw], el); speakText(raw); return; }
