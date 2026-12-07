@@ -87,7 +87,7 @@ index.html
 | 📇 단어 카드 | `cards` | 플래시카드 학습 |
 | 🎧 받아쓰기 | `dictation` | 듣고 받아쓰기 |
 | 👂 듣기 | `listening` | 문장 듣기 |
-| 📶 단계별 듣기 | `levellisten` | 5단계(A1~B1+) 레벨별 듣기 + 문제. 데이터 `LL_LEVELS`, 진도 `llProg` (보기 배열의 첫 번째 = 정답) |
+| 📶 단계별 듣기 | `levellisten` | 4단계(A2~B2) 레벨별 듣기 + 문제. 데이터 `LL_LEVELS`, 진도 `llProg` (보기 배열의 첫 번째 = 정답). 지문 단어 뜻은 `LL_GLOSS`(듣기 전용·문맥 뜻) → `COMMON_GLOSS`(기능어) → 단어장 순. 철자만 비슷한 단어로 추측 매칭 금지 |
 | 🔀 동사 변화 | `conjugation` | 동사 활용형 + 검색 |
 | ✍️ 퀴즈 | `quiz` | 단어 퀴즈 |
 | 📖 단어장 | `wordlist` | 전체 단어 목록 |

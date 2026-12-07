@@ -1456,7 +1456,7 @@
   <div class="panel">
     <div id="ll-home">
       <div class="panel-title">📶 단계별 듣기</div>
-      <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">짧은 대화부터 뉴스까지 3단계로 올라가요. 원하는 레슨을 골라 듣고 문제를 풀어 보세요. <strong style="color:var(--text)">70% 이상</strong>이면 통과!</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">짧은 대화부터 협상·뉴스까지 4단계로 올라가요. 원하는 레슨을 골라 듣고 문제를 풀어 보세요. <strong style="color:var(--text)">70% 이상</strong>이면 통과!</div>
       <div id="ll-overall"></div>
       <div id="ll-levels"></div>
     </div>
@@ -14734,6 +14734,42 @@ const LL_LEVELS = [
     { l:[['A','Hoy hay que trabajar dos horas extra.','오늘 두 시간 잔업해야 해요.'],['B','¿Hasta qué hora, entonces?','그럼 몇 시까지요?'],['A','Hasta las siete. La salida normal es a las cinco.','7시까지요. 정상 퇴근은 5시예요.']],
       q:[['오늘 퇴근 시간은?', ['7시','5시','2시','9시'], 'horas extra = 초과 근무. salida = 퇴근']] },
   ]},
+  { id:'1-5', title:'집·생활', items:[
+    { l:[['A','Buenas, se me fue el agua desde esta mañana.','안녕하세요, 오늘 아침부터 물이 안 나와요.'],['B','Es que están arreglando la tubería de la calle. El servicio regresa como a las tres.','길에 있는 수도관을 고치고 있어서 그래요. 3시쯤 다시 나와요.']],
+      q:[['물이 안 나오는 이유는?', ['길의 수도관 공사','수도 요금 미납','집 안 배관 고장','정전'], 'tubería = 수도관, arreglar = 고치다. se me fue el agua = 물이 끊겼다']] },
+    { l:[['A','Señora, el lunes le pago la renta, ¿está bien?','사모님, 월세는 월요일에 드려도 될까요?'],['B','Está bien, pero a más tardar el lunes, por favor.','좋아요, 하지만 늦어도 월요일까지는 부탁해요.']],
+      q:[['월세는 언제 내기로 했나요?', ['월요일','오늘','다음 달','금요일'], 'renta = 월세 (중미), a más tardar = 늦어도']] },
+    { l:[['A','¿A qué hora pasa el camión de la basura?','쓰레기차 몇 시에 와요?'],['B','Pasa los martes y viernes, temprano, como a las siete.','화요일과 금요일 아침 일찍, 7시쯤 와요.'],['A','Entonces saco la basura la noche anterior.','그럼 전날 밤에 쓰레기를 내놓을게요.']],
+      q:[['쓰레기차가 오는 요일은?', ['화요일·금요일','월요일·목요일','매일','토요일만'], 'los martes y viernes = 매주 화요일과 금요일']] },
+    { l:[['A','Se quemó el foco de la cocina.','부엌 전구가 나갔어요.'],['B','En la tienda de la esquina venden focos. Cuestan unos quince quetzales.','모퉁이 가게에서 전구 팔아요. 15케찰 정도 해요.']],
+      q:[['무엇이 고장 났나요?', ['부엌 전구','부엌 수도','냉장고','가스레인지'], 'foco = 전구 (중미), quemarse = 타다, (전구가) 나가다']] },
+    { l:[['A','Mi vecino pone la música muy fuerte en la noche.','이웃이 밤에 음악을 너무 크게 틀어요.'],['B','¿Ya habló con él?','그 사람이랑 얘기해 봤어요?'],['A','Todavía no. Mejor le digo al administrador.','아직이요. 관리인한테 말하는 게 낫겠어요.']],
+      q:[['A는 어떻게 하려고 하나요?', ['관리인에게 말한다','이웃에게 직접 말한다','경찰을 부른다','이사 간다'], 'administrador = (건물) 관리인. Mejor le digo = 말하는 게 낫겠다']] },
+  ]},
+  { id:'1-6', title:'약속·전화', items:[
+    { l:[['A','¿Nos vemos a las siete en el centro comercial?','7시에 쇼핑몰에서 볼까?'],['B','Mejor a las siete y media. Salgo tarde del trabajo.','7시 반이 나아. 회사에서 늦게 나오거든.']],
+      q:[['몇 시에 만나기로 했나요?', ['7:30','7:00','6:30','8:00'], 'Mejor a las siete y media = 7시 반이 낫다']] },
+    { l:[['A','Aló, ¿está Ana?','여보세요, 아나 있어요?'],['B','No, salió un momento. ¿Quiere dejarle un mensaje?','아니요, 잠깐 나갔어요. 메시지 남기시겠어요?'],['A','Sí, dígale que la llamó Minho, por favor.','네, 민호가 전화했다고 전해 주세요.']],
+      q:[['아나는 지금 어떤 상황인가요?', ['잠깐 나갔다','자고 있다','통화 중이다','출장 중이다'], 'salió un momento = 잠깐 나갔다. dejar un mensaje = 메시지를 남기다']] },
+    { l:[['A','Perdón, voy a llegar tarde. Hay mucho tráfico.','미안해요, 늦을 것 같아요. 차가 많이 막혀요.'],['B','No hay problema. ¿Como cuánto tiempo?','괜찮아요. 얼마나요?'],['A','Unos veinte minutos.','20분 정도요.']],
+      q:[['얼마나 늦나요?', ['약 20분','약 10분','약 2시간','약 12분'], 'unos veinte minutos = 20분쯤. ¿Como cuánto? = 대략 얼마나?']] },
+    { l:[['A','¿Puedes venir a mi cumpleaños el sábado?','토요일에 내 생일 파티 올 수 있어?'],['B','El sábado trabajo hasta las dos, pero después sí puedo.','토요일엔 2시까지 일하는데, 그 후엔 갈 수 있어.']],
+      q:[['B는 파티에 올 수 있나요?', ['2시 이후에 올 수 있다','올 수 없다','2시 전까지만 있다','일요일에 온다'], 'después sí puedo = 그 후에는 갈 수 있다']] },
+    { l:[['A','¿Me puede repetir el número, por favor?','번호 다시 말씀해 주시겠어요?'],['B','Claro: cinco, cinco, cuatro, dos, ocho, uno, nueve, tres.','그럼요: 5, 5, 4, 2, 8, 1, 9, 3.']],
+      q:[['들은 전화번호는?', ['5542-8193','5524-8193','5542-8139','5542-1893'], '과테말라 전화번호는 8자리. cuatro(4)·dos(2) 순서에 주의']] },
+  ]},
+  { id:'1-7', title:'병원·약국 기초', items:[
+    { l:[['A','¿Tiene algo para el dolor de cabeza?','두통약 있어요?'],['B','Sí, estas pastillas. Tome una cada seis horas.','네, 이 알약이요. 6시간마다 한 알씩 드세요.']],
+      q:[['약 먹는 방법은?', ['6시간마다 1알','하루 6알','6일 동안 하루 1알','6시에 1알'], 'cada seis horas = 6시간마다']] },
+    { l:[['A','Me corté el dedo en la fábrica.','공장에서 손가락을 베였어요.'],['B','Primero lávelo con agua y jabón, y después póngale una curita.','먼저 물과 비누로 씻고, 그다음 반창고를 붙이세요.']],
+      q:[['가장 먼저 해야 할 일은?', ['물과 비누로 씻기','반창고 붙이기','병원 가기','약 바르기'], 'primero = 먼저, curita = 반창고 (중미)']] },
+    { l:[['A','¿A qué hora atiende la doctora?','의사 선생님 몇 시에 진료하세요?'],['B','De lunes a viernes, de ocho a doce y de dos a cinco.','월요일부터 금요일, 8시~12시, 2시~5시요.']],
+      q:[['진료하지 않는 시간은?', ['12시~2시','8시~12시','2시~5시','오전 9시'], 'de ocho a doce y de dos a cinco → 12시~2시는 점심시간']] },
+    { l:[['A','Necesito un certificado médico para mi trabajo.','회사에 낼 진단서가 필요해요.'],['B','Con gusto. Cuesta cincuenta quetzales y se lo doy hoy mismo.','네. 50케찰이고 오늘 바로 드려요.']],
+      q:[['맞는 내용은?', ['50케찰, 오늘 받는다','50케찰, 내일 받는다','15케찰, 오늘 받는다','무료, 오늘 받는다'], 'hoy mismo = 오늘 바로. cincuenta(50) ↔ quince(15)']] },
+    { l:[['A','Tengo tos y me duele el pecho.','기침이 나고 가슴이 아파요.'],['B','¿Desde cuándo tiene la tos?','기침은 언제부터요?'],['A','Desde el fin de semana.','주말부터요.']],
+      q:[['환자의 증상은?', ['기침과 가슴 통증','기침과 두통','열과 복통','목 통증과 콧물'], 'tos = 기침, pecho = 가슴, me duele = 아프다']] },
+  ]},
 ]},
 
 { lv:2, icon:'🏔️', name:'중급', cefr:'B1', rate:1.0, desc:'긴 대화를 듣고 문제 2개 풀기', lessons:[
@@ -14778,6 +14814,48 @@ const LL_LEVELS = [
     { l:[['A','Buenos días, quiero abrir una cuenta en dólares.','안녕하세요, 달러 계좌를 열고 싶어요.'],['B','Con gusto. ¿Es usted extranjero?','네. 외국인이세요?'],['A','Sí, soy coreano, pero trabajo aquí.','네, 한국인인데 여기서 일해요.'],['B','Entonces necesito su pasaporte, un recibo de luz y un depósito mínimo de cien dólares.','그럼 여권, 전기 요금 영수증, 최소 입금액 100달러가 필요합니다.']],
       q:[['어떤 계좌를 열려고 하나요?', ['달러 계좌','케찰 계좌','적금 계좌','법인 계좌'], 'cuenta en dólares = 달러 계좌'],
          ['필요한 것이 아닌 것은?', ['재직 증명서','여권','전기 요금 영수증','100달러 입금'], 'pasaporte, recibo de luz, depósito mínimo de cien dólares만 언급']] },
+  ]},
+  { id:'2-4', title:'집·생활 문제', items:[
+    { l:[['A','Buenas tardes, don Ricardo. Le llamo porque el calentador de agua no funciona desde ayer.','안녕하세요, 리카르도 씨. 어제부터 온수기가 작동을 안 해서 전화드렸어요.'],['B','Ay, qué pena. ¿Revisó si está conectado?','아이고, 저런. 전원이 연결돼 있는지 확인해 봤어요?'],['A','Sí, está conectado, pero no se prende la luz.','네, 연결돼 있는데 불이 안 들어와요.'],['B','Entonces mañana le mando al electricista. ¿Va a estar en casa por la mañana?','그럼 내일 전기 기사를 보낼게요. 오전에 집에 계실 거예요?'],['A','Yo no, pero la muchacha que limpia está hasta las doce.','저는 없는데, 청소하는 분이 12시까지 계세요.']],
+      q:[['무엇이 고장 났나요?', ['온수기','전등','냉장고','세탁기'], 'calentador de agua = 온수기, no se prende = 켜지지 않는다'],
+         ['내일 오전에 기사를 맞이할 사람은?', ['청소하는 분','세입자 본인','집주인','이웃'], 'la muchacha que limpia = 청소하는 분']] },
+    { l:[['A','Nos vamos a mudar el último sábado del mes.','이번 달 마지막 토요일에 이사해요.'],['B','¿Ya contrataron el camión?','트럭은 벌써 계약했어요?'],['A','Sí, cobran ochocientos quetzales, pero no incluye empacar.','네, 800케찰인데 포장은 포함 안 돼요.'],['B','Si quiere, yo le presto cajas. Tengo muchas de la última mudanza.','원하시면 제가 상자 빌려 드릴게요. 지난번 이사 때 것이 많아요.']],
+      q:[['이사 트럭 비용은?', ['800케찰','8,000케찰','180케찰','900케찰'], 'ochocientos = 800'],
+         ['B가 제안한 것은?', ['상자를 빌려준다','포장을 도와준다','트럭을 운전해 준다','돈을 빌려준다'], 'prestar = 빌려주다, mudanza = 이사']] },
+    { l:[['A','Otra vez se fue la luz en toda la colonia.','또 동네 전체가 정전이에요.'],['B','Sí, dicen que fue por la lluvia. La empresa eléctrica dice que la arreglan en unas cuatro horas.','네, 비 때문이래요. 전력 회사가 4시간쯤이면 고친대요.'],['A','Uy, tengo comida en la refrigeradora.','어휴, 냉장고에 음식이 있는데.'],['B','No la abra mucho y se mantiene fría.','너무 자주 열지 마세요, 그러면 차갑게 유지돼요.']],
+      q:[['정전의 원인은?', ['비','도로 공사','요금 미납','화재'], 'fue por la lluvia = 비 때문이었다. colonia = 동네 (중미)'],
+         ['냉장고에 대한 조언은?', ['자주 열지 않기','음식을 버리기','얼음을 넣기','전원을 빼 두기'], 'No la abra mucho = 너무 열지 마세요']] },
+    { l:[['A','Vengo a pagar el recibo del agua, pero ya venció.','수도 요금 내러 왔는데 기한이 지났어요.'],['B','No hay problema, pero se le cobra una mora de veinticinco quetzales.','괜찮아요, 다만 연체료 25케찰이 붙어요.'],['A','¿Puedo pagar con tarjeta?','카드로 내도 되나요?'],['B','En esta ventanilla solo en efectivo. Con tarjeta, en la ventanilla tres.','이 창구는 현금만 돼요. 카드는 3번 창구에서요.']],
+      q:[['추가로 내야 하는 돈은?', ['연체료 25케찰','연체료 20케찰','수수료 5케찰','없음'], 'mora = 연체료, vencer = (기한이) 지나다'],
+         ['카드로 내려면?', ['3번 창구로 간다','지금 창구에서 낸다','온라인으로 낸다','카드는 안 된다'], 'ventanilla = 창구, en efectivo = 현금으로']] },
+  ]},
+  { id:'2-5', title:'회의·업무 보고', items:[
+    { l:[['매니저','Buenos días a todos. Empecemos con la producción de la semana pasada.','모두 안녕하세요. 지난주 생산 실적부터 시작합시다.'],['반장','Hicimos doce mil piezas, un diez por ciento menos que la meta.','12,000장 했습니다. 목표보다 10% 적어요.'],['매니저','¿Y cuál fue el problema?','문제가 뭐였죠?'],['반장','Faltaron operarias en la línea cuatro por la gripe.','4라인에 독감 때문에 작업자가 부족했어요.'],['매니저','Entendido. Esta semana vamos a pasar dos personas de la línea uno a la cuatro.','알겠어요. 이번 주에는 1라인에서 2명을 4라인으로 옮깁시다.']],
+      q:[['지난주 생산 실적은?', ['12,000장, 목표보다 10% 적음','12,000장, 목표 달성','10,000장, 목표보다 12% 적음','목표보다 10% 많음'], 'un diez por ciento menos que la meta = 목표보다 10% 적게'],
+         ['매니저의 해결책은?', ['1라인 2명을 4라인으로 옮긴다','신규 채용','토요일 잔업','4라인 휴무'], 'pasar dos personas de la línea uno a la cuatro']] },
+    { l:[['A','El cliente rechazó trescientas camisas por manchas de aceite.','고객이 기름 얼룩 때문에 셔츠 300장을 불합격 처리했어요.'],['B','¿De qué línea salieron?','어느 라인에서 나온 거예요?'],['A','De la línea dos. Parece que una máquina está goteando aceite.','2라인이요. 기계 한 대에서 기름이 새는 것 같아요.'],['B','Que la revisen hoy mismo. Y las camisas, mándelas a la lavandería para quitar las manchas.','오늘 바로 점검하게 하세요. 그리고 셔츠는 얼룩 빼게 세탁실로 보내세요.']],
+      q:[['불합격 이유는?', ['기름 얼룩','바느질 불량','사이즈 오류','색상 차이'], 'mancha = 얼룩, aceite = 기름, rechazar = 거부하다'],
+         ['셔츠는 어떻게 처리하나요?', ['세탁실로 보내 얼룩을 뺀다','폐기한다','고객에게 할인해 판다','다시 봉제한다'], 'lavandería = 세탁실, quitar las manchas = 얼룩을 빼다']] },
+    { l:[['A','Necesito el reporte de gastos antes del cierre de mes.','월말 마감 전에 비용 보고서가 필요해요.'],['B','¿Para cuándo exactamente?','정확히 언제까지요?'],['A','Para el día veintiocho, porque el treinta lo mando a Corea.','28일까지요. 30일에 한국에 보내야 해서요.'],['B','Me faltan las facturas de transporte, pero las pido hoy.','운송비 송장이 없는데, 오늘 요청할게요.']],
+      q:[['보고서 제출 기한은?', ['28일','30일','20일','18일'], 'para el día veintiocho = 28일까지. 30일은 한국에 보내는 날'],
+         ['B에게 아직 없는 것은?', ['운송비 송장','급여 명세','은행 잔고 증명','재고 목록'], 'facturas de transporte = 운송비 송장']] },
+    { l:[['A','El cliente quiere adelantar la entrega una semana.','고객이 납기를 일주일 앞당기고 싶어 해요.'],['B','¿Es posible?','가능해요?'],['A','Solo si trabajamos el sábado y ponemos un turno de noche.','토요일에 일하고 야간조를 돌려야만 가능해요.'],['B','Eso sube mucho el costo. Voy a proponerle entregar la mitad antes y el resto en la fecha original.','그건 비용이 많이 올라요. 절반은 먼저, 나머지는 원래 날짜에 납품하자고 제안할게요.']],
+      q:[['고객의 요청은?', ['납기를 1주일 앞당기기','납기를 1주일 늦추기','수량 늘리기','가격 인하'], 'adelantar = 앞당기다, entrega = 납품'],
+         ['B의 제안은?', ['절반은 먼저, 나머지는 원래 날짜에','토요일 근무','야간조 투입','주문 거절'], 'la mitad antes y el resto en la fecha original']] },
+  ]},
+  { id:'2-6', title:'여행·호텔', items:[
+    { l:[['손님','Tengo una reservación a nombre de Park.','박 이름으로 예약했어요.'],['직원','Sí, una habitación doble por dos noches. El desayuno está incluido de seis y media a diez.','네, 더블룸 2박이시네요. 아침 식사는 6시 반부터 10시까지 포함입니다.'],['손님','¿A qué hora es la salida?','체크아웃은 몇 시예요?'],['직원','A las doce del mediodía.','정오 12시입니다.']],
+      q:[['예약 내용은?', ['더블룸 2박','싱글룸 2박','더블룸 3박','트윈룸 1박'], 'habitación doble por dos noches'],
+         ['체크아웃 시간은?', ['정오 12시','오전 10시','오전 6시 반','오후 2시'], 'salida = 체크아웃, mediodía = 정오']] },
+    { l:[['A','¿Cuánto cuesta el tour al lago de Atitlán?','아티틀란 호수 투어는 얼마예요?'],['B','Trescientos cincuenta por persona. Incluye transporte, lancha y almuerzo.','1인당 350이에요. 교통, 보트, 점심 포함이에요.'],['A','¿A qué hora salen?','몇 시에 출발해요?'],['B','A las cinco de la mañana desde Antigua. Regresamos como a las siete de la noche.','안티구아에서 새벽 5시에 출발해요. 저녁 7시쯤 돌아와요.']],
+      q:[['투어에 포함되지 않은 것은?', ['숙박','교통','보트','점심'], 'Incluye transporte, lancha y almuerzo — 숙박은 언급 없음'],
+         ['출발 시간은?', ['새벽 5시','아침 7시','저녁 7시','오전 5시 반'], 'a las cinco de la mañana. 7시는 돌아오는 시간']] },
+    { l:[['직원','Su maleta pesa veintiséis kilos. El límite es de veintitrés.','가방이 26kg이에요. 제한은 23kg입니다.'],['손님','¿Cuánto tengo que pagar por el sobrepeso?','초과 중량은 얼마 내야 해요?'],['직원','Cuarenta dólares, o puede pasar algunas cosas a su maleta de mano.','40달러요. 아니면 짐 일부를 기내용 가방으로 옮기셔도 돼요.'],['손님','Mejor paso unas cosas.','짐을 좀 옮길게요.']],
+      q:[['몇 kg 초과했나요?', ['3kg','6kg','23kg','26kg'], '26 − 23 = 3kg. sobrepeso = 초과 중량'],
+         ['손님의 선택은?', ['짐을 기내용 가방으로 옮긴다','40달러를 낸다','짐을 버린다','가방을 하나 더 부친다'], 'Mejor paso unas cosas = 짐을 좀 옮기는 게 낫겠다']] },
+    { l:[['손님','Quisiera rentar un carro por tres días.','차를 3일 빌리고 싶어요.'],['직원','Tenemos uno automático por cuarenta dólares diarios, con seguro básico.','오토 차량이 하루 40달러, 기본 보험 포함이에요.'],['손님','¿Y si lo devuelvo en el aeropuerto?','공항에서 반납하면요?'],['직원','Se cobra un cargo extra de veinte dólares.','추가 요금 20달러가 붙어요.']],
+      q:[['하루 렌트 요금은?', ['40달러','14달러','30달러','120달러'], 'cuarenta dólares diarios = 하루 40달러'],
+         ['공항에서 반납하면?', ['20달러 추가','무료','40달러 추가','공항 반납 불가'], 'cargo extra = 추가 요금']] },
   ]},
 ]},
 
@@ -14826,6 +14904,83 @@ const LL_LEVELS = [
       q:[['당국의 조치는?', ['대피 명령 없이 정보 확인 요청','즉시 대피 명령','공항 폐쇄','학교 휴교'], 'no han ordenado evacuaciones = 대피 명령을 내리지 않았다'],
          ['공항 상황은?', ['정상 운영','운항 중단','일부 지연','오후부터 폐쇄'], 'sigue operando con normalidad = 정상 운영 중']] },
   ]},
+  { id:'3-4', title:'공장 공지·안전 교육', items:[
+    { l:[['안전 교육','Buenos días. Antes de empezar, les recuerdo las reglas de seguridad. Es obligatorio usar mascarilla en el área de corte y tapones para los oídos cerca de las máquinas de bordado. Está prohibido comer en las líneas de producción. Si ven algún cable dañado, no lo toquen y avisen de inmediato al supervisor de turno.','안녕하세요. 시작하기 전에 안전 수칙을 다시 알려 드립니다. 재단 구역에서는 마스크, 자수기 근처에서는 귀마개 착용이 의무입니다. 생산 라인에서 음식을 먹는 것은 금지입니다. 손상된 전선을 보면 만지지 말고 즉시 당번 감독자에게 알려 주세요.']],
+      q:[['재단 구역에서 반드시 착용해야 하는 것은?', ['마스크','귀마개','장갑','안전화'], 'mascarilla = 마스크, área de corte = 재단 구역. 귀마개(tapones)는 자수기 근처'],
+         ['손상된 전선을 발견하면?', ['만지지 말고 즉시 감독자에게 알린다','직접 테이프로 감는다','기계를 분해한다','사진을 찍어 둔다'], 'no lo toquen y avisen de inmediato'],
+         ['금지된 행동은?', ['생산 라인에서 음식 먹기','휴게실에서 식사하기','귀마개 착용','감독자에게 보고'], 'Está prohibido comer en las líneas de producción']] },
+    { l:[['공지','Atención a todo el personal. El jueves a las diez de la mañana haremos un simulacro de evacuación. Cuando suene la alarma, apaguen sus máquinas, salgan por la salida de emergencia más cercana y diríjanse al parqueo frente a la bodega. No usen el ascensor y no regresen por sus cosas. El ejercicio durará aproximadamente veinte minutos.','전 직원에게 알립니다. 목요일 오전 10시에 대피 훈련을 실시합니다. 경보가 울리면 기계를 끄고, 가장 가까운 비상구로 나가 창고 앞 주차장으로 이동하십시오. 엘리베이터를 이용하지 말고, 소지품을 가지러 돌아가지 마십시오. 훈련은 약 20분간 진행됩니다.']],
+      q:[['대피 훈련은 언제인가요?', ['목요일 오전 10시','화요일 오전 10시','목요일 오후 2시','금요일 오전 10시'], 'el jueves a las diez de la mañana. simulacro = 모의 훈련'],
+         ['집결 장소는?', ['창고 앞 주차장','정문','식당','2층 회의실'], 'parqueo = 주차장 (중미), frente a la bodega = 창고 앞'],
+         ['하지 말아야 할 행동은?', ['엘리베이터 이용','기계 끄기','비상구로 나가기','주차장으로 이동'], 'No usen el ascensor']] },
+    { l:[['인사팀 공지','Se informa al personal que el Bono Catorce se pagará el próximo quince de julio, junto con la planilla de la primera quincena. Quienes tengan menos de un año en la empresa recibirán la parte proporcional. Si tienen dudas sobre el cálculo, pueden consultar en recursos humanos de lunes a viernes, de dos a cuatro de la tarde.','직원 여러분께 알립니다. 보너스 14(Bono 14)는 오는 7월 15일 상반월 급여와 함께 지급됩니다. 입사 1년 미만인 분은 근무 기간에 비례한 금액을 받습니다. 계산에 대해 궁금한 점은 월~금 오후 2시~4시에 인사팀에 문의하세요.']],
+      q:[['보너스 지급일은?', ['7월 15일','7월 14일','6월 15일','12월 15일'], 'el quince de julio. Bono 14는 과테말라 법정 보너스(7월)'],
+         ['입사 1년 미만 직원은?', ['근무 기간에 비례해 받는다','받지 못한다','전액 받는다','다음 해에 받는다'], 'la parte proporcional = 비례 부분'],
+         ['문의 가능한 시간은?', ['평일 오후 2시~4시','평일 오전 10시~12시','토요일 오후','매일 오후 4시 이후'], 'de lunes a viernes, de dos a cuatro de la tarde']] },
+    { l:[['공지','A partir del primero de marzo, todos los trabajadores deberán marcar su entrada y salida con la nueva tarjeta electrónica. Las tarjetas se entregarán esta semana en la garita. Quien pierda su tarjeta deberá pagar treinta quetzales por la reposición. Mientras tanto, el registro en papel seguirá funcionando hasta el último día de febrero.','3월 1일부터 모든 직원은 새 전자 카드로 출퇴근을 찍어야 합니다. 카드는 이번 주에 경비실에서 나눠 드립니다. 카드를 잃어버리면 재발급 비용 30케찰을 내야 합니다. 그때까지 종이 출근부는 2월 말일까지 계속 사용합니다.']],
+      q:[['새 출퇴근 방식은 언제부터인가요?', ['3월 1일','2월 1일','3월 31일','이번 주'], 'a partir del primero de marzo = 3월 1일부터'],
+         ['카드를 잃어버리면?', ['30케찰을 내고 재발급','무료 재발급','종이 출근부 사용','경고 처분'], 'reposición = 재발급, 교체']] },
+  ]},
+  { id:'3-5', title:'인터뷰·의견', items:[
+    { l:[['기자','¿Qué opina del nuevo horario del transporte público?','새 대중교통 시간표에 대해 어떻게 생각하세요?'],['주민','Pues, por un lado está bien que los buses pasen más seguido en la mañana. Pero por otro lado, en la noche ya no hay servicio después de las nueve, y muchos salimos tarde del trabajo. Para mí, eso es un problema serio.','음, 한편으로는 아침에 버스가 더 자주 오는 건 좋아요. 그런데 다른 한편으로는 밤 9시 이후엔 운행이 없어요. 우리 중 많은 사람이 늦게 퇴근하거든요. 저한테는 그게 심각한 문제예요.']],
+      q:[['주민이 말한 좋은 점은?', ['아침에 버스가 더 자주 온다','요금이 내렸다','밤늦게까지 운행한다','버스가 새것이다'], 'pasen más seguido = 더 자주 오다'],
+         ['주민의 불만은?', ['밤 9시 이후 운행이 없다','아침에 너무 붐빈다','요금이 올랐다','정류장이 줄었다'], 'ya no hay servicio después de las nueve']] },
+    { l:[['면접관','Cuénteme un poco de su experiencia.','경력에 대해 조금 말씀해 주세요.'],['지원자','Trabajé cinco años como supervisora de línea en una maquila de Villa Nueva. Estaba a cargo de cuarenta operarias.','비야 누에바의 봉제 공장에서 5년간 라인 감독으로 일했습니다. 작업자 40명을 담당했어요.'],['면접관','¿Y por qué dejó ese trabajo?','그 일은 왜 그만두셨어요?'],['지원자','La empresa cerró la planta y se trasladó a Honduras.','회사가 공장을 닫고 온두라스로 이전했어요.']],
+      q:[['지원자의 경력은?', ['라인 감독 5년','재봉사 5년','라인 감독 15년','품질 검사 4년'], 'cinco años como supervisora de línea'],
+         ['그만둔 이유는?', ['공장이 문을 닫고 이전해서','급여 문제','이사 때문에','건강 문제'], 'cerró la planta y se trasladó = 공장을 닫고 이전했다']] },
+    { l:[['A','Estoy pensando comprar una casa en lugar de seguir alquilando.','계속 월세 사는 대신 집을 살까 생각 중이에요.'],['B','Yo no lo haría todavía. Las tasas de interés están muy altas este año.','저라면 아직은 안 사겠어요. 올해 금리가 너무 높아요.'],['A','Pero el alquiler sube cada año.','그래도 월세가 매년 올라요.'],['B','Es cierto, pero si espera unos meses, quizá bajen las tasas. Además, necesita ahorrar para el enganche.','맞아요, 하지만 몇 달 기다리면 금리가 내릴지도 몰라요. 게다가 계약금도 모아야 하잖아요.']],
+      q:[['B의 조언은?', ['아직 사지 말고 기다려라','지금 바로 사라','계속 월세로 살아라','더 싼 집을 찾아라'], 'Yo no lo haría todavía = 저라면 아직 안 하겠다'],
+         ['B가 말한 이유는?', ['올해 금리가 높아서','집값이 너무 올라서','월세가 싸서','은행이 대출을 안 해 줘서'], 'tasas de interés = 금리. enganche = 계약금 (중미)']] },
+    { l:[['손님','Le llamo porque compré una lavadora hace dos semanas y ya dejó de funcionar.','2주 전에 세탁기를 샀는데 벌써 작동을 멈춰서 전화드렸어요.'],['상담원','Lamento mucho la situación. ¿Tiene a mano el número de factura?','정말 죄송합니다. 영수증 번호를 갖고 계신가요?'],['손님','Sí, es el cuatro, siete, ocho, dos.','네, 4, 7, 8, 2예요.'],['상담원','Gracias. Como está dentro de la garantía, podemos cambiarla o repararla sin costo. ¿Qué prefiere?','감사합니다. 보증 기간 안이라 무료로 교환이나 수리가 가능합니다. 어느 쪽을 원하세요?'],['손님','Prefiero que me la cambien.','교환해 주셨으면 해요.']],
+      q:[['전화한 이유는?', ['세탁기가 고장 나서','배송이 늦어서','요금이 잘못 청구돼서','부품이 빠져서'], 'dejó de funcionar = 작동을 멈췄다'],
+         ['손님의 선택은?', ['교환','무상 수리','환불','유상 수리'], 'Prefiero que me la cambien = 교환해 주길 원해요'],
+         ['무료인 이유는?', ['보증 기간 안이라서','2주 이내라서','영수증이 있어서','첫 고장이라서'], 'dentro de la garantía = 보증 기간 내']] },
+  ]},
+]},
+
+{ lv:4, icon:'🏆', name:'고급', cefr:'B2', rate:1.1, desc:'토론·협상·긴 뉴스를 빠른 속도로 — 세부 정보와 화자의 의도 파악', lessons:[
+  { id:'4-1', title:'회의·토론', items:[
+    { l:[['A','Propongo que pasemos parte de la producción a la planta de Escuintla. Allí el costo de mano de obra es más bajo.','생산 일부를 에스쿠인틀라 공장으로 옮기자고 제안합니다. 거기는 인건비가 더 낮아요.'],['B','Entiendo, pero habría que capacitar a todo el personal nuevo, y eso nos tomaría al menos tres meses.','이해는 하지만 신규 인력을 전부 교육해야 하고, 그러면 최소 3개월은 걸릴 거예요.'],['A','Si empezamos ya, estaríamos listos para la temporada alta.','지금 시작하면 성수기에 맞춰 준비될 거예요.'],['C','Yo sugiero algo intermedio: trasladar solo las prendas básicas y dejar aquí las de mayor complejidad.','저는 절충안을 제안해요. 기본 제품만 옮기고 복잡한 제품은 여기 두는 거죠.']],
+      q:[['A가 이전을 제안한 이유는?', ['인건비가 더 낮아서','공장이 더 커서','고객과 가까워서','기계가 새것이라서'], 'el costo de mano de obra es más bajo'],
+         ['B의 우려는?', ['신규 인력 교육에 최소 3개월','운송비 증가','품질 저하','정부 허가 문제'], 'capacitar = 교육하다, al menos = 최소한'],
+         ['C의 제안은?', ['기본 제품만 옮기고 복잡한 제품은 남긴다','전부 옮긴다','옮기지 않는다','3개월 뒤에 결정한다'], 'algo intermedio = 절충안, prendas básicas = 기본 의류']] },
+    { l:[['재무','El presupuesto de mantenimiento ya se gastó en un ochenta por ciento y apenas estamos en septiembre.','유지보수 예산을 벌써 80% 썼는데 이제 겨우 9월이에요.'],['설비','Es que tuvimos que cambiar dos compresores que no estaban previstos.','예정에 없던 컴프레서 두 대를 교체해야 했거든요.'],['재무','Lo entiendo, pero para el último trimestre vamos a tener que priorizar. Solo se aprobarán reparaciones urgentes.','이해하지만 마지막 분기에는 우선순위를 정해야 해요. 긴급 수리만 승인하겠습니다.'],['설비','¿Y el mantenimiento preventivo de las calderas?','보일러 예방 정비는요?'],['재무','Ese sí se mantiene, porque si fallan, se para toda la lavandería.','그건 유지해요. 보일러가 고장 나면 세탁 공정 전체가 멈추니까요.']],
+      q:[['예산 상황은?', ['9월인데 80%를 썼다','9월인데 18%를 썼다','8월에 80%를 썼다','이미 전부 썼다'], 'apenas estamos en septiembre = 이제 겨우 9월'],
+         ['예상 밖의 지출은?', ['컴프레서 2대 교체','보일러 수리','세탁기 구입','인건비'], 'no estaban previstos = 예정에 없었다'],
+         ['예외적으로 유지되는 것은?', ['보일러 예방 정비','모든 수리','컴프레서 추가 구입','세탁실 확장'], 'Ese sí se mantiene = 그건 유지한다']] },
+    { l:[['A','La rotación de personal subió al quince por ciento este trimestre.','이번 분기 이직률이 15%로 올랐어요.'],['B','Según las entrevistas de salida, la mayoría se va por el transporte. Viven lejos y los buses no son seguros.','퇴사 면담에 따르면 대부분 통근 문제로 그만둬요. 멀리 살고 버스가 안전하지 않대요.'],['A','¿Qué propone?','어떻게 하자는 거예요?'],['B','Ampliar las rutas del bus de la empresa. Costaría unos veinte mil quetzales al mes, pero contratar y capacitar a una persona nueva nos cuesta mucho más.','회사 통근버스 노선을 늘리자는 거죠. 월 2만 케찰쯤 들겠지만, 새 사람을 뽑아서 교육하는 게 훨씬 비싸요.']],
+      q:[['이번 분기 이직률은?', ['15%','50%','5%','25%'], 'rotación de personal = 이직률'],
+         ['퇴사의 주된 이유는?', ['통근(교통) 문제','낮은 급여','업무 강도','관리자와의 갈등'], 'la mayoría se va por el transporte'],
+         ['B의 논리는?', ['통근버스 비용이 신규 채용·교육비보다 싸다','통근버스는 공짜다','급여 인상이 더 싸다','이직률은 문제가 아니다'], 'contratar y capacitar ... nos cuesta mucho más']] },
+  ]},
+  { id:'4-2', title:'협상·고객 응대', items:[
+    { l:[['바이어','Para el próximo pedido necesitamos un precio de cuatro dólares con veinte por prenda.','다음 주문은 장당 4달러 20센트가 필요합니다.'],['공장','Con el aumento del algodón, lo mínimo que podemos ofrecer es cuatro cincuenta.','면화 가격이 올라서 저희가 드릴 수 있는 최저가는 4달러 50센트입니다.'],['바이어','Si subimos el volumen a cincuenta mil piezas, ¿podrían mejorar el precio?','수량을 5만 장으로 늘리면 가격을 낮춰 주실 수 있나요?'],['공장','Con ese volumen, podríamos llegar a cuatro treinta y cinco, siempre que el pago sea a treinta días.','그 수량이면 4달러 35센트까지 가능합니다. 단, 30일 이내 결제 조건이라면요.']],
+      q:[['바이어가 처음 원한 가격은?', ['4.20달러','4.50달러','4.35달러','4.02달러'], 'cuatro dólares con veinte = 4.20달러'],
+         ['공장이 처음 가격을 못 맞춘 이유는?', ['면화 가격 상승','인건비 상승','환율','운송비'], 'el aumento del algodón = 면화 가격 상승'],
+         ['최종 제안의 조건은?', ['5만 장 + 30일 이내 결제 시 4.35달러','5만 장이면 4.20달러','조건 없이 4.35달러','3만 장이면 4.50달러'], 'siempre que = ~라는 조건이라면']] },
+    { l:[['고객','Es la segunda vez este mes que el contenedor sale tarde. Esto nos genera multas en el puerto.','이번 달에만 컨테이너가 두 번째로 늦게 나갔어요. 그 때문에 항구에서 벌금이 나와요.'],['공장','Tiene toda la razón y le pido disculpas. El retraso se debió a una falla en la máquina de corte automática.','전적으로 맞는 말씀이고 사과드립니다. 지연은 자동 재단기 고장 때문이었습니다.'],['고객','Necesito una solución concreta, no solo disculpas.','사과만 말고 구체적인 해결책이 필요해요.'],['공장','Le propongo dos cosas: asumimos el costo de la multa y, a partir de ahora, le enviamos un reporte de avance cada lunes.','두 가지를 제안드립니다. 벌금은 저희가 부담하고, 앞으로 매주 월요일에 진행 보고서를 보내 드리겠습니다.']],
+      q:[['고객의 불만은?', ['이번 달 두 번째 선적 지연','불량률 증가','가격 인상','연락 두절'], 'Es la segunda vez este mes = 이번 달 두 번째'],
+         ['지연 원인은?', ['자동 재단기 고장','원단 입고 지연','항구 파업','인력 부족'], 'una falla en la máquina de corte automática'],
+         ['공장의 해결책은?', ['벌금 부담 + 매주 월요일 진행 보고','다음 주문 할인','납기 연장 요청','재단기 교체'], 'asumir el costo = 비용을 부담하다, reporte de avance = 진행 보고서']] },
+    { l:[['직원 대표','Los compañeros piden que se reconsidere el horario del sábado. Muchos estudian los fines de semana.','동료들이 토요일 근무 시간을 재검토해 달라고 합니다. 주말에 공부하는 사람이 많아서요.'],['매니저','Entiendo la situación, pero los pedidos de diciembre no nos permiten reducir horas.','상황은 이해하지만 12월 주문 때문에 근무 시간을 줄일 수는 없어요.'],['직원 대표','¿Y si se reparten las horas del sábado entre lunes y viernes?','토요일 시간을 월요일부터 금요일까지 나눠서 하면요?'],['매니저','Eso sí lo podemos evaluar. Serían cuarenta y cinco minutos más por día. Lo consulto con producción y les respondo el miércoles.','그건 검토해 볼 수 있어요. 하루에 45분씩 더 일하는 셈이죠. 생산팀과 상의해서 수요일에 답을 드릴게요.']],
+      q:[['직원들의 요청은?', ['토요일 근무 시간 조정','임금 인상','점심시간 연장','12월 휴가'], 'reconsiderar el horario del sábado'],
+         ['매니저가 검토하기로 한 안은?', ['토요일 시간을 평일에 나눠 근무','토요일 근무 폐지','12월에만 토요일 근무','주 4일 근무'], 'repartir las horas entre lunes y viernes'],
+         ['평일에 늘어나는 근무 시간은?', ['하루 45분','하루 15분','하루 1시간','하루 40분'], 'cuarenta y cinco minutos más por día']] },
+  ]},
+  { id:'4-3', title:'긴 뉴스·라디오', items:[
+    { l:[['경제 뉴스','Las exportaciones del sector de vestuario y textiles crecieron un siete por ciento durante el primer semestre, impulsadas principalmente por la demanda de Estados Unidos. Sin embargo, los empresarios advierten que el aumento en los costos de energía y la falta de mano de obra calificada podrían frenar este crecimiento. La asociación del sector pidió al gobierno invertir en formación técnica y mejorar la infraestructura de los puertos.','의류·섬유 업종 수출이 상반기에 7% 증가했으며, 주로 미국 수요가 이를 이끌었습니다. 그러나 기업인들은 에너지 비용 상승과 숙련 인력 부족이 이 성장세를 꺾을 수 있다고 경고합니다. 업계 협회는 정부에 기술 교육 투자와 항만 인프라 개선을 요청했습니다.']],
+      q:[['상반기 수출 증가율은?', ['7%','17%','70%','0.7%'], 'un siete por ciento durante el primer semestre'],
+         ['성장의 주된 원인은?', ['미국의 수요','유럽의 수요','환율 상승','정부 보조금'], 'impulsadas por la demanda de Estados Unidos'],
+         ['기업인들이 경고한 위험 요인은?', ['에너지 비용 상승과 숙련 인력 부족','원자재 부족','관세 인상','노조 파업'], 'mano de obra calificada = 숙련 인력']] },
+    { l:[['교통 라디오','Buenas tardes. Le informamos que, debido a un accidente entre un tráiler y dos vehículos particulares, la ruta al Atlántico se encuentra cerrada a la altura del kilómetro treinta y dos. Los equipos de rescate ya están en el lugar y no se reportan víctimas mortales. Se recomienda a los conductores tomar desvíos por la carretera a San José Pinula. Se estima que la vía se habilitará en aproximadamente dos horas.','안녕하세요. 트레일러와 일반 차량 두 대의 사고로 대서양 방면 도로가 32km 지점에서 통제되고 있습니다. 구조대가 이미 현장에 있으며 사망자는 보고되지 않았습니다. 운전자들은 산호세 피눌라 방면 도로로 우회하시기 바랍니다. 도로는 약 2시간 후 재개통될 것으로 예상됩니다.']],
+      q:[['사고 지점은?', ['32km 지점','23km 지점','30km 지점','12km 지점'], 'a la altura del kilómetro treinta y dos'],
+         ['인명 피해는?', ['사망자는 보고되지 않았다','사망자 2명','부상자 32명','아직 알 수 없다'], 'no se reportan víctimas mortales'],
+         ['도로 재개통 예상 시간은?', ['약 2시간 후','약 30분 후','내일 아침','오늘 밤 12시'], 'se habilitará en aproximadamente dos horas']] },
+    { l:[['보건 뉴스','El Ministerio de Salud confirmó un aumento de casos de dengue en los departamentos del sur del país, especialmente en Escuintla y Retalhuleu. Las autoridades piden a la población eliminar los recipientes que acumulan agua, usar repelente y acudir al centro de salud si presenta fiebre alta, dolor de cuerpo o manchas en la piel. Además, se recuerda que no se debe tomar ibuprofeno sin receta, ya que puede complicar la enfermedad.','보건부는 남부 지역, 특히 에스쿠인틀라와 레탈룰레우에서 뎅기열 환자가 늘었다고 확인했습니다. 당국은 주민들에게 물이 고이는 용기를 없애고, 모기 기피제를 사용하며, 고열·몸살·피부 반점이 있으면 보건소를 찾으라고 당부했습니다. 또한 이부프로펜은 병을 악화시킬 수 있으므로 처방 없이 복용하지 말 것을 다시 강조했습니다.']],
+      q:[['늘어난 질병은?', ['뎅기열','독감','말라리아','콜레라'], 'casos de dengue = 뎅기열 환자'],
+         ['당국의 권고가 아닌 것은?', ['이부프로펜 복용','물 고인 용기 없애기','모기 기피제 사용','고열 시 보건소 방문'], 'no se debe tomar ibuprofeno sin receta'],
+         ['이부프로펜을 언급한 이유는?', ['처방 없이 먹으면 병을 악화시킬 수 있어서','무료로 나눠 줘서','효과가 좋아서','품절이라서'], 'puede complicar la enfermedad = 병을 악화시킬 수 있다']] },
+  ]},
 ]},
 ];
 
@@ -14857,9 +15012,34 @@ const LL_GLOSS = {
   'recto':'곧장, 직진 (seguir recto = 직진하다)', 'siga':'계속 가세요 (seguir 명령형)', 'doble':'도세요 (doblar 명령형) / 두 배', 'súbase':'타세요 (subirse 명령형)', 'avísele':'그에게 알려 주세요 (avisar 명령형)', 'avíseme':'저에게 알려 주세요 (avisar 명령형)', 'tómelas':'그것들을 드세요 (tomar 명령형)', 'tome':'드세요, 가져가세요 (tomar 명령형)', 'regrese':'돌아오세요 (regresar 명령형)', 'diríjanse':'가 주세요 (dirigirse 명령형, 복수)', 'manden':'보내다 (mandar 접속법: que nos manden = 보내 주도록)', 'mando':'보낸다 (mandar: 내가 보낸다)', 'servir':'봉사하다, 도와드리다 (¿en qué le puedo servir? = 무엇을 도와드릴까요?)',
   'llovió':'비가 왔다 (llover 과거)', 'acabó':'다 떨어졌다, 끝났다 (acabar 과거: se nos acabó)', 'hay':'있다 (haber: hay que = ~해야 한다)', 'hubo':'있었다 (haber 과거)', 'habrá':'있을 것이다 (haber 미래)', 'anunciaron':'광고했다, 발표했다 (anunciar 과거)', 'abren':'(가게 문을) 연다 (abrir)', 'sigue':'계속 ~하다 (seguir: sigue operando = 계속 운영 중)', 'falta':'부족하다, 빠져 있다 (faltar)', 'duele':'아프다 (doler: me duele = 나는 ~가 아프다)', 'renovar':'갱신하다', 'usar':'사용하다', 'reparando':'수리하는 중 (reparar 진행형)', 'cada':'각각의, ~마다',
   'niña':'여자아이, 딸',
+  // ── 추가 지문 단어 + 문맥상 뜻이 다른 단어 (단어장 뜻보다 우선) ──
+  'disculpe':'실례합니다, 죄송합니다 (disculpar 명령형)', 'disculpen':'죄송합니다 (disculpar 명령형, 복수)', 'disculpas':'사과 (pedir disculpas = 사과하다)', 'aparte':'별도로, 따로', 'especialidad':'전문, 대표 메뉴 (especialidad de la casa)', 'cobra':'(요금을) 받다 (cobrar)', 'cobran':'(요금을) 받는다 (cobrar, 그들이)', 'media':'절반의 (y media = 30분, media hora = 30분)', 'periférico':'페리페리코 (과테말라시티 순환도로)', 'mangos':'망고 (mango 복수)',
+  'deme':'저에게 주세요 (dar 명령형 + me)', 'prefiero':'더 좋아하다 (preferir: 나는 ~가 더 좋다)', 'prefiere':'더 좋아하다 (preferir: 당신은)', 'cargador':'충전기', 'supervisor':'감독자, 관리자', 'supervisora':'(여성) 감독자', 'extra':'추가의 (horas extra = 초과 근무)', 'arreglando':'고치는 중 (arreglar 진행형)', 'arreglan':'고친다 (arreglar)', 'tubería':'수도관, 배관', 'regresa':'돌아온다, 다시 나온다 (regresar)', 'regresamos':'돌아온다 (regresar: 우리는)',
+  'regresen':'돌아오다 (regresar 명령형, 복수)', 'renta':'월세, 임대료 (중미)', 'tardar':'(시간이) 걸리다 (a más tardar = 늦어도)', 'camión':'트럭 (camión de la basura = 쓰레기차)', 'basura':'쓰레기', 'saco':'꺼내다, 내놓다 (sacar: 내가)', 'foco':'전구 (중미)', 'focos':'전구들 (중미)', 'esquina':'모퉁이', 'administrador':'관리인, 관리자', 'sábado':'토요일', 'repetir':'반복하다, 다시 말하다', 'primero':'먼저, 첫째 (primero de marzo = 3월 1일)', 'curita':'반창고 (중미)',
+  'doctora':'(여성) 의사 선생님', 'tos':'기침', 'tarjeta':'카드', 'tarjetas':'카드들', 'recogerla':'그것을 찾으러 가다 (recoger + la)', 'olvide':'잊다 (olvidar 명령형: no olvide = 잊지 마세요)', 'incluye':'포함한다 (incluir)', 'cortó':'끊겼다 (cortar 과거: se cortó la llamada)', 'corté':'베였다, 잘랐다 (cortar 과거: me corté)', 'preocupe':'걱정하다 (no se preocupe = 걱정 마세요)', 'seguridad':'안전, 보안', 'partir':'출발하다 (a partir de = ~부터)',
+  'descanse':'쉬세요 (descansar 명령형)', 'residencia':'거주 (permiso de residencia = 거주 허가)', 'fotocopia':'복사본, 사본', 'constancia':'증명서 (constancia de trabajo = 재직 증명서)', 'papeles':'서류 (papel 복수)', 'papel':'종이, 서류', 'medicamento':'약, 의약품', 'depósito':'입금, 예금', 'mínimo':'최소의', 'don':'~씨 (남성 존칭, 이름 앞)', 'calentador':'온수기, 히터 (calentador de agua = 온수기)', 'ay':'아이고, 어머', 'pena':'유감 (qué pena = 저런, 안됐다)',
+  'conectado':'연결된, 전원이 꽂힌', 'prende':'켜지다 (prenderse: no se prende = 안 켜진다)', 'muchacha':'아가씨, (가사) 도우미', 'mudar':'이사하다 (mudarse)', 'último':'마지막의', 'última':'마지막의 (여성)', 'empacar':'포장하다, 짐을 싸다', 'mudanza':'이사', 'eléctrica':'전기의 (empresa eléctrica = 전력 회사)', 'uy':'어휴, 아이고', 'refrigeradora':'냉장고 (중미)', 'mora':'연체료, 연체', 'faltaron':'부족했다 (faltar 과거)',
+  'faltan':'부족하다 (faltar: me faltan = 나에게 ~가 없다)', 'operarias':'(여성) 작업자, 재봉사', 'gripe':'독감', 'manchas':'얼룩들', 'goteando':'(물·기름이) 새는 중 (gotear)', 'mándelas':'그것들을 보내세요 (mandar 명령형 + las)', 'lavandería':'세탁실, 세탁소', 'quitar':'없애다, 빼다', 'adelantar':'앞당기다', 'reservación':'예약 (중남미)', 'tour':'투어', 'lancha':'모터보트', 'pesa':'무게가 나가다 (pesar)', 'límite':'한도, 제한', 'sobrepeso':'초과 중량',
+  'rentar':'빌리다, 렌트하다 (중미)', 'carro':'자동차 (중남미)', 'automático':'자동의, 오토', 'diarios':'하루의, 매일의 (40 dólares diarios = 하루 40달러)', 'básico':'기본의', 'básicas':'기본적인 (여성 복수)', 'atención':'주목, 주의 (Atención = 알려 드립니다)', 'comprensión':'이해, 양해', 'medios':'수단 (por sus propios medios = 각자 알아서)', 'presenten':'제출하다 (presentar 접속법)', 'utilicen':'이용하세요 (utilizar 명령형, 복수)',
+  'molestias':'불편 (disculpen las molestias = 불편을 드려 죄송합니다)', 'taller':'정비소, 작업장', 'recójalo':'그를 데리러 가세요 (recoger 명령형 + lo)', 'probabilidad':'확률, 가능성', 'medida':'조치', 'beneficiará':'혜택을 줄 것이다 (beneficiar 미래)', 'carril':'차선', 'habilitado':'운영되는, 사용 가능한', 'habilitará':'개통될 것이다 (habilitar 미래)', 'anticipación':'미리 (con anticipación = 일찍, 미리)', 'explosiones':'폭발들', 'moderadas':'중간 정도의 (여성 복수)',
+  'cercanas':'가까운, 인근의 (여성 복수)', 'cercana':'가까운 (여성)', 'ordenado':'명령했다 (ordenar 과거분사: han ordenado)', 'normalidad':'정상 (con normalidad = 정상적으로)', 'reglas':'규칙들', 'obligatorio':'의무적인, 필수의', 'mascarilla':'마스크', 'tapones':'귀마개 (tapones para los oídos)', 'máquinas':'기계들', 'bordado':'자수', 'dañado':'손상된', 'avisen':'알리세요 (avisar 명령형, 복수)', 'inmediato':'즉각적인 (de inmediato = 즉시)',
+  'personal':'직원, 인원 / 개인의', 'simulacro':'모의 훈련', 'evacuación':'대피', 'suene':'울리다 (sonar 접속법: cuando suene = 울리면)', 'alarma':'경보', 'parqueo':'주차장 (중미)', 'bodega':'창고', 'usen':'사용하세요 (usar 명령형, 복수)', 'aproximadamente':'대략, 약', 'julio':'7월', 'primera':'첫 번째 (여성)', 'quincena':'보름 (반달 단위 급여 기간)', 'proporcional':'비례하는', 'consultar':'문의하다, 상의하다', 'marzo':'3월', 'marcar':'(출퇴근을) 찍다, 표시하다',
+  'electrónica':'전자의 (여성)', 'garita':'경비실, 초소', 'reposición':'재발급, 교체', 'seguirá':'계속될 것이다 (seguir 미래)', 'febrero':'2월', 'opina':'생각하다, 의견을 갖다 (opinar)', 'seguido':'자주 (más seguido = 더 자주, 중미)', 'cuénteme':'저에게 말해 주세요 (contar 명령형 + me)', 'maquila':'(수출용) 봉제 공장', 'seguir':'계속하다, 따라가다', 'tasas':'비율, 요율 (tasas de interés = 금리)', 'interés':'이자, 관심', 'cierto':'사실인, 맞는 (es cierto = 맞아요)', 'quizá':'아마',
+  'bajen':'내리다 (bajar 접속법)', 'ahorrar':'저축하다, 모으다', 'enganche':'계약금, 착수금 (중미)', 'lavadora':'세탁기', 'lamento':'유감이다 (lamentar: 나는)', 'repararla':'그것을 수리하다 (reparar + la)', 'cambien':'바꾸다 (cambiar 접속법: que me la cambien = 교환해 주길)', 'propongo':'제안한다 (proponer: 나는)', 'habría':'~해야 할 것이다 (haber 조건법: habría que)', 'capacitar':'교육하다, 훈련시키다', 'temporada':'시즌, 철 (temporada alta = 성수기)',
+  'sugiero':'제안한다 (sugerir: 나는)', 'intermedio':'중간의 (algo intermedio = 절충안)', 'trasladar':'옮기다, 이전하다', 'prendas':'의류 (prenda 복수)', 'prenda':'의류 한 벌, 옷', 'mayor':'더 큰', 'complejidad':'복잡성', 'apenas':'겨우, 막', 'septiembre':'9월', 'compresores':'컴프레서, 압축기', 'previstos':'예정된, 예상된 (복수)', 'priorizar':'우선순위를 정하다', 'reparaciones':'수리 (복수)', 'preventivo':'예방의', 'calderas':'보일러', 'fallan':'고장 나다 (fallar)',
+  'rotación':'회전 (rotación de personal = 이직률)', 'mayoría':'대부분, 다수', 'ampliar':'확대하다, 늘리다', 'ofrecer':'제공하다, 제시하다', 'volumen':'물량, 양', 'segunda':'두 번째 (여성)', 'genera':'발생시키다 (generar)', 'multas':'벌금들', 'multa':'벌금', 'falla':'고장, 결함', 'automática':'자동의 (여성)', 'concreta':'구체적인 (여성)', 'asumimos':'부담한다, 떠맡는다 (asumir: 우리는)', 'avance':'진행, 진척 (reporte de avance = 진행 보고서)',
+  'reconsidere':'재검토하다 (reconsiderar 접속법)', 'fines':'끝 (fines de semana = 주말들)', 'diciembre':'12월', 'reparten':'나누다 (repartir)', 'evaluar':'평가하다, 검토하다', 'consulto':'상의한다 (consultar: 나는)', 'sector':'부문, 업종', 'vestuario':'의류', 'textiles':'섬유', 'semestre':'반기 (primer semestre = 상반기)', 'impulsadas':'촉진된, 이끌린 (여성 복수)', 'principalmente':'주로', 'unidos':'연합된 (Estados Unidos = 미국)',
+  'estados':'국가들 (Estados Unidos = 미국)', 'advierten':'경고하다 (advertir)', 'calificada':'숙련된 (mano de obra calificada = 숙련 인력)', 'frenar':'제동을 걸다, 막다', 'crecimiento':'성장', 'asociación':'협회', 'invertir':'투자하다', 'formación':'교육, 양성', 'técnica':'기술의 (여성)', 'infraestructura':'인프라, 기반 시설', 'accidente':'사고', 'tráiler':'트레일러 (대형 트럭)', 'vehículos':'차량들',
+  'particulares':'개인의, 일반 (vehículos particulares = 일반 차량)', 'ruta':'도로, 노선', 'atlántico':'대서양 (ruta al Atlántico = 대서양 방면 도로)', 'altura':'높이, 지점 (a la altura de = ~지점에서)', 'rescate':'구조', 'reportan':'보고하다 (reportar)', 'víctimas':'희생자, 피해자', 'mortales':'치명적인 (víctimas mortales = 사망자)', 'desvíos':'우회로', 'estima':'추정하다 (estimar: se estima = ~로 예상된다)', 'ministerio':'부 (정부 부처)', 'dengue':'뎅기열',
+  'especialmente':'특히', 'recipientes':'용기, 그릇', 'acumulan':'모으다, 고이게 하다 (acumular)', 'repelente':'(모기) 기피제', 'acudir':'찾아가다, 가다', 'complicar':'복잡하게 하다, 악화시키다', 'comercial':'상업의 (centro comercial = 쇼핑몰)', 'colonia':'동네, 주거 단지 (중미)', 'venció':'(기한이) 지났다 (vencer 과거)', 'ventanilla':'(은행·관공서) 창구', 'pasada':'지난 (la semana pasada = 지난주)', 'original':'원래의, 처음의', 'paso':'(내가) 옮기다, 지나가다 (pasar)',
+  'cargo':'요금, 비용 (cargo extra = 추가 요금)', 'línea':'라인 (생산 라인), 줄', 'líneas':'라인들 (생산 라인)', 'listo':'준비된 (estar listo)', 'lista':'준비된 (여성)', 'listos':'준비된 (복수)', 'capital':'수도 (la capital = 과테말라시티)', 'comunidades':'지역 사회, 마을', 'operando':'운영하는 중 (operar 진행형)', 'informada':'정보를 아는 (mantenerse informado = 계속 소식을 확인하다)', 'área':'구역, 영역', 'corte':'재단, 자르기 (área de corte = 재단 구역)',
+  'frente':'앞 (frente a = ~앞에)', 'ejercicio':'훈련, 연습', 'planta':'공장 / 식물', 'registró':'기록했다, 보였다 (registrar 과거)', 'contenedor':'(선적) 컨테이너', 'eliminar':'없애다, 제거하다', 'departamentos':'주 (과테말라 행정구역) / 부서', 'cuerpo':'몸 (dolor de cuerpo = 몸살)', 'presenta':'(증상이) 있다, 보이다 (presentar)', 'encuentra':'~상태에 있다 (se encuentra cerrada = 막혀 있다)', 'seguro':'보험 / 안전한, 확실한', 'quemó':'(전구가) 나갔다, 탔다 (quemarse 과거)',
+  'claro':'물론이죠 / 밝은, 분명한', 'debido':'~때문에 (debido a)', 'debió':'~때문이었다 (se debió a)', 'siempre':'항상 (siempre que = ~라는 조건이라면)', 'razón':'이유 (tener razón = 맞는 말이다)', 'aprobarán':'승인될 것이다 (aprobar 미래)', 'alta':'높은 (temporada alta = 성수기)', 'tomaría':'(시간이) 걸릴 것이다 (tomar 조건법)', 'cosas':'물건들, 것들', 'limpia':'청소하다 (limpiar: 그녀가 청소한다)', 'espacio':'자리, 빈 시간, 공간',
+  'fue':'갔다 (ir) / 였다 (ser) — 과거형 (se fue el agua = 물이 끊겼다)', 'pago':'(내가) 지불한다 / 지불', 'copia':'복사본, 사본', 'dudas':'궁금한 점, 의문', 'entrada':'출근, 입구 (marcar la entrada = 출근을 찍다)', 'tanto':'그만큼 (mientras tanto = 그동안)', 'lugar':'장소 (en lugar de = ~대신에)', 'dejó':'그만뒀다, 떠났다 (dejar 과거)', 'ven':'본다 (ver: 그들이 본다) / 와라 (venir 명령)', 'cálculo':'계산', 'rechazó':'불합격 처리했다, 거부했다 (rechazar 과거)',
+  'gastó':'썼다, 지출했다 (gastar 과거)', 'anunció':'발표했다 (anunciar 과거)',
 };
 // 숫자·이름·지명은 뜻 팝업 없이 일반 글자로 표시
-const LL_SKIP = new Set(['uno','dos','tres','cuatro','cinco','seis','siete','ocho','diez','once','doce','quince','veinte','veintiocho','veintiséis','treinta','cuarenta','cincuenta','setenta','noventa','cien','ciento','doscientos','quinientos','seiscientos','mil','millón','minho','corea','roosevelt','san','josé','morales','kim','carla','jorge','luis','salvador','aurora']);
+const LL_SKIP = new Set(['uno','dos','tres','cuatro','cinco','seis','siete','ocho','diez','once','doce','quince','veinte','veintiocho','veintiséis','treinta','cuarenta','cincuenta','setenta','noventa','cien','ciento','doscientos','quinientos','seiscientos','mil','millón','minho','corea','roosevelt','san','josé','morales','kim','carla','jorge','luis','salvador','aurora','nueve','trece','catorce','veinticinco','veintitrés','ochenta','trescientos','trescientas','ochocientos','ana','ricardo','park','atitlán','antigua','escuintla','retalhuleu','honduras','villa','panajachel','pinula']);
 
 // 스크립트 문장을 단어별로 감싸서 누르면 lookupWord() 팝업으로 뜻 표시
 function llWords(text) {
@@ -14872,17 +15052,9 @@ function llWords(text) {
 }
 // 단어 뜻 찾기: ① 듣기 미니 사전(문맥 맞춤) → ② 앱 단어장(lookupWord, 동사 활용형 역추적)
 function llLookup(word, el) {
-  const g = LL_GLOSS[word] || LL_GLOSS[Object.keys(LL_GLOSS).find(k => removeAccents(k) === removeAccents(word))];
+  const g = LL_GLOSS[word] || (word === foldEs(word) ? LL_GLOSS[Object.keys(LL_GLOSS).find(k => foldEs(k) === word)] : '');
   if (!g) { lookupWord(word, el); return; }
-  document.getElementById('word-popup-type').textContent = '듣기 단어';
-  document.getElementById('word-popup-es').textContent = word;
-  document.getElementById('word-popup-pron').textContent = '';
-  document.getElementById('word-popup-ko').textContent = g;
-  const info = document.getElementById('word-popup-conj-info'); if (info) info.style.display = 'none';
-  const cb = document.getElementById('word-popup-conj-btn'); if (cb) cb.style.display = 'none';
-  document.getElementById('word-popup').style.display = 'flex';
-  document.querySelectorAll('.sent-word').forEach(s => s.style.background = '');
-  if (el) el.style.background = '#f0b42933';
+  showGlossPopup(word, g, el, '듣기 단어');
   speakText(word);
 }
 function llQCount(s) { return s.items.reduce((n, it) => n + it.q.length, 0); }
@@ -16661,56 +16833,159 @@ function stripClitics(w) {
   return w;
 }
 
-function lookupWord(word, el) {
-  const raw  = word.toLowerCase();
-  const norm = removeAccents(raw);
+// 악센트 무시 비교용 — ñ는 n과 다른 글자이므로 보존 (una ≠ uña)
+function foldEs(s) {
+  return String(s).toLowerCase().normalize('NFD').replace(/n\u0303/g, '\u00f1').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+}
+// 관사·전치사·대명사 등 기능어 — 단어장 뜻보다 우선 (sobre=봉투, este→ser 같은 오매칭 방지)
+const COMMON_GLOSS = {
+  'el':'그 (남성 정관사)', 'la':'그 (여성 정관사) / 그녀를, 그것을', 'los':'그 (남성 복수 정관사) / 그들을', 'las':'그 (여성 복수 정관사) / 그것들을', 'lo':'그것을, 그를', 'un':'하나의 (남성 부정관사)', 'una':'하나의 (여성 부정관사)', 'unos':'몇몇의, 약 ~', 'unas':'몇몇의 (여성), 약 ~',
+  'de':'~의, ~에서, ~부터', 'del':'de + el (~의, ~에서)', 'a':'~에, ~로, ~에게', 'al':'a + el (~에, ~로)', 'en':'~에, ~에서', 'con':'~와 함께, ~로', 'sin':'~없이', 'para':'~을 위해, ~까지 (기한)', 'por':'~때문에, ~을 통해, ~당', 'entre':'~사이에', 'sobre':'~위에, ~에 대해', 'según':'~에 따르면', 'hacia':'~쪽으로', 'contra':'~에 반대하여', 'desde':'~부터', 'hasta':'~까지', 'durante':'~동안', 'tras':'~후에', 'bajo':'~아래에 / 낮은',
+  'y':'그리고', 'e':'그리고 (i·hi 앞)', 'o':'또는', 'u':'또는 (o·ho 앞)', 'ni':'~도 아니다', 'pero':'그러나', 'sino':'~가 아니라', 'porque':'왜냐하면', 'aunque':'비록 ~일지라도', 'si':'만약 ~라면', 'que':'~라는 것 / ~하는', 'pues':'그러니까, 음', 'mientras':'~하는 동안', 'cuando':'~할 때', 'como':'~처럼, ~이므로, 대략 (como a las tres = 3시쯤) / (나는) 먹는다', 'donde':'~하는 곳', 'embargo':'(sin embargo = 그러나)',
+  'qué':'무엇, 어떤', 'quién':'누구', 'quiénes':'누구 (복수)', 'cuál':'어느 것', 'cuáles':'어느 것들', 'cómo':'어떻게', 'dónde':'어디', 'adónde':'어디로', 'cuándo':'언제', 'cuánto':'얼마나 (양·값)', 'cuánta':'얼마나 (여성)', 'cuántos':'몇 개의', 'cuántas':'몇 개의 (여성)', 'quien':'~하는 사람', 'quienes':'~하는 사람들',
+  'yo':'나', 'tú':'너', 'él':'그 (사람)', 'ella':'그녀', 'usted':'당신 (존칭)', 'nosotros':'우리', 'nosotras':'우리 (여성)', 'ellos':'그들', 'ellas':'그녀들', 'ustedes':'여러분, 당신들',
+  'me':'나를, 나에게', 'te':'너를, 너에게', 'se':'자신을 / (le 대신) 그에게', 'nos':'우리를, 우리에게', 'os':'너희를', 'le':'그에게, 당신에게', 'les':'그들에게, 여러분에게', 'mí':'나 (전치사 뒤)', 'ti':'너 (전치사 뒤)', 'conmigo':'나와 함께', 'contigo':'너와 함께',
+  'mi':'나의', 'mis':'나의 (복수)', 'tu':'너의', 'tus':'너의 (복수)', 'su':'그의, 당신의', 'sus':'그(들)의, 당신의 (복수)', 'nuestro':'우리의', 'nuestra':'우리의 (여성)', 'nuestros':'우리의 (복수)', 'nuestras':'우리의 (여성 복수)',
+  'este':'이 (남성)', 'esta':'이 (여성)', 'estos':'이 (남성 복수)', 'estas':'이 (여성 복수)', 'esto':'이것', 'ese':'그 (남성)', 'esa':'그 (여성)', 'esos':'그 (남성 복수)', 'esas':'그 (여성 복수)', 'eso':'그것', 'aquel':'저 (남성)', 'aquella':'저 (여성)', 'aquello':'저것',
+  'muy':'매우', 'más':'더', 'menos':'덜, 더 적게', 'tan':'그렇게, 그만큼', 'tanto':'그만큼 많이', 'también':'~도, 역시', 'tampoco':'~도 아니다', 'ya':'이미, 이제', 'aún':'아직', 'todavía':'아직', 'siempre':'항상', 'nunca':'결코 ~않다', 'solo':'~만, 단지 / 혼자', 'sólo':'~만, 단지', 'casi':'거의', 'bien':'잘, 좋게', 'mal':'나쁘게, 잘못', 'mejor':'더 좋은, 더 잘', 'peor':'더 나쁜', 'antes':'전에, 먼저', 'después':'후에, 나중에', 'luego':'그 다음에, 나중에', 'entonces':'그러면, 그때', 'aquí':'여기', 'acá':'여기', 'ahí':'거기', 'allí':'저기', 'allá':'저쪽', 'cerca':'가까이', 'lejos':'멀리', 'dentro':'안에', 'fuera':'밖에 (fuera de servicio = 운행 중단)', 'arriba':'위에', 'abajo':'아래에', 'temprano':'일찍', 'tarde':'늦게 / 오후', 'pronto':'곧', 'ahora':'지금', 'hoy':'오늘', 'ayer':'어제', 'mañana':'내일 / 아침', 'anoche':'어젯밤', 'así':'이렇게, 그렇게', 'además':'게다가',
+  'todo':'모든, 전부', 'toda':'모든 (여성)', 'todos':'모든 사람, 모두', 'todas':'모든 (여성 복수)', 'cada':'각각의, ~마다', 'algo':'무언가', 'nada':'아무것도', 'alguien':'누군가', 'nadie':'아무도', 'algún':'어떤 (남성명사 앞)', 'alguno':'어떤', 'alguna':'어떤 (여성)', 'algunos':'몇몇의', 'algunas':'몇몇의 (여성)', 'ningún':'어떤 ~도 (남성명사 앞)', 'ninguno':'아무도, 하나도', 'ninguna':'하나도 (여성)', 'otro':'다른, 또 하나의', 'otra':'다른 (여성)', 'otros':'다른 (복수)', 'otras':'다른 (여성 복수)', 'mucho':'많이, 많은', 'mucha':'많은 (여성)', 'muchos':'많은 (복수)', 'muchas':'많은 (여성 복수)', 'poco':'조금, 적은', 'poca':'적은 (여성)', 'pocos':'적은 (복수)', 'pocas':'적은 (여성 복수)', 'mismo':'같은 / 바로 (ahora mismo = 지금 당장)', 'misma':'같은 (여성)', 'mismos':'같은 (복수)', 'mismas':'같은 (여성 복수)',
+  'sí':'네, 예', 'no':'아니요, ~않다', 'primer':'첫 번째 (남성명사 앞)', 'tercer':'세 번째 (남성명사 앞)', 'buen':'좋은 (남성명사 앞)', 'gran':'큰, 위대한 (명사 앞)',
+  'uno':'1, 하나', 'dos':'2, 둘', 'tres':'3, 셋', 'cuatro':'4, 넷', 'cinco':'5, 다섯', 'seis':'6, 여섯', 'siete':'7, 일곱', 'ocho':'8, 여덟', 'nueve':'9, 아홉', 'diez':'10, 열', 'cien':'100, 백', 'mil':'1,000, 천',
+  'tal':'그런 (¿qué tal? = 어때요?)', 'gente':'사람들', 'verdad':'진실 (¿verdad? = 그렇죠?)', 'bastante':'꽤, 상당히', 'cualquier':'어떤 ~라도', 'haya':'있다 / ~했다 (haber 접속법)', 'hayas':'(너가) ~했다 (haber 접속법)', 'hubiera':'~했더라면 (haber 접속법 과거)',
+  'hay':'~이 있다 (haber)', 'había':'~이 있었다 / ~했었다 (haber)', 'hubo':'~이 있었다 (haber 과거)', 'habrá':'~이 있을 것이다 (haber 미래)', 'he':'(현재완료) 나는 ~했다', 'has':'(현재완료) 너는 ~했다', 'ha':'(현재완료) 그는 ~했다', 'hemos':'(현재완료) 우리는 ~했다', 'han':'(현재완료) 그들은 ~했다',
+};
+function showGlossPopup(word, gloss, el, label) {
+  document.getElementById('word-popup-type').textContent = label || '기본 단어';
+  document.getElementById('word-popup-es').textContent = word;
+  document.getElementById('word-popup-pron').textContent = '';
+  document.getElementById('word-popup-ko').textContent = gloss;
+  const info = document.getElementById('word-popup-conj-info'); if (info) info.style.display = 'none';
+  const cb = document.getElementById('word-popup-conj-btn'); if (cb) cb.style.display = 'none';
+  document.getElementById('word-popup').style.display = 'flex';
+  document.querySelectorAll('.sent-word').forEach(s => s.style.background = '');
+  if (el) el.style.background = '#f0b42933';
+}
 
-  // 검색 후보 목록 (원형·악센트제거·접어제거 조합)
-  const candidates = new Set([raw, norm, stripClitics(raw),
-    removeAccents(stripClitics(raw)), stripClitics(norm)]);
-
-  let found = null;
-  let conjInfo = null;
-
-  // 1. verbs 활용형 역추적 우선 (동사 활용형이 명사와 겹치는 경우 대비)
-  outer:
-  for (const v of verbs) {
-    const conj = v.conjugations;
-    if (!conj) continue;
-    for (const [tense, forms] of Object.entries(conj)) {
-      if (!Array.isArray(forms)) continue;
-      for (let i = 0; i < forms.length; i++) {
-        if (!forms[i]) continue;
-        const fNorm  = removeAccents(forms[i].toLowerCase());
-        const fParts = fNorm.split(/\s+/);
-        if ([...candidates].some(c => fParts.includes(c) || fNorm === c)) {
-          conjInfo = { tense, personIdx: i, form: forms[i] };
-          found = v;
-          break outer;
+// 검색 색인 (처음 조회할 때 한 번만 생성)
+let _lkIdx = null;
+function lookupIndex() {
+  if (_lkIdx) return _lkIdx;
+  const head = new Map(), headF = new Map(), forms = new Map(), formsF = new Map(), parts = new Map(), imper = new Map(), verbHead = new Map();
+  const add = (m, k, v) => { if (k && !m.has(k)) m.set(k, v); };
+  [...WORDS, ...VB_ONLY].forEach(w => {
+    const k = String(w.es).toLowerCase().trim();
+    if (/\s/.test(k)) return;
+    add(head, k, w); add(headF, foldEs(k), w);
+    if (w.type === 'verb') add(verbHead, foldEs(k), w);
+  });
+  const PRON = ['me','te','se','nos','os'];
+  verbs.forEach(v => {
+    Object.entries(v.conjugations || {}).forEach(([tense, arr]) => {
+      if (!Array.isArray(arr)) return;
+      arr.forEach((f, i) => {
+        if (!f || f === '—') return;
+        let p = String(f).toLowerCase().trim().split(/\s+/);
+        if (p.length > 1 && PRON.includes(p[0])) p = p.slice(1);        // 재귀동사: me caso → caso
+        if (p.length === 1) {
+          const info = { v, tense, personIdx: i, form: f };
+          add(forms, p[0], info); add(formsF, foldEs(p[0]), info);
+          if (tense === 'imperative') add(imper, foldEs(p[0]), info);
+        } else if (tense === 'perfect' || tense === 'progressive') {   // 과거분사·현재분사만 (조동사 he/estoy는 제외)
+          const last = p[p.length - 1];
+          add(parts, foldEs(last), { v, tense, personIdx: null, form: last,
+            note: tense === 'perfect' ? '과거분사 (~한/~된)' : '현재분사 (~하는 중)' });
         }
-      }
+      });
+    });
+  });
+  return (_lkIdx = { head, headF, forms, formsF, parts, imper, verbHead });
+}
+// 복수형·여성형 → 기본형 후보 (buenas→bueno, pequeñas→pequeño, luces→luz)
+function nounAdjBases(w) {
+  const out = new Set(), plural = [w];
+  if (w.endsWith('ces')) plural.push(w.slice(0, -3) + 'z');
+  if (w.endsWith('es')) plural.push(w.slice(0, -2));
+  if (w.endsWith('s')) plural.push(w.slice(0, -1));
+  const res = [];
+  plural.forEach(b => { if (b !== w) res.push({ b, swap: false }); if (b.endsWith('a')) res.push({ b: b.slice(0, -1) + 'o', swap: true }); });
+  return res.filter(x => x.b.length >= 2);   // swap(여성→남성)은 형용사·과거분사에만 적용 (paga→pago 같은 명사 오매칭 방지)
+}
+// 단어장에 없는 활용형 → 규칙 어미로 원형 추정 (recomienda→recomendar, almuerza→almorzar)
+const VERB_ENDINGS = [
+  ['aríamos','ar'],['eríamos','er'],['iríamos','ir'],['aremos','ar'],['eremos','er'],['iremos','ir'],['ábamos','ar'],['íamos','er'],['asteis','ar'],['isteis','er'],
+  ['arían','ar'],['erían','er'],['irían','ir'],['aría','ar'],['ería','er'],['iría','ir'],['arán','ar'],['erán','er'],['irán','ir'],['ará','ar'],['erá','er'],['irá','ir'],['aré','ar'],['eré','er'],['iré','ir'],
+  ['aron','ar'],['ieron','er'],['iendo','er'],['ando','ar'],['aban','ar'],['aste','ar'],['iste','er'],['amos','ar'],['emos','er'],['imos','ir'],['ados','ar'],['adas','ar'],['idos','er'],['idas','er'],
+  ['aba','ar'],['ado','ar'],['ada','ar'],['ido','er'],['ida','er'],['ían','er'],['ía','er'],['ió','er'],
+  ['an','ar'],['en','er'],['as','ar'],['es','er'],['a','ar'],['e','er'],['o','ar'],['é','ar'],['ó','ar'],
+];
+function guessVerb(raw) {
+  const { verbHead } = lookupIndex();
+  for (const [end, cls] of VERB_ENDINGS) {
+    if (!raw.endsWith(end) || raw.length - end.length < 2) continue;
+    const stem = raw.slice(0, -end.length);
+    const stems = [stem, stem.replace(/ie([^aeiou]*)$/, 'e$1'), stem.replace(/ue([^aeiou]*)$/, 'o$1'), stem.replace(/i([^aeiou]*)$/, 'e$1')];
+    const classes = cls === 'ar' ? ['ar'] : ['er', 'ir'];   // -er/-ir 어미는 대부분 같음
+    if (cls === 'ar' && /^(a|e|o|an|en|as|es)$/.test(end)) classes.push('er', 'ir');
+    for (const s of stems) for (const c of classes) {
+      const hit = verbHead.get(foldEs(s + c)) || verbHead.get(foldEs(s + c + 'se'));
+      if (hit) return hit;
     }
   }
-
-  // 2. 활용형에서 못 찾으면 WORDS 배열에서 완전일치 (악센트 무관)
-  //    단, 동사/명사 둘 다 있으면 동사 우선
-  if (!found) {
-    const matches = WORDS.filter(x => [...candidates].includes(removeAccents(x.es.toLowerCase())));
-    found = matches.find(x => x.type === 'verb') || matches[0] || null;
+  return null;
+}
+// 단어 → { found, conjInfo } 또는 null. 철자가 비슷하기만 한 다른 단어는 절대 반환하지 않음
+function findWordEntry(word) {
+  const raw = String(word).toLowerCase().trim();
+  const f = foldEs(raw);
+  const I = lookupIndex();
+  // 1) 정확히 일치: 표제어 → 동사 활용형 → 분사
+  if (I.head.has(raw)) return { found: I.head.get(raw), conjInfo: null };
+  if (I.forms.has(raw)) { const c = I.forms.get(raw); return { found: c.v, conjInfo: c }; }
+  if (I.parts.has(f)) { const c = I.parts.get(f); return { found: c.v, conjInfo: c }; }
+  const noAcc = raw === f;   // 입력에 악센트가 있으면 다른 단어로 취급 (cambió ≠ cambio)
+  // 2) 악센트만 다른 표제어 (입력에 악센트가 빠진 경우만)
+  if (noAcc && I.headF.has(f)) return { found: I.headF.get(f), conjInfo: null };
+  // 3) 복수형·여성형 → 기본형 (형용사로 쓰인 과거분사 포함: incluida → incluido)
+  for (const { b, swap } of nounAdjBases(raw)) {
+    const bf = foldEs(b);
+    const h = I.head.get(b) || I.headF.get(bf);
+    if (h && (!swap || h.type === 'adj')) return { found: h, conjInfo: null };
+    if (I.parts.has(bf) && I.parts.get(bf).tense === 'perfect') { const c = I.parts.get(bf); return { found: c.v, conjInfo: { ...c, form: raw } }; }
   }
-
-  // 3. 어근 유사 검색
-  if (!found && norm.length >= 4) {
-    found = WORDS.find(x => {
-      const es = removeAccents(x.es.toLowerCase());
-      return es.startsWith(norm.slice(0,4)) && Math.abs(es.length - norm.length) <= 3;
-    });
+  // 4) 접어 붙은 동사 (tómelas, recogerla, dígame) — 원형·현재분사·명령형에만 붙으므로 그 경우만 인정
+  const CL = ['selo','sela','selos','selas','melo','mela','telo','nosla','noslo','me','te','se','le','lo','la','nos','les','los','las'];
+  for (const c of CL) {
+    if (!raw.endsWith(c)) continue;
+    const s = foldEs(raw.slice(0, -c.length));
+    if (s.length < 3) continue;
+    if (/(ar|er|ir)$/.test(s) && I.verbHead.has(s)) return { found: I.verbHead.get(s), conjInfo: { form: raw, note: '원형 + 대명사(' + c + ')' } };
+    if (I.imper.has(s)) { const ci = I.imper.get(s); return { found: ci.v, conjInfo: { ...ci, form: raw } }; }
+    if (I.parts.has(s) && I.parts.get(s).tense === 'progressive') { const ci = I.parts.get(s); return { found: ci.v, conjInfo: { ...ci, form: raw } }; }
+    if (/(ar|er|ir)$/.test(s)) { const g = I.verbHead.get(s); if (g) return { found: g, conjInfo: null }; }
   }
+  // 5) 악센트만 다른 활용형 (입력 쪽 악센트 누락 대비)
+  if (noAcc && I.formsF.has(f)) { const c = I.formsF.get(f); return { found: c.v, conjInfo: c }; }
+  // 6) 단어장에 없는 활용형 → 원형 추정
+  const g = guessVerb(raw);
+  if (g) return { found: g, conjInfo: { form: raw, note: '동사 활용형 (원형: ' + g.es + ')' } };
+  return null;
+}
 
-  // 4. 시원스쿨 단어장에서도 찾아봄
-  if (!found) found = VB_ONLY.find(x => candidates.has(removeAccents(x.es.toLowerCase()))) || null;
-
-  if (!found) { showToast('단어장에 없는 단어예요'); return; }
+// yo·él 형태가 같은 시제(접속법·불완료과거 등)는 둘 다 표시
+function personLabelFor(v, ci) {
+  const arr = v.conjugations && v.conjugations[ci.tense];
+  if (arr && ci.personIdx === 0 && arr[0] === arr[2]) return '1·3인칭 단수(yo/él/usted)';
+  return personKoLabel[ci.personIdx] || '';
+}
+function lookupWord(word, el) {
+  const raw = String(word).toLowerCase();
+  if (COMMON_GLOSS[raw]) { showGlossPopup(raw, COMMON_GLOSS[raw], el); speakText(raw); return; }
+  const res = findWordEntry(raw);
+  if (!res) {
+    if (typeof LL_GLOSS !== 'undefined' && LL_GLOSS[raw]) { showGlossPopup(raw, LL_GLOSS[raw], el); speakText(raw); return; }
+    showToast('단어장에 없는 단어예요'); return;
+  }
+  const found = res.found, conjInfo = res.conjInfo;
 
   // 팝업 내용 채우기
   const typeLabel = typeLabelShort;
@@ -16723,11 +16998,11 @@ function lookupWord(word, el) {
   // 시제/인칭 정보 표시
   const infoEl = document.getElementById('word-popup-conj-info');
   if (infoEl) {
-    if (conjInfo && conjInfo.tense !== undefined) {
-      const tLabel = tenseKoLabel[conjInfo.tense] || conjInfo.tense;
-      const pLabel = personKoLabel[conjInfo.personIdx] || '';
+    if (conjInfo) {
+      const desc = conjInfo.note ? conjInfo.note
+        : `${tenseKoLabel[conjInfo.tense] || conjInfo.tense} · ${personLabelFor(found, conjInfo)}`;
       infoEl.style.display = 'block';
-      infoEl.innerHTML = `<span style="color:var(--text3);font-size:12px">활용형:</span> <strong style="color:var(--accent3)">${conjInfo.form}</strong> <span style="font-size:12px;color:var(--text3)">→ ${tLabel} · ${pLabel}</span>`;
+      infoEl.innerHTML = `<span style="color:var(--text3);font-size:12px">활용형:</span> <strong style="color:var(--accent3)">${conjInfo.form}</strong> <span style="font-size:12px;color:var(--text3)">→ ${desc}</span>`;
     } else {
       infoEl.style.display = 'none';
     }
@@ -16737,7 +17012,7 @@ function lookupWord(word, el) {
   if (conjBtn) conjBtn.style.display = inConjTab ? 'block' : 'none';
   if (conjBtn) conjBtn.onclick = () => {
     closeWordPopup();
-    goToConjugationFromSent(found.es, conjInfo ? conjInfo.tense : null);
+    goToConjugationFromSent(found.es, conjInfo && conjInfo.tense ? conjInfo.tense : null);
   };
 
   document.getElementById('word-popup').style.display = 'flex';
